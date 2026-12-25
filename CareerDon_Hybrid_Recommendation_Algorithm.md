@@ -1,7 +1,7 @@
 # CareerDon — Hybrid Career Recommendation Algorithm
 **Program:** CAREER_LAUNCH (graduates and postgraduates)  
 **Policy:** career-launch-interest-v0.1 (proposed research baseline, 16 December 2026)  
-**Document version:** 1.1 | 16 December 2026 (Django/MySQL alignment)  
+**Document version:** 1.2 | 22 December 2026 (Django/PostgreSQL alignment)  
 **Status:** design specification and numerical smoke test; not a deployed or locally validated model.
 
 ## 1. Decision and intended use
@@ -133,11 +133,11 @@ Possible methods: logistic regression for binary relevance, gradient boosted tre
 
 ## 10. Implementation handoff
 
-**Confirmed implementation architecture:** Career Clarity is a Django app within the shared CareerDON Django project, using the one MySQL database via Django ORM and migrations. Follow the user-confirmed CareerDON project roadmap (sections 7–8 and 12); no separate backend framework or second database. Implement assessment scoring, occupation repository, candidate matcher, skill evidence mapper, pathway resolver, explanation/report assembler and offline evaluation as ordinary Python service modules within the Django app. Pandas/NumPy handle data and deterministic math; Scikit-learn only where justified. Use Django views/forms/templates, permissions and Chart.js/Matplotlib for reports; expose DRF endpoints in the same Django project only where needed. No pretrained model or separate vector database is required; semantic retrieval, if later pursued, must be reviewed separately without changing the approved stack.
+**Confirmed implementation architecture:** Career Clarity is a Django app within the shared CareerDON Django project, using the one PostgreSQL database via Django ORM and migrations. Follow the CareerDON project roadmap (sections 7–8 and 12) for modular architecture; the 22 December team decision supersedes its original database choice; no separate backend framework or second database. Implement assessment scoring, occupation repository, candidate matcher, skill evidence mapper, pathway resolver, explanation/report assembler and offline evaluation as ordinary Python service modules within the Django app. Pandas/NumPy handle data and deterministic math; Scikit-learn only where justified. Use Django views/forms/templates, permissions and Chart.js/Matplotlib for reports; expose DRF endpoints in the same Django project only where needed. No pretrained model or separate vector database is required; semantic retrieval, if later pursued, must be reviewed separately without changing the approved stack.
 
 The Django view/form or optional DRF request references participant/profile snapshot ID, program/policy version, authorized assessment attempt IDs, goals, chosen filters and pagination. Django resolves record ownership and organization scope server-side; no client-provided trusted score. The report/view context or optional API response contains status, base and optional filtered list, per occupation ID/title/raw r/fit category, source/version, skill evidence and missingness, pathway status, contextual module references, reason text and policy version. Save reproducible snapshots and permit data minimization/withdrawal policies. Never expose raw sensitive response content to unauthorized counselors or LLM prompts.
 
-Related research/design deliverable: CareerDon_Data_Architecture_and_Feature_Dictionary.md (Django/MySQL-aligned relational data and feature contract). Next finalize MVP and integration boundaries, then implement dataset import via Django management commands, Python scoring and recommendation views/services and optional DRF endpoints in the shared project. The algorithm, thresholds and smoke-test results are unchanged by the technology decision. No training, deployment or final commercial/psychometric clearance is implied.
+Related research/design deliverable: CareerDon_Data_Architecture_and_Feature_Dictionary.md (Django/PostgreSQL-aligned relational data and feature contract). Next finalize MVP and integration boundaries, then implement dataset import via Django management commands, Python scoring and recommendation views/services and optional DRF endpoints in the shared project. The algorithm, thresholds and smoke-test results are unchanged by the switch to PostgreSQL. Verify equivalent imports, full-precision ranking and deterministic tie-breaking on PostgreSQL; the local DB setup is verified but the Career Clarity import/scoring pipeline is not implemented. No training, deployment or final commercial/psychometric clearance is implied.
 
 ## Existing research sources
 - CareerDon_Future_Expansion_README.md, section 10.
@@ -145,5 +145,5 @@ Related research/design deliverable: CareerDon_Data_Architecture_and_Feature_Dic
 - CareerDon_ONET_Dataset_Audit.md; CareerDon_ESCO_Dataset_Audit.md; CareerDon_Crosswalk_NCO_Dataset_Audit.md.
 - CareerDon_IPIP50_Instrument_Research.md; CareerDon_IPIP_ICAR_Response_Dataset_Audit.md; CareerDon_WorkValues_Research.md; CareerDon_Aptitude_Assessment_Research.md.
 - CareerDon_Career_Clarity_Engine_Summary.pdf, sections 4–10 (earlier architecture proposal, now superseded for technology choices).
-- CareerDON – Features, Architecture, Technology Stack & Development Roadmap(2).pdf, sections 7–8 and 12 (authoritative Django/MySQL stack and modular-monolith design).
+- CareerDON – Features, Architecture, Technology Stack & Development Roadmap(2).pdf, sections 7–8 and 12 (original scope and modular-monolith design; database choice superseded by the 22 December team decision).
 - Existing reviewed official references: https://www.onetcenter.org/dl_files/IP_Career_Returns.pdf ; https://www.onetcenter.org/license_tools.html ; https://www.onetcenter.org/license_db.html ; https://www.onetcenter.org/dictionary/31.1/csv/ ; https://esco.ec.europa.eu/en/about-esco/escopedia/essential ; https://esco.ec.europa.eu/en/about-esco/escopedia/optional .

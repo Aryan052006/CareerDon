@@ -1,0 +1,189 @@
+{
+  "instrument_key": "onet_mini_ip",
+  "version_tag": "2016-03-16",
+  "language": "en",
+  "scoring_version": "mini-ip-2016-sum-v1",
+  "source_pdf_sha256": "b70455adbc1fb3c5f98018e199f2b24e8f4da239c263731902841578282bb7bd",
+  "items": [
+    {
+      "item_number": 1,
+      "dimension": "R",
+      "prompt": "Build kitchen cabinets",
+      "printed_page": 19
+    },
+    {
+      "item_number": 2,
+      "dimension": "I",
+      "prompt": "Develop a new medicine",
+      "printed_page": 19
+    },
+    {
+      "item_number": 3,
+      "dimension": "A",
+      "prompt": "Write books or plays",
+      "printed_page": 19
+    },
+    {
+      "item_number": 4,
+      "dimension": "S",
+      "prompt": "Help people with personal or emotional problems",
+      "printed_page": 20
+    },
+    {
+      "item_number": 5,
+      "dimension": "E",
+      "prompt": "Manage a department within a large company",
+      "printed_page": 20
+    },
+    {
+      "item_number": 6,
+      "dimension": "C",
+      "prompt": "Install software across computers on a large network",
+      "printed_page": 20
+    },
+    {
+      "item_number": 7,
+      "dimension": "R",
+      "prompt": "Repair household appliances",
+      "printed_page": 19
+    },
+    {
+      "item_number": 8,
+      "dimension": "I",
+      "prompt": "Study ways to reduce water pollution",
+      "printed_page": 19
+    },
+    {
+      "item_number": 9,
+      "dimension": "A",
+      "prompt": "Compose or arrange music",
+      "printed_page": 19
+    },
+    {
+      "item_number": 10,
+      "dimension": "S",
+      "prompt": "Give career guidance to people",
+      "printed_page": 20
+    },
+    {
+      "item_number": 11,
+      "dimension": "E",
+      "prompt": "Start your own business",
+      "printed_page": 20
+    },
+    {
+      "item_number": 12,
+      "dimension": "C",
+      "prompt": "Operate a calculator",
+      "printed_page": 20
+    },
+    {
+      "item_number": 13,
+      "dimension": "R",
+      "prompt": "Assemble electronic parts",
+      "printed_page": 19
+    },
+    {
+      "item_number": 14,
+      "dimension": "I",
+      "prompt": "Conduct chemical experiments",
+      "printed_page": 19
+    },
+    {
+      "item_number": 15,
+      "dimension": "A",
+      "prompt": "Create special effects for movies",
+      "printed_page": 19
+    },
+    {
+      "item_number": 16,
+      "dimension": "S",
+      "prompt": "Perform rehabilitation therapy",
+      "printed_page": 20
+    },
+    {
+      "item_number": 17,
+      "dimension": "E",
+      "prompt": "Negotiate business contracts",
+      "printed_page": 20
+    },
+    {
+      "item_number": 18,
+      "dimension": "C",
+      "prompt": "Keep shipping and receiving records",
+      "printed_page": 20
+    },
+    {
+      "item_number": 19,
+      "dimension": "R",
+      "prompt": "Drive a truck to deliver packages to offices and homes",
+      "printed_page": 19
+    },
+    {
+      "item_number": 20,
+      "dimension": "I",
+      "prompt": "Examine blood samples using a microscope",
+      "printed_page": 19
+    },
+    {
+      "item_number": 21,
+      "dimension": "A",
+      "prompt": "Paint sets for plays",
+      "printed_page": 19
+    },
+    {
+      "item_number": 22,
+      "dimension": "S",
+      "prompt": "Do volunteer work at a non-profit organization",
+      "printed_page": 20
+    },
+    {
+      "item_number": 23,
+      "dimension": "E",
+      "prompt": "Market a new line of clothing",
+      "printed_page": 20
+    },
+    {
+      "item_number": 24,
+      "dimension": "C",
+      "prompt": "Inventory supplies using a hand-held computer",
+      "printed_page": 20
+    },
+    {
+      "item_number": 25,
+      "dimension": "R",
+      "prompt": "Test the quality of parts before shipment",
+      "printed_page": 19
+    },
+    {
+      "item_number": 26,
+      "dimension": "I",
+      "prompt": "Develop a way to better predict the weather",
+      "printed_page": 19
+    },
+    {
+      "item_number": 27,
+      "dimension": "A",
+      "prompt": "Write scripts for movies or television shows",
+      "printed_page": 19
+    },
+    {
+      "item_number": 28,
+      "dimension": "S",
+      "prompt": "Teach a high-school class",
+      "printed_page": 20
+    },
+    {
+      "item_number": 29,
+      "dimension": "E",
+      "prompt": "Sell merchandise at a department store",
+      "printed_page": 20
+    },
+    {
+      "item_number": 30,
+      "dimension": "C",
+      "prompt": "Stamp, sort, and distribute mail for an organization",
+      "printed_page": 20
+    }
+  ]
+}

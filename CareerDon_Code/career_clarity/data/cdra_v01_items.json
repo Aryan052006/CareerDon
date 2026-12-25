@@ -1,0 +1,296 @@
+{
+  "instrument_key": "careerdon_cdra",
+  "version_tag": "0.1",
+  "language": "en",
+  "scoring_version": "cdra-correct-option-v1",
+  "items": [
+    {
+      "item_number": 1,
+      "local_item_id": "CDRA-N01",
+      "dimension": "N",
+      "prompt": "Three materials cost ₹240, ₹360 and ₹600. A 15% discount applies to the combined price. What is the amount payable?",
+      "options": {
+        "A": "₹980",
+        "B": "₹1,020",
+        "C": "₹1,080",
+        "D": "₹1,120"
+      }
+    },
+    {
+      "item_number": 2,
+      "local_item_id": "CDRA-N02",
+      "dimension": "N",
+      "prompt": "A batch of 64 components contains standard and premium components in a ratio of 3:5. How many are standard?",
+      "options": {
+        "A": "16",
+        "B": "20",
+        "C": "40",
+        "D": "24"
+      }
+    },
+    {
+      "item_number": 3,
+      "local_item_id": "CDRA-N03",
+      "dimension": "N",
+      "prompt": "Five scores have an average of 18. The sum of four scores is 69. What is the fifth score?",
+      "options": {
+        "A": "21",
+        "B": "18",
+        "C": "24",
+        "D": "19"
+      }
+    },
+    {
+      "item_number": 4,
+      "local_item_id": "CDRA-N04",
+      "dimension": "N",
+      "prompt": "A workshop's output increased from 120 units to 150 units. What percentage increase is this relative to the original output?",
+      "options": {
+        "A": "20%",
+        "B": "30%",
+        "C": "25%",
+        "D": "15%"
+      }
+    },
+    {
+      "item_number": 5,
+      "local_item_id": "CDRA-N05",
+      "dimension": "N",
+      "prompt": "One machine completes a task in 4 hours, another completes the same task in 6 hours. Working together at constant independent rates, how long to complete one task?",
+      "options": {
+        "A": "2 h 12 min",
+        "B": "3 h",
+        "C": "2 h 30 min",
+        "D": "2 h 24 min"
+      }
+    },
+    {
+      "item_number": 6,
+      "local_item_id": "CDRA-N06",
+      "dimension": "N",
+      "prompt": "Group A completed 30 of 40 applications; Group B completed 36 of 60. What percentage of applications across both groups were completed?",
+      "options": {
+        "A": "67.5%",
+        "B": "66%",
+        "C": "70%",
+        "D": "60%"
+      }
+    },
+    {
+      "item_number": 7,
+      "local_item_id": "CDRA-L01",
+      "dimension": "L",
+      "prompt": "The sequence is 5, 9, 16, 26, 39. Its successive differences increase by 3 each time. What is the next number?",
+      "options": {
+        "A": "52",
+        "B": "56",
+        "C": "55",
+        "D": "54"
+      }
+    },
+    {
+      "item_number": 8,
+      "local_item_id": "CDRA-L02",
+      "dimension": "L",
+      "prompt": "Every approved request is assigned a reference code, without exception. Request X has no reference code. What must follow?",
+      "options": {
+        "A": "Request X is not approved.",
+        "B": "Request X is approved.",
+        "C": "Request X must be rejected permanently.",
+        "D": "No conclusion at all can be made."
+      }
+    },
+    {
+      "item_number": 9,
+      "local_item_id": "CDRA-L03",
+      "dimension": "L",
+      "prompt": "Four tasks A, B, C and D must run one at a time. A precedes C; B follows C; D precedes A. Which is a valid order?",
+      "options": {
+        "A": "A,D,C,B",
+        "B": "D,A,B,C",
+        "C": "C,D,A,B",
+        "D": "D,A,C,B"
+      }
+    },
+    {
+      "item_number": 10,
+      "local_item_id": "CDRA-L04",
+      "dimension": "L",
+      "prompt": "A four-character label is transformed by moving its first character to the end and then reversing the resulting order. What is the result for MTRP?",
+      "options": {
+        "A": "TRPM",
+        "B": "MPRT",
+        "C": "PTRM",
+        "D": "PMRT"
+      }
+    },
+    {
+      "item_number": 11,
+      "local_item_id": "CDRA-L05",
+      "dimension": "L",
+      "prompt": "Exactly one of R or S must be selected. If R is selected, T must be selected. T is not selected. What must be true?",
+      "options": {
+        "A": "S is selected.",
+        "B": "R is selected.",
+        "C": "Both R and S are selected.",
+        "D": "Neither R nor S is selected."
+      }
+    },
+    {
+      "item_number": 12,
+      "local_item_id": "CDRA-L06",
+      "dimension": "L",
+      "prompt": "In each row, subtract the second number from the product of the first two: (2,3,3), (4,2,6), (5,3,?). What is the missing third value?",
+      "options": {
+        "A": "8",
+        "B": "15",
+        "C": "12",
+        "D": "13"
+      }
+    },
+    {
+      "item_number": 13,
+      "local_item_id": "CDRA-V01",
+      "dimension": "V",
+      "prompt": "A study room is open to all students on weekdays. On Saturdays, only students who booked a place in advance may enter. On Saturday a student arrives without a booking. What follows?",
+      "options": {
+        "A": "The rule does not allow the student to enter.",
+        "B": "The student may enter because all students are allowed every day.",
+        "C": "The room is always closed on Saturday.",
+        "D": "The student already has a booking."
+      }
+    },
+    {
+      "item_number": 14,
+      "local_item_id": "CDRA-V02",
+      "dimension": "V",
+      "prompt": "Three teams tried a revised workflow. Two completed their tasks faster; the third took the same time as before. Which statement is directly supported?",
+      "options": {
+        "A": "All three teams improved.",
+        "B": "The third team became slower.",
+        "C": "Two teams improved their completion time.",
+        "D": "The workflow necessarily improved quality."
+      }
+    },
+    {
+      "item_number": 15,
+      "local_item_id": "CDRA-V03",
+      "dimension": "V",
+      "prompt": "A notice says, “Visitors must carry a pass after 6 p.m.” What does this notice establish about visits at 5:30 p.m.?",
+      "options": {
+        "A": "A pass is mandatory at 5:30 p.m.",
+        "B": "This notice does not specify a pass requirement at 5:30 p.m.",
+        "C": "Visitors are forbidden at 5:30 p.m.",
+        "D": "A pass is forbidden before 6 p.m."
+      }
+    },
+    {
+      "item_number": 16,
+      "local_item_id": "CDRA-V04",
+      "dimension": "V",
+      "prompt": "Choose the word that best completes the relationship: “The team finished its report on time. ___, two sections still required review.”",
+      "options": {
+        "A": "Therefore",
+        "B": "Similarly",
+        "C": "For instance",
+        "D": "However"
+      }
+    },
+    {
+      "item_number": 17,
+      "local_item_id": "CDRA-V05",
+      "dimension": "V",
+      "prompt": "Two groups used the same materials. The second group received an extra hour of practice and completed the task faster. No other differences were measured. Which conclusion is most defensible?",
+      "options": {
+        "A": "Practice is proven to be the only cause of faster completion.",
+        "B": "Practice always improves every type of task.",
+        "C": "The observed result is consistent with a benefit of practice, but does not establish that practice was the only cause.",
+        "D": "The two groups performed identically."
+      }
+    },
+    {
+      "item_number": 18,
+      "local_item_id": "CDRA-V06",
+      "dimension": "V",
+      "prompt": "Complete the analogy: An outline guides preparation of a report; a blueprint guides construction of a ___.",
+      "options": {
+        "A": "Budget",
+        "B": "Meeting",
+        "C": "Contract",
+        "D": "Building"
+      }
+    },
+    {
+      "item_number": 19,
+      "local_item_id": "CDRA-S01",
+      "dimension": "S",
+      "prompt": "You face north. Turn right 90°, right 90°, then left 90°. Which direction are you facing?",
+      "options": {
+        "A": "South",
+        "B": "East",
+        "C": "West",
+        "D": "North"
+      }
+    },
+    {
+      "item_number": 20,
+      "local_item_id": "CDRA-S02",
+      "dimension": "S",
+      "prompt": "A marker starts at coordinate (2,3). Move it two cells north, one cell east and one cell south. Where is it now? Coordinates increase east (x) and north (y).",
+      "options": {
+        "A": "(3,4)",
+        "B": "(4,3)",
+        "C": "(1,4)",
+        "D": "(3,2)"
+      }
+    },
+    {
+      "item_number": 21,
+      "local_item_id": "CDRA-S03",
+      "dimension": "S",
+      "prompt": "Point A is directly north of B. C is directly east of B. Relative to A, in which general direction is C?",
+      "options": {
+        "A": "South-east",
+        "B": "North-east",
+        "C": "North-west",
+        "D": "South-west"
+      }
+    },
+    {
+      "item_number": 22,
+      "local_item_id": "CDRA-S04",
+      "dimension": "S",
+      "prompt": "In a 3×3 grid, the marked cell is at row 1, column 2. Rotate the entire grid 90° clockwise. Where is the cell? Rows run top to bottom and columns left to right, starting at 1. Rotate about the center of the grid.",
+      "options": {
+        "A": "Row 2, column 1",
+        "B": "Row 3, column 2",
+        "C": "Row 2, column 3",
+        "D": "Row 1, column 2"
+      }
+    },
+    {
+      "item_number": 23,
+      "local_item_id": "CDRA-S05",
+      "dimension": "S",
+      "prompt": "In a 4×4 grid, a marker is in row 3, column 1. Mirror the grid left to right. Where is the marker? Rows run top to bottom and columns left to right, starting at 1. Mirror reverses columns and preserves rows.",
+      "options": {
+        "A": "Row 2, column 1",
+        "B": "Row 3, column 4",
+        "C": "Row 4, column 3",
+        "D": "Row 1, column 3"
+      }
+    },
+    {
+      "item_number": 24,
+      "local_item_id": "CDRA-S06",
+      "dimension": "S",
+      "prompt": "In a 3×3 grid, three marked cells are (1,1), (2,1), (2,2), in (row,column) order. Rotate the grid 90° clockwise. Which set of cells will be marked? Rows run top to bottom and columns left to right, starting at 1. Rotate about the center of the grid.",
+      "options": {
+        "A": "(1,1), (1,2), (2,1)",
+        "B": "(2,1), (3,1), (3,2)",
+        "C": "(2,2), (2,3), (3,3)",
+        "D": "(1,2), (1,3), (2,2)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "instrument_key": "careerdon_cdra",
+  "version_tag": "0.1",
+  "language": "en",
+  "scoring_version": "cdra-correct-option-v1",
+  "keys": [
+    {
+      "item_number": 1,
+      "local_item_id": "CDRA-N01",
+      "correct_option_code": "B",
+      "rationale": "1,200 × 0.85 = 1,020."
+    },
+    {
+      "item_number": 2,
+      "local_item_id": "CDRA-N02",
+      "correct_option_code": "D",
+      "rationale": "64 × 3/8 = 24."
+    },
+    {
+      "item_number": 3,
+      "local_item_id": "CDRA-N03",
+      "correct_option_code": "A",
+      "rationale": "5 × 18 − 69 = 21."
+    },
+    {
+      "item_number": 4,
+      "local_item_id": "CDRA-N04",
+      "correct_option_code": "C",
+      "rationale": "(150 − 120)/120 × 100 = 25%."
+    },
+    {
+      "item_number": 5,
+      "local_item_id": "CDRA-N05",
+      "correct_option_code": "D",
+      "rationale": "1/(1/4+1/6)=12/5 hours."
+    },
+    {
+      "item_number": 6,
+      "local_item_id": "CDRA-N06",
+      "correct_option_code": "B",
+      "rationale": "(30+36)/(40+60)=66%."
+    },
+    {
+      "item_number": 7,
+      "local_item_id": "CDRA-L01",
+      "correct_option_code": "C",
+      "rationale": "Differences 4,7,10,13,16; 39+16=55."
+    },
+    {
+      "item_number": 8,
+      "local_item_id": "CDRA-L02",
+      "correct_option_code": "A",
+      "rationale": "Contrapositive of approved implies code."
+    },
+    {
+      "item_number": 9,
+      "local_item_id": "CDRA-L03",
+      "correct_option_code": "D",
+      "rationale": "D before A before C before B."
+    },
+    {
+      "item_number": 10,
+      "local_item_id": "CDRA-L04",
+      "correct_option_code": "B",
+      "rationale": "MTRP → TRPM → MPRT."
+    },
+    {
+      "item_number": 11,
+      "local_item_id": "CDRA-L05",
+      "correct_option_code": "A",
+      "rationale": "T absent implies R absent; exactly one implies S."
+    },
+    {
+      "item_number": 12,
+      "local_item_id": "CDRA-L06",
+      "correct_option_code": "C",
+      "rationale": "5×3−3=12."
+    },
+    {
+      "item_number": 13,
+      "local_item_id": "CDRA-V01",
+      "correct_option_code": "A",
+      "rationale": "Saturday access is conditional on advance booking."
+    },
+    {
+      "item_number": 14,
+      "local_item_id": "CDRA-V02",
+      "correct_option_code": "C",
+      "rationale": "Results relate to time for two teams; quality was not measured."
+    },
+    {
+      "item_number": 15,
+      "local_item_id": "CDRA-V03",
+      "correct_option_code": "B",
+      "rationale": "The stated condition covers only after 6 p.m."
+    },
+    {
+      "item_number": 16,
+      "local_item_id": "CDRA-V04",
+      "correct_option_code": "D",
+      "rationale": "The second sentence contrasts with the first."
+    },
+    {
+      "item_number": 17,
+      "local_item_id": "CDRA-V05",
+      "correct_option_code": "C",
+      "rationale": "Observation alone cannot establish an exclusive cause."
+    },
+    {
+      "item_number": 18,
+      "local_item_id": "CDRA-V06",
+      "correct_option_code": "D",
+      "rationale": "A plan guides creation of its corresponding output."
+    },
+    {
+      "item_number": 19,
+      "local_item_id": "CDRA-S01",
+      "correct_option_code": "B",
+      "rationale": "North→east→south→east."
+    },
+    {
+      "item_number": 20,
+      "local_item_id": "CDRA-S02",
+      "correct_option_code": "A",
+      "rationale": "x+1, y+2−1."
+    },
+    {
+      "item_number": 21,
+      "local_item_id": "CDRA-S03",
+      "correct_option_code": "A",
+      "rationale": "C is east and south of A."
+    },
+    {
+      "item_number": 22,
+      "local_item_id": "CDRA-S04",
+      "correct_option_code": "C",
+      "rationale": "(r,c) → (c,4−r)."
+    },
+    {
+      "item_number": 23,
+      "local_item_id": "CDRA-S05",
+      "correct_option_code": "B",
+      "rationale": "(r,c) → (r,5−c)."
+    },
+    {
+      "item_number": 24,
+      "local_item_id": "CDRA-S06",
+      "correct_option_code": "D",
+      "rationale": "Apply (r,c) → (c,4−r) to each marked cell."
+    }
+  ]
+}

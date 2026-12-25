@@ -1,0 +1,359 @@
+{
+  "instrument_key": "ipip_50",
+  "version_tag": "50-item-source-2026-12-16",
+  "scoring_version": "ipip-50-sum-v1",
+  "language": "en",
+  "source_html_sha256": "70b0410ac655f926ea2d0bd8bd1fc6ca9032aaaa7cb3fdd2a60365f59f442090",
+  "items": [
+    {
+      "item_number": 1,
+      "local_item_id": "CD-EXT-01",
+      "dimension": "EXT",
+      "prompt": "Am the life of the party.",
+      "method": "direct"
+    },
+    {
+      "item_number": 2,
+      "local_item_id": "CD-AGR-01",
+      "dimension": "AGR",
+      "prompt": "Am interested in people.",
+      "method": "direct"
+    },
+    {
+      "item_number": 3,
+      "local_item_id": "CD-CSN-01",
+      "dimension": "CSN",
+      "prompt": "Am always prepared.",
+      "method": "direct"
+    },
+    {
+      "item_number": 4,
+      "local_item_id": "CD-ES-01",
+      "dimension": "EST",
+      "prompt": "Am relaxed most of the time.",
+      "method": "direct"
+    },
+    {
+      "item_number": 5,
+      "local_item_id": "CD-INT-01",
+      "dimension": "OPN",
+      "prompt": "Have a rich vocabulary.",
+      "method": "direct"
+    },
+    {
+      "item_number": 6,
+      "local_item_id": "CD-EXT-02",
+      "dimension": "EXT",
+      "prompt": "Feel comfortable around people.",
+      "method": "direct"
+    },
+    {
+      "item_number": 7,
+      "local_item_id": "CD-AGR-02",
+      "dimension": "AGR",
+      "prompt": "Sympathize with others' feelings.",
+      "method": "direct"
+    },
+    {
+      "item_number": 8,
+      "local_item_id": "CD-CSN-02",
+      "dimension": "CSN",
+      "prompt": "Pay attention to details.",
+      "method": "direct"
+    },
+    {
+      "item_number": 9,
+      "local_item_id": "CD-ES-02",
+      "dimension": "EST",
+      "prompt": "Seldom feel blue.",
+      "method": "direct"
+    },
+    {
+      "item_number": 10,
+      "local_item_id": "CD-INT-02",
+      "dimension": "OPN",
+      "prompt": "Have a vivid imagination.",
+      "method": "direct"
+    },
+    {
+      "item_number": 11,
+      "local_item_id": "CD-EXT-03",
+      "dimension": "EXT",
+      "prompt": "Start conversations.",
+      "method": "direct"
+    },
+    {
+      "item_number": 12,
+      "local_item_id": "CD-AGR-03",
+      "dimension": "AGR",
+      "prompt": "Have a soft heart.",
+      "method": "direct"
+    },
+    {
+      "item_number": 13,
+      "local_item_id": "CD-CSN-03",
+      "dimension": "CSN",
+      "prompt": "Get chores done right away.",
+      "method": "direct"
+    },
+    {
+      "item_number": 14,
+      "local_item_id": "CD-ES-03",
+      "dimension": "EST",
+      "prompt": "Get stressed out easily.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 15,
+      "local_item_id": "CD-INT-03",
+      "dimension": "OPN",
+      "prompt": "Have excellent ideas.",
+      "method": "direct"
+    },
+    {
+      "item_number": 16,
+      "local_item_id": "CD-EXT-04",
+      "dimension": "EXT",
+      "prompt": "Talk to a lot of different people at parties.",
+      "method": "direct"
+    },
+    {
+      "item_number": 17,
+      "local_item_id": "CD-AGR-04",
+      "dimension": "AGR",
+      "prompt": "Take time out for others.",
+      "method": "direct"
+    },
+    {
+      "item_number": 18,
+      "local_item_id": "CD-CSN-04",
+      "dimension": "CSN",
+      "prompt": "Like order.",
+      "method": "direct"
+    },
+    {
+      "item_number": 19,
+      "local_item_id": "CD-ES-04",
+      "dimension": "EST",
+      "prompt": "Worry about things.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 20,
+      "local_item_id": "CD-INT-04",
+      "dimension": "OPN",
+      "prompt": "Am quick to understand things.",
+      "method": "direct"
+    },
+    {
+      "item_number": 21,
+      "local_item_id": "CD-EXT-05",
+      "dimension": "EXT",
+      "prompt": "Don't mind being the center of attention.",
+      "method": "direct"
+    },
+    {
+      "item_number": 22,
+      "local_item_id": "CD-AGR-05",
+      "dimension": "AGR",
+      "prompt": "Feel others' emotions.",
+      "method": "direct"
+    },
+    {
+      "item_number": 23,
+      "local_item_id": "CD-CSN-05",
+      "dimension": "CSN",
+      "prompt": "Follow a schedule.",
+      "method": "direct"
+    },
+    {
+      "item_number": 24,
+      "local_item_id": "CD-ES-05",
+      "dimension": "EST",
+      "prompt": "Am easily disturbed.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 25,
+      "local_item_id": "CD-INT-05",
+      "dimension": "OPN",
+      "prompt": "Use difficult words.",
+      "method": "direct"
+    },
+    {
+      "item_number": 26,
+      "local_item_id": "CD-EXT-06",
+      "dimension": "EXT",
+      "prompt": "Don't talk a lot.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 27,
+      "local_item_id": "CD-AGR-06",
+      "dimension": "AGR",
+      "prompt": "Make people feel at ease.",
+      "method": "direct"
+    },
+    {
+      "item_number": 28,
+      "local_item_id": "CD-CSN-06",
+      "dimension": "CSN",
+      "prompt": "Am exacting in my work.",
+      "method": "direct"
+    },
+    {
+      "item_number": 29,
+      "local_item_id": "CD-ES-06",
+      "dimension": "EST",
+      "prompt": "Get upset easily.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 30,
+      "local_item_id": "CD-INT-06",
+      "dimension": "OPN",
+      "prompt": "Spend time reflecting on things.",
+      "method": "direct"
+    },
+    {
+      "item_number": 31,
+      "local_item_id": "CD-EXT-07",
+      "dimension": "EXT",
+      "prompt": "Keep in the background.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 32,
+      "local_item_id": "CD-AGR-07",
+      "dimension": "AGR",
+      "prompt": "Am not really interested in others.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 33,
+      "local_item_id": "CD-CSN-07",
+      "dimension": "CSN",
+      "prompt": "Leave my belongings around.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 34,
+      "local_item_id": "CD-ES-07",
+      "dimension": "EST",
+      "prompt": "Change my mood a lot.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 35,
+      "local_item_id": "CD-INT-07",
+      "dimension": "OPN",
+      "prompt": "Am full of ideas.",
+      "method": "direct"
+    },
+    {
+      "item_number": 36,
+      "local_item_id": "CD-EXT-08",
+      "dimension": "EXT",
+      "prompt": "Have little to say.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 37,
+      "local_item_id": "CD-AGR-08",
+      "dimension": "AGR",
+      "prompt": "Insult people.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 38,
+      "local_item_id": "CD-CSN-08",
+      "dimension": "CSN",
+      "prompt": "Make a mess of things.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 39,
+      "local_item_id": "CD-ES-08",
+      "dimension": "EST",
+      "prompt": "Have frequent mood swings.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 40,
+      "local_item_id": "CD-INT-08",
+      "dimension": "OPN",
+      "prompt": "Have difficulty understanding abstract ideas.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 41,
+      "local_item_id": "CD-EXT-09",
+      "dimension": "EXT",
+      "prompt": "Don't like to draw attention to myself.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 42,
+      "local_item_id": "CD-AGR-09",
+      "dimension": "AGR",
+      "prompt": "Am not interested in other people's problems.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 43,
+      "local_item_id": "CD-CSN-09",
+      "dimension": "CSN",
+      "prompt": "Often forget to put things back in their proper place.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 44,
+      "local_item_id": "CD-ES-09",
+      "dimension": "EST",
+      "prompt": "Get irritated easily.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 45,
+      "local_item_id": "CD-INT-09",
+      "dimension": "OPN",
+      "prompt": "Am not interested in abstract ideas.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 46,
+      "local_item_id": "CD-EXT-10",
+      "dimension": "EXT",
+      "prompt": "Am quiet around strangers.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 47,
+      "local_item_id": "CD-AGR-10",
+      "dimension": "AGR",
+      "prompt": "Feel little concern for others.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 48,
+      "local_item_id": "CD-CSN-10",
+      "dimension": "CSN",
+      "prompt": "Shirk my duties.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 49,
+      "local_item_id": "CD-ES-10",
+      "dimension": "EST",
+      "prompt": "Often feel blue.",
+      "method": "reverse"
+    },
+    {
+      "item_number": 50,
+      "local_item_id": "CD-INT-10",
+      "dimension": "OPN",
+      "prompt": "Do not have a good imagination.",
+      "method": "reverse"
+    }
+  ]
+}

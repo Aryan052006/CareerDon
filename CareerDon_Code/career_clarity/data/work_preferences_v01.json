@@ -1,0 +1,113 @@
+{
+  "instrument_key": "careerdon_work_preferences",
+  "version_tag": "0.1",
+  "language": "en",
+  "scoring_version": "work-preferences-pair-mean-v1",
+  "stem": "When choosing your next job, how important is each of the following to you?",
+  "scale": [
+    {
+      "option_code": "v1",
+      "label": "Not important",
+      "raw_value": 1
+    },
+    {
+      "option_code": "v2",
+      "label": "Slightly important",
+      "raw_value": 2
+    },
+    {
+      "option_code": "v3",
+      "label": "Moderately important",
+      "raw_value": 3
+    },
+    {
+      "option_code": "v4",
+      "label": "Very important",
+      "raw_value": 4
+    },
+    {
+      "option_code": "v5",
+      "label": "Essential",
+      "raw_value": 5
+    },
+    {
+      "option_code": "unsure",
+      "label": "Not sure",
+      "raw_value": null
+    }
+  ],
+  "items": [
+    {
+      "item_number": 1,
+      "local_item_id": "WV-A1",
+      "dimension": "achievement",
+      "prompt": "Seeing a clear result from the work I complete."
+    },
+    {
+      "item_number": 2,
+      "local_item_id": "WV-A2",
+      "dimension": "achievement",
+      "prompt": "Getting assignments that challenge me to develop my abilities."
+    },
+    {
+      "item_number": 3,
+      "local_item_id": "WV-W1",
+      "dimension": "working_conditions",
+      "prompt": "Having work hours that fit the rest of my life."
+    },
+    {
+      "item_number": 4,
+      "local_item_id": "WV-W2",
+      "dimension": "working_conditions",
+      "prompt": "Having a safe and comfortable place to work."
+    },
+    {
+      "item_number": 5,
+      "local_item_id": "WV-R1",
+      "dimension": "recognition",
+      "prompt": "Receiving acknowledgment when I do good work."
+    },
+    {
+      "item_number": 6,
+      "local_item_id": "WV-R2",
+      "dimension": "recognition",
+      "prompt": "Having opportunities to advance to roles with more responsibility."
+    },
+    {
+      "item_number": 7,
+      "local_item_id": "WV-L1",
+      "dimension": "relationships",
+      "prompt": "Being part of a team that treats people with respect."
+    },
+    {
+      "item_number": 8,
+      "local_item_id": "WV-L2",
+      "dimension": "relationships",
+      "prompt": "Doing work where I can contribute positively to other people."
+    },
+    {
+      "item_number": 9,
+      "local_item_id": "WV-S1",
+      "dimension": "support",
+      "prompt": "Getting useful feedback from the people who supervise me."
+    },
+    {
+      "item_number": 10,
+      "local_item_id": "WV-S2",
+      "dimension": "support",
+      "prompt": "Having access to help when I am learning unfamiliar tasks."
+    },
+    {
+      "item_number": 11,
+      "local_item_id": "WV-I1",
+      "dimension": "independence",
+      "prompt": "Being trusted to plan how I carry out my tasks."
+    },
+    {
+      "item_number": 12,
+      "local_item_id": "WV-I2",
+      "dimension": "independence",
+      "prompt": "Having room to make decisions about my own work."
+    }
+  ]
+}

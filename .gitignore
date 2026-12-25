@@ -1,0 +1,23 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database files and backups
+*.sqlite3
+*.sql
+*.sql.gz
+*.dump
+
+# Generated files
+staticfiles/
+
+# Raw research datasets
+CareerDon_Dataset/
