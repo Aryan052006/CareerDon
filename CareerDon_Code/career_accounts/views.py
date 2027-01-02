@@ -28,6 +28,11 @@ def local_demo(view):
     @wraps(view)
     @never_cache
     def guarded(request, *args, **kwargs):
+        from .staging_access import staging_request, staging_mode
+        if staging_mode():
+            if not staging_request(request):
+                raise Http404("Page not found.")
+            return view(request, *args, **kwargs)
         if not settings.DEBUG or not getattr(settings, "CAREER_ACCOUNTS_DEMO_ENABLED", False):
             raise Http404("Local development preview is disabled.")
         if urlsplit("//" + request.get_host()).hostname not in ("localhost", "127.0.0.1", "::1"):
@@ -53,11 +58,15 @@ def register(request):
     if request.user.is_authenticated:
         return redirect(WORKSPACE)
     form = RegistrationForm(request.POST if request.method == "POST" else None)
+    from .staging_access import staging_mode
+    if staging_mode():
+        # No recovery addresses in the test environment.
+        form.fields.pop("email", None)
     if request.method == "POST" and form.is_valid():
         try:
             with transaction.atomic():
                 user = form.save()
-                email = form.cleaned_data["email"]
+                email = form.cleaned_data.get("email", "")
                 if email:
                     # Registration form normalizes the address; no email is verified by merely entering it.
                     RecoveryContact.objects.create(user=user, email=email)

@@ -19,7 +19,7 @@
         <a class="nav-item {% if admin_section == 'bank' %}active{% endif %}" href="{% url 'career_accounts:admin_banks' %}" {% if admin_section == 'bank' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">☷</span> Assessment versions</a>
         <a class="nav-item {% if admin_section == 'delivery' %}active{% endif %}" href="{% url 'career_accounts:admin_self_service_monitor' %}" {% if admin_section == 'delivery' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">✓</span> Assessment monitoring</a>
         <a class="nav-item {% if admin_section == 'source' %}active{% endif %}" href="{% url 'career_accounts:admin_sources' %}" {% if admin_section == 'source' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">▤</span> Data sources</a>
-        <a class="nav-item {% if admin_section == 'demos' %}active{% endif %}" href="{% url 'career_accounts:admin_demos' %}" {% if admin_section == 'demos' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">◇</span> Demo records</a>
+        {% if not careerdon_staging %}<a class="nav-item {% if admin_section == 'demos' %}active{% endif %}" href="{% url 'career_accounts:admin_demos' %}" {% if admin_section == 'demos' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">◇</span> Demo records</a>{% endif %}
         <a class="nav-item {% if admin_section == 'audit' %}active{% endif %}" href="{% url 'career_accounts:admin_audit' %}" {% if admin_section == 'audit' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">↻</span> Activity log</a>
       </nav>
     </details>

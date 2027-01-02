@@ -11,6 +11,7 @@
 </div>
 <div class="workspace-card narrow">
   <h2>Recovery email</h2>
+  {% if careerdon_staging %}<p>Email recovery is disabled in staging. Contact the project team for test-account help.</p>{% else %}
   {% if contact %}
     <p>{{ contact.email }}</p>
     {% if contact.verified_at %}<p class="state complete">Verified</p>
@@ -21,6 +22,6 @@
     {% endif %}
   {% else %}
     <p>No recovery address was added during registration. Password recovery is unavailable for this account.</p>
-  {% endif %}
+  {% endif %}{% endif %}
 </div>
 {% endblock %}

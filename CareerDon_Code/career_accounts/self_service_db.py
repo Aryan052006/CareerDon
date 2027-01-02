@@ -14,6 +14,9 @@ def selected():
     return getattr(settings, "CAREER_SELF_SERVICE_ENABLED", True) is True
 
 def enabled(request):
+    from .staging_access import staging_request, staging_mode
+    if staging_mode():
+        return selected() and staging_request(request)
     return selected() and settings.DEBUG and local_delivery_environment(request) and getattr(settings,"CAREER_ACCOUNTS_DEMO_ENABLED",False)
 
 def ordinary(user):

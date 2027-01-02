@@ -3,10 +3,11 @@
 {% block breadcrumb %}Admin workspace{% endblock %}
 {% block content %}
 <header class="cd-page-heading"><h1>Admin workspace</h1><p class="muted">Manage accounts, review registered content and run restricted technical demonstrations.</p></header>
+{% if careerdon_staging %}<section class="workspace-card"><h2>Restricted cloud review</h2><p>Review test-account counts and edit the career catalogue. Legacy technical demonstrations remain available only on the local installation.</p></section>{% else %}
 <section class="workspace-card cd-launch">
   <div><h2>Local testing only</h2><p>Use invented information in fictional assessment and counselling rehearsals. These demonstrations do not generate authorized personal scores or approve any source.</p></div>
   <span class="state{% if qa_enabled %} complete{% endif %}">{% if qa_enabled %}QA enabled{% else %}QA disabled{% endif %}</span>
-</section>
+</section>{% endif %}
 <h2 class="section-heading">Workspace summary</h2>
 <div class="stat-grid cd-profile-stats">
   <div><p>Active end-user accounts</p><strong>{{ counts.accounts }}</strong></div>
@@ -38,11 +39,11 @@
     <a class="secondary" href="{% url 'career_accounts:admin_banks' %}">Assessment versions</a>
     <a class="secondary" href="{% url 'career_accounts:admin_self_service_monitor' %}">Assessment monitoring</a>
     <a class="secondary" href="{% url 'career_accounts:admin_sources' %}">Data sources</a>
-    <a class="secondary" href="{% url 'career_accounts:admin_demos' %}">Demo records</a>
+    {% if not careerdon_staging %}<a class="secondary" href="{% url 'career_accounts:admin_demos' %}">Demo records</a>{% endif %}
     <a class="secondary" href="{% url 'career_accounts:admin_audit' %}">Activity log</a>
   </div>
 </section>
-<section class="workspace-card cd-manage">
+{% if not careerdon_staging %}<section class="workspace-card cd-manage">
   <h2>Technical demonstration records</h2>
   <p>These counts include retained records from earlier local development stages. They exclude personal assessment results.</p>
   <div class="stat-grid">
@@ -64,6 +65,7 @@
 </div>
 {% if reviewer and qa_enabled %}
 <section class="workspace-card cd-manage"><h2>Staff review tools</h2><p>Read-only registered question review. Actual permission and reviewer checks remain enforced by the existing views.</p><div class="action-row"><a class="secondary" href="{% url 'career_accounts:assessment_review' %}">Review bank metadata</a><a class="secondary" href="{% url 'career_accounts:original_question_catalog' %}">Review original questions</a></div></section>
+{% endif %}
 {% endif %}
 <a href="{% url 'career_accounts:workspace' %}">Return to my workspace</a>
 {% endblock %}

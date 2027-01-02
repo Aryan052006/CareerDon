@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+staticfiles/
+*.dump
+*.backup
+*.sqlite3
+.careerdon_demo/
+.careerdon_review/

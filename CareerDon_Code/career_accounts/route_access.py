@@ -73,8 +73,12 @@ def local_admin_only(view):
     @never_cache
     def guarded(request, *args, **kwargs):
         # Return a generic response rather than a DEBUG 404 listing internal URLs.
-        if not (settings.DEBUG and getattr(settings, "CAREER_ACCOUNTS_DEMO_ENABLED", False)
-                and _loopback(request) and is_local_admin(request.user)):
+        from .staging_access import staging_mode, staging_request, STAGING_ADMIN_ROUTES
+        if staging_mode():
+            permitted = staging_request(request) and request.resolver_match.url_name in STAGING_ADMIN_ROUTES
+        else:
+            permitted = settings.DEBUG and getattr(settings, "CAREER_ACCOUNTS_DEMO_ENABLED", False) and _loopback(request)
+        if not (permitted and is_local_admin(request.user)):
             return HttpResponseNotFound("Page not found.")
         # Recheck current permission under the user-row lock, consistent with the
         # existing QA / consent transactions. No response or data is written here.

@@ -11,14 +11,16 @@ class Command(BaseCommand):
     def handle(self,*args,**options):
         if connection.vendor!='postgresql' or connection.in_atomic_block:
             raise CommandError('Run on the local PostgreSQL development installation.')
-        if not (settings.DEBUG and getattr(settings,'CAREER_ACCOUNTS_DEMO_ENABLED',False)
+        from career_accounts.staging_access import staging_mode
+        staging = staging_mode() and connection.settings_dict.get("HOST", "").endswith(".neon.tech")
+        if not staging and not (settings.DEBUG and getattr(settings,'CAREER_ACCOUNTS_DEMO_ENABLED',False)
                 and getattr(settings,'CAREER_SELF_SERVICE_ENABLED',True) is True
                 and getattr(settings,'CAREER_SELF_SERVICE_MATCHING_ENABLED',True) is True
                 and connection.settings_dict.get('HOST') in ('127.0.0.1','localhost','::1')
                 and connection.settings_dict.get('NAME')=='careerdon_dev'):
             raise CommandError('Expected local development database and existing self-service configuration. No settings changed.')
         failed=[]
-        self.stdout.write('CAREERDON — LOCAL RELEASE TECHNICAL AUDIT')
+        self.stdout.write('CAREERDON — STAGING REFERENCE AUDIT' if staging else 'CAREERDON — LOCAL RELEASE TECHNICAL AUDIT')
         try:
             with transaction.atomic():
                 with connection.cursor() as cursor:
@@ -67,4 +69,4 @@ class Command(BaseCommand):
         self.stdout.write('No participant data loaded; no approvals, records or settings changed.')
         self.stdout.write('Public deployment, independent validation, privacy/security/accessibility and company integration are separate.')
         if failed:raise CommandError('Local release checks incomplete: '+', '.join(failed))
-        self.stdout.write(self.style.SUCCESS('LOCAL TECHNICAL AUDIT: PASS'))
+        self.stdout.write(self.style.SUCCESS('STAGING TECHNICAL AUDIT: PASS' if staging else 'LOCAL TECHNICAL AUDIT: PASS'))

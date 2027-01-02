@@ -10,6 +10,6 @@
   {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
   <button class="primary wide" type="submit">Sign in</button>
 </form>
-<div class="auth-links"><a href="{% url 'career_accounts:password_reset' %}">Forgot password?</a></div>
+{% if not careerdon_staging %}<div class="auth-links"><a href="{% url 'career_accounts:password_reset' %}">Forgot password?</a></div>{% else %}<p class="muted">For test-account access problems, contact the project team.</p>{% endif %}
 <p class="auth-footer">New to CareerDON? <a href="{% url 'career_accounts:register' %}">Create an account</a></p>
 {% endblock %}

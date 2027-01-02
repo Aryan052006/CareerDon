@@ -24,7 +24,9 @@ def access(view):
     @wraps(view)
     @csrf_protect
     def wrapped(request,*args,**kwargs):
-        if not local_delivery_environment(request) or not db.ordinary(request.user):
+        from .staging_access import staging_mode, staging_request
+        available = staging_request(request) if staging_mode() else local_delivery_environment(request)
+        if not available or not db.ordinary(request.user):
             return HttpResponseNotFound("Page not found.")
         with transaction.atomic():
             owner = get_user_model().objects.select_for_update().filter(pk=request.user.pk).first()
