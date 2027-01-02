@@ -1,0 +1,69 @@
+{% extends 'career_accounts/shell.html' %}
+{% load static %}
+{% block title %}Careers from my skills{% endblock %}
+{% block breadcrumb %}Career discovery{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/student45.css' %}">{% endblock %}
+{% block content %}
+{% url 'career_accounts:skill_inventory' as inventory %}
+<div class="s45"><p><a class="primary" href="{% url 'career_accounts:skill_inventory' %}?counsel=1">Open my career counselling dashboard</a></p>
+<h1>Careers from my skills</h1>
+{% if not recorded %}
+<section><h2>Start with one skill you’ve used</h2><p>Choose an experience level and save it. You can leave the career blank. Learning goals alone won’t generate matches.</p></section>
+{% else %}
+<p>Based on {{ recorded }} saved experience level{{ recorded|pluralize }} across all branches. These are study options, not predictions of job success.</p>
+<section id="compare48">
+<h2>Where do my interests and skills overlap?</h2>
+{% url 'career_accounts:self_service_matching' as interests_url %}
+{% if comparison.state == 'ready' %}
+<p>Your strongest interest themes — <strong>{{ comparison.interests|join:", " }}</strong></p>
+<p>We checked your first {{ comparison.count }} interest matches against careers where you’ve tried a core skill. Each link is a suggested connection to a broader occupation. Several roles can share one occupation.</p>
+<div class="grid45">
+{% for card in comparison.cards %}
+<article><small>Related interest match · {{ card.occupation }}</small>
+<h3>{{ card.role }}</h3>
+{% if card.met %}<p>At study target — {{ card.met|join:", " }}</p>{% endif %}
+{% if card.practice %}<p>Practise further — {{ card.practice|join:", " }}</p>{% endif %}
+{% if card.unknown %}<p>Unassessed — {{ card.unknown|join:", " }}</p>{% endif %}
+<a href="{{ inventory }}?explore={{ card.pk }}">Explore {{ card.role }}</a></article>
+{% empty %}<p>No direct overlap found in this shortlist. You can explore both lists independently. A missing link says nothing about your potential.</p>{% endfor %}
+</div>
+<p>Shown in skill order. This comparison is temporary.</p>
+{% elif comparison.state == 'assessment' %}
+<p>Complete or review Career interests first. Your skill suggestions are still available below.</p>
+{% elif comparison.state == 'permission' %}
+<p>Interest matching is off. You can enable it in your interest recommendations, then return here to compare.</p>
+{% elif comparison.state == 'flat' %}
+<p>Your interest responses did not produce a ranked list. You can still explore your skills below.</p>
+{% elif comparison.state == 'unavailable' %}
+<p>The comparison is unavailable right now. Your skill suggestions remain available below.</p>
+{% else %}
+<p>Compare my saved skills with up to ten of my current Career interests matches for this view only. The comparison is not saved. Both original rankings stay unchanged.</p>
+<form method="post" action="{{ inventory }}?discover=1#compare48">{% csrf_token %}
+<input type="hidden" name="revision" value="{{ revision }}">
+<button type="submit" class="primary" name="compare48" value="yes">Compare my interests and skills</button></form>
+{% endif %}
+{% if interests_url %}<p><a href="{{ interests_url }}">View interest recommendations and permission</a></p>{% endif %}
+{% if comparison %}<a href="{{ inventory }}?discover=1">Back to skills only</a>{% endif %}
+</section>
+{% if primary %}
+<details><summary>How are these careers ordered?</summary>
+<p>We compare the share of core study targets you meet, then the share you’ve tried. Ties favour more recorded core skills, then more optional skills, then alphabetical order. Unassessed skills provide no evidence yet. Goals and branch do not change the order.</p></details>
+<h2>Core skills in common · {{ primary|length }} career{{ primary|length|pluralize }}</h2>
+<div class="grid45">
+{% for row in shown %}
+<article><small>{% if row.current %}Saved career · {% endif %}{{ row.used }} of {{ row.total }} core skills tried</small>
+<h3>{{ row.name }}</h3>
+{% if row.met %}<p><strong>At study target or above</strong><br>{{ row.met|join:", " }}</p>{% endif %}
+{% if row.practice %}<strong>Skills to practise</strong>{% for item in row.practice %}<p>{{ item.name }}<br>{{ item.current }} → {{ item.aim }}</p>{% endfor %}{% endif %}
+{% if row.unknown %}<p><strong>Unassessed</strong><br>{{ row.unknown|join:", " }}</p>{% endif %}
+{% if row.optional %}<p>Optional experience · {{ row.optional|join:", " }}</p>{% endif %}
+<a href="{{ inventory }}?explore={{ row.pk }}">Explore {{ row.name }}</a></article>
+{% endfor %}</div>
+{% if primary|length > 6 and not show_all %}<p><a href="?discover=1&amp;all=1">Show all {{ primary|length }} core matches</a></p>{% endif %}
+{% else %}<p>No core skill matches yet. Add other skills you’ve used to broaden the comparison.</p>{% endif %}
+{% if extra %}<section><h2>Other careers to explore</h2><p>These share optional skills only. They are listed alphabetically.</p>
+{% for row in extra %}<p><a href="{{ inventory }}?explore={{ row.pk }}">{{ row.name }}</a> · {{ row.optional|join:", " }}</p>{% endfor %}</section>{% endif %}
+{% if unmapped %}<p>Saved skills without direct career links yet — {{ unmapped|join:", " }}</p>{% endif %}
+{% endif %}
+<p><a class="primary" href="{{ inventory }}">Edit my skills</a> <a class="secondary" href="{{ inventory }}?profile=1">My skill profile</a></p>
+</div>{% endblock %}

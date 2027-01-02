@@ -1,0 +1,41 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Inspect assessment bank{% endblock %}
+{% block breadcrumb %}Assessments / Bank review / Inspect{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/assessment_review.css' %}">{% endblock %}
+{% block content %}
+<a class="review-back" href="{% url 'career_accounts:assessment_review' %}">← All assessment banks</a>
+<h1>{{ bank.title }}</h1>
+<div class="workspace-card review-notice">
+<strong>Read-only local review — not a test</strong>
+<p>Inspect actual stored wording and response labels. Do not collect responses, redistribute question content or interpret this page as authorization to serve assessments.</p>
+</div>
+{% if bank.blockers %}
+<div class="workspace-card">{% for blocker in bank.blockers %}<p>{{ blocker }}</p>{% endfor %}</div>
+{% else %}
+<div class="workspace-card">
+  <div class="review-heading"><h2>Bank identity</h2><span class="state complete">Technical check passed</span></div>
+  <dl class="catalog-data">
+    <div><dt>Version</dt><dd>{{ bank.version }}</dd></div>
+    <div><dt>Language</dt><dd>{{ bank.language }}</dd></div>
+    <div><dt>Item count</dt><dd>{{ bank.item_count }}</dd></div>
+    <div><dt>Scoring dimensions</dt><dd>{{ bank.dimension_count }}</dd></div>
+    <div><dt>Bank state</dt><dd>Internal only</dd></div>
+    <div><dt>Source state</dt><dd>Research only</dd></div>
+  </dl>
+  <p class="review-hash"><strong>Bank fingerprint:</strong> {{ bank.bank_fingerprint }}</p>
+</div>
+<h2>Question wording and choices</h2>
+<p class="muted">Labels are listed in their stored sequence, with no answer-selection controls and no keys or scoring values.</p>
+<div class="review-question-list">
+{% for item in items %}
+<section class="workspace-card review-question">
+  <p class="review-number">Item {{ item.number }} of {{ bank.item_count }}</p>
+  <h3>{{ item.prompt }}</h3>
+  <ul class="review-options">{% for option in item.options %}<li>{{ option }}</li>{% endfor %}</ul>
+</section>
+{% endfor %}
+</div>
+<a class="secondary" href="{% url 'career_accounts:assessment_review' %}">Return to all banks</a>
+{% endif %}
+{% endblock %}

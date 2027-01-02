@@ -1,0 +1,84 @@
+role,code,occupation
+Frontend Developer,15-1254.00,Web Developers
+Backend Developer,15-1254.00,Web Developers
+Full Stack Developer,15-1254.00,Web Developers
+Software Engineer,15-1252.00,Software Developers
+Distributed Systems Engineer,15-1252.00,Software Developers
+Software Test Engineer,15-1253.00,Software Quality Assurance Analysts and Testers
+Cloud Engineer,15-1299.08,Computer Systems Engineers/Architects
+Site Reliability Engineer,15-1244.00,Network and Computer Systems Administrators
+Network Engineer,15-1241.00,Computer Network Architects
+Security Operations Analyst,15-1212.00,Information Security Analysts
+Network Security Engineer,15-1299.05,Information Security Engineers
+ML Engineer,15-2051.00,Data Scientists
+Computer Vision Engineer,15-1221.00,Computer and Information Research Scientists
+NLP Engineer,15-1221.00,Computer and Information Research Scientists
+Generative AI Engineer,15-1221.00,Computer and Information Research Scientists
+Data Analyst,15-2051.01,Business Intelligence Analysts
+Data Scientist,15-2051.00,Data Scientists
+Data Engineer,15-1243.01,Data Warehousing Specialists
+Embedded Firmware Engineer,15-1252.00,Software Developers
+IoT Developer,17-2072.00,"Electronics Engineers, Except Computer"
+Edge AI Developer,17-2061.00,Computer Hardware Engineers
+Digital Design Engineer,17-2061.00,Computer Hardware Engineers
+Verification Engineer,17-2061.00,Computer Hardware Engineers
+RF Engineer,17-2072.00,"Electronics Engineers, Except Computer"
+Wireless Network Engineer,15-1241.01,Telecommunications Engineering Specialists
+Power Systems Engineer,17-2071.00,Electrical Engineers
+Electrical Design Engineer,17-2071.00,Electrical Engineers
+Grid Integration Engineer,17-2071.00,Electrical Engineers
+Electric Vehicle Engineer,17-2141.02,Automotive Engineers
+Battery Systems Engineer,17-2071.00,Electrical Engineers
+Automotive Design Engineer,17-2141.02,Automotive Engineers
+Vehicle Dynamics Engineer,17-2141.02,Automotive Engineers
+Thermal Engineer,17-2141.00,Mechanical Engineers
+CFD Engineer,17-2141.00,Mechanical Engineers
+Mechanical Design Engineer,17-2141.00,Mechanical Engineers
+Product Design Engineer,17-2141.00,Mechanical Engineers
+Manufacturing Engineer,17-2112.03,Manufacturing Engineers
+Production Planner,17-2112.00,Industrial Engineers
+Quality Engineer,17-2112.00,Industrial Engineers
+Construction Planner,11-9021.00,Construction Managers
+Land Surveyor,17-1022.00,Surveyors
+BIM Engineer,17-3011.00,Architectural and Civil Drafters
+Structural Engineer,17-2051.00,Civil Engineers
+Geotechnical Engineer,17-2051.00,Civil Engineers
+Chemical Process Engineer,17-2041.00,Chemical Engineers
+Process Simulation Engineer,17-2041.00,Chemical Engineers
+Aerodynamics Engineer,17-2011.00,Aerospace Engineers
+Avionics Engineer,17-2011.00,Aerospace Engineers
+Flight Dynamics Engineer,17-2011.00,Aerospace Engineers
+Instrumentation Engineer,17-2072.00,"Electronics Engineers, Except Computer"
+Automation Engineer,17-2199.05,Mechatronics Engineers
+Control Systems Engineer,17-2199.05,Mechatronics Engineers
+Robotics Engineer,17-2199.08,Robotics Engineers
+Robot Integration Engineer,17-2199.08,Robotics Engineers
+Biomedical Engineer,17-2031.00,Bioengineers and Biomedical Engineers
+Medical Imaging Engineer,17-2031.00,Bioengineers and Biomedical Engineers
+Clinical Engineer,17-2031.00,Bioengineers and Biomedical Engineers
+Bioinformatics Analyst,19-1029.01,Bioinformatics Scientists
+Computational Biologist,19-1029.01,Bioinformatics Scientists
+Bioprocess Engineer,17-2041.00,Chemical Engineers
+Biomaterials Engineer,17-2131.00,Materials Engineers
+Environmental Engineer,17-2081.00,Environmental Engineers
+Water Treatment Engineer,17-2051.02,Water/Wastewater Engineers
+Waste Management Specialist,17-2081.00,Environmental Engineers
+Supply Chain Analyst,13-1081.02,Logistics Analysts
+Operations Research Analyst,15-2031.00,Operations Research Analysts
+Industrial Engineer,17-2112.00,Industrial Engineers
+Metallurgical Engineer,17-2131.00,Materials Engineers
+Materials Engineer,17-2131.00,Materials Engineers
+Agricultural Engineer,17-2021.00,Agricultural Engineers
+Irrigation Engineer,17-2021.00,Agricultural Engineers
+Precision Agriculture Specialist,17-2021.00,Agricultural Engineers
+Marine Engineer,17-2121.00,Marine Engineers and Naval Architects
+Naval Architect,17-2121.00,Marine Engineers and Naval Architects
+Mine Planning Engineer,17-2151.00,"Mining and Geological Engineers, Including Mining Safety Engineers"
+Mineral Processing Engineer,17-2151.00,"Mining and Geological Engineers, Including Mining Safety Engineers"
+Mine Surveyor,17-1022.00,Surveyors
+Reservoir Engineer,17-2171.00,Petroleum Engineers
+Energy Systems Analyst,17-2199.03,"Energy Engineers, Except Wind and Solar"
+Petroleum Geologist,19-2042.00,"Geoscientists, Except Hydrologists and Geographers"
+Textile Engineer,17-2112.03,Manufacturing Engineers
+Textile Technologist,17-2131.00,Materials Engineers
+Textile Quality Engineer,17-2112.00,Industrial Engineers

@@ -1,0 +1,44 @@
+{% extends 'career_accounts/shell.html' %}
+{% load static %}
+{% block title %}My career report{% endblock %}
+{% block breadcrumb %}My reports{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/student45.css' %}"><link rel="stylesheet" href="{% static 'career_accounts/counsel53.css' %}">{% endblock %}
+{% block content %}
+{% url 'career_accounts:skill_inventory' as inv %}
+<div class="s45 counsel53 c53-report">
+<header><h1>My career development report</h1><p>Current account view · {% now "j F Y" %}</p></header>
+<div class="action-row no-print"><a class="secondary" href="{{ inv }}?counsel=1">Back to counselling</a><a class="secondary" href="{{ inv }}">Edit my skills</a></div>
+<section>
+<h2>My profile</h2>
+<div class="c53-stats"><div><strong>{{ recorded_count }}</strong><span>Skills recorded</span></div><div><strong>{{ goal_count }}</strong><span>Learning goals</span></div><div><strong>{{ total }}</strong><span>Career paths considered</span></div></div>
+{% if profile_stage %}<p>Education stage — {{ profile_stage }}</p>{% endif %}
+<form method="get" action="{{ inv }}"><input type="hidden" name="counsel" value="1"><input type="hidden" name="report" value="1"><label>Career for this report<select name="role"><option value="">My learning goals only</option>{% for pk,name in roles %}<option value="{{ pk }}" {% if target == pk %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label><button class="secondary">Update report target</button></form>
+{% if target_row %}<h3>{{ target_row.name }}</h3><p>{{ target_row.met|length }} of {{ target_row.total }} core study targets met.</p>
+{% if target_row.met %}<p><strong>Recorded strengths</strong> — {{ target_row.met|join:", " }}</p>{% endif %}
+{% if target_row.practice %}<p><strong>Practise further</strong> — {{ target_row.practice|join:", " }}</p>{% endif %}
+{% if target_row.unknown %}<p><strong>Unassessed</strong> — {{ target_row.unknown|join:", " }}</p>{% endif %}{% else %}<p>No specific career selected for this report.</p>{% endif %}
+</section>
+<section>
+<h2>Assessment summaries and career directions</h2>
+<form method="post" action="{{ inv }}?counsel=1&amp;report=1{% if target %}&amp;role={{ target }}{% endif %}">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}"><p>Choose whether to include your current verified assessment summaries and, if matching permission is current, an interest-and-skill comparison. Nothing is added to stored assessment records.</p><button class="primary" name="counsel50" value="report">Generate full career report</button></form>
+{% if interest_status == 'ready' %}<p>Strongest interest themes — {{ themes|join:", " }}.</p>{% elif reflect_requested %}<p>Combined interest comparison unavailable. The directions below use recorded skills only.</p>{% else %}<p>Current view uses saved skills. Generate the full report to include completed assessments.</p>{% endif %}
+{% if reflect_requested %}
+{% for card in reflections %}
+<article><h3>{{ card.title }}</h3><p>{{ card.data.explanation }}</p>
+<dl>{% for row in card.data.rows %}<dt>{{ row.label }}</dt><dd>{{ row.raw }} / {{ row.maximum }}</dd>{% endfor %}</dl>
+{% if card.data.note %}<p>{{ card.data.note }}</p>{% endif %}</article>
+{% empty %}<p>No verified completed assessment summaries.</p>{% endfor %}
+{% endif %}
+<h3>Career directions to explore</h3><p>Up to eight leading displayed directions. The full catalogue remains available in career counselling.</p>
+{% if rows %}
+<table><thead><tr><th scope="col">Career</th><th scope="col">Core targets met</th><th scope="col">Interest pattern</th></tr></thead><tbody>
+{% for r in rows %}<tr><th scope="row">{{ r.name }}</th><td>{{ r.met|length }} / {{ r.total }}</td><td>{% if r.interest %}{{ r.interest.band }}{% else %}Not compared{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p>Record relevant experience or complete the interest assessment to discover more options.</p>{% endif %}
+</section>
+<section><h2>My learning plan{% if target_name %} — {{ target_name }}{% endif %}</h2>
+{% if problem %}<p>Catalogue prerequisites need review.</p>{% else %}<ol>{% for step in plan %}<li><strong>{{ step.name }}</strong> · {{ step.state }}<p>{{ step.action }} Aim for {{ step.level_label }}.</p></li>{% empty %}<p>No outstanding targets or learning goals selected.</p>{% endfor %}</ol>{% endif %}
+</section>
+<section><h2>Using this report</h2><p>Skill coverage is based on self-reported experience and draft study targets. Occupational interests use broader reference examples. Personality, preferences and reasoning practice are descriptive context. Results are for reflection and exploration, not job eligibility, validated proficiency or a prediction of success.</p><p>This account view is generated on request. CareerDON does not create a server-side report history here. Keep printed copies private.</p><p class="no-print">To save your report, press Ctrl+P and choose Save as PDF. Avoid sharing personal details without your permission.</p></section>
+</div>
+{% endblock %}

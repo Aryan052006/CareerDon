@@ -1,0 +1,12 @@
+{% extends "career_accounts/self_service_base.html" %}
+{% block assessment_content %}
+<h1>Manage my assessment data</h1><p>Delete your own responses and result to start again. Deleted data cannot be recovered through this application.</p>
+{% for row in rows %}
+<section class="workspace-card"><h2>{{ row.config.title }}</h2><p>{% if row.status == 'completed' %}Completed{% else %}In progress{% endif %}</p>
+<form method="post" action="{% url 'career_accounts:self_service_delete' row.config.slug row.id %}">{% csrf_token %}
+<input type="hidden" name="revision" value="{{ row.revision }}">
+<p><label><input type="checkbox" name="confirm" value="yes" required> Permanently delete this assessment's saved answers and result.</label></p>
+<button class="secondary" type="submit">Delete assessment</button>
+</form></section>
+{% empty %}<section class="workspace-card"><p>No saved self-service assessments.</p></section>{% endfor %}
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "career_accounts/demo_base.html" %}
+{% load static %}
+{% block title %}Guided assessment journey{% endblock %}
+{% block breadcrumb %}Assessments / Guided journey{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/assessment_journey.css' %}">{% endblock %}
+{% block qa_content %}
+<h1>Guided assessment journey</h1>
+<p class="muted">Explore how the four assessment areas work together using a predefined fictional case.</p>
+{% if not journey %}
+<section class="workspace-card qa-card">
+  <h2>Choose a fictional case</h2>
+  <p>Each case contains invented, fixed answers for all 116 item positions. This exercise does not ask for your own responses or measure your abilities, interests or personality.</p>
+  <form method="post" action="{% url 'career_accounts:journey_start' %}">
+    {% csrf_token %}
+    <input type="hidden" name="notice" value="{{ notice }}">
+    <fieldset class="qa-options">
+      <legend>Test scenario</legend>
+      {% for case in cases %}
+      <label class="qa-option journey-case">
+        <input type="radio" name="case_key" value="{{ case.key }}" required {% if forloop.first %}checked{% endif %}>
+        <span><strong>{{ case.title }}</strong><span class="journey-desc">{{ case.description }}</span></span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <label class="qa-check journey-check">
+      <input type="checkbox" name="fictional" value="yes" required>
+      <span>I understand that only the selected fictional case, version references, progress and fixed-case score summaries will be saved to this local account. I can delete the journey at any time. This is not consent to personal testing.</span>
+    </label>
+    <div class="qa-controls"><button type="submit" class="primary">Start guided journey</button><a href="{% url 'career_accounts:journey_manage' %}">Manage journey data</a></div>
+  </form>
+</section>
+{% else %}
+<section class="workspace-card journey-progress">
+  <div class="journey-heading">
+    <div><h2>{{ journey.title }}</h2><p class="muted">{{ completed_steps }} of 4 assessment stages saved · {{ total_items }} of 116 fixed inputs processed</p></div>
+    <span class="state {% if journey.status == 'completed' %}complete{% endif %}">{% if journey.status == 'completed' %}Finalized{% else %}In progress{% endif %}</span>
+  </div>
+  <progress class="journey-meter" value="{{ completed_steps }}" max="4" aria-label="Saved assessment stages">{{ percent }}%</progress>
+  <small>{{ percent }}% complete · Saved to this local account</small>
+</section>
+<div class="journey-grid">
+{% for step in steps %}
+  <section class="workspace-card journey-step {% if step.state == 'next' %}journey-current{% endif %}">
+    <div class="journey-heading">
+      <div><h3>{{ step.title }}</h3><p class="muted">{{ step.count }} fixed input positions</p></div>
+      <span class="state {% if step.state == 'saved' %}complete{% endif %}">{% if step.state == 'saved' %}Saved{% elif step.state == 'next' %}Next{% else %}Waiting{% endif %}</span>
+    </div>
+    {% if step.summary %}
+    <dl class="qa-results journey-results">
+      {% for dim in step.summary.dimensions %}
+        <div><dt>{{ dim.name }}</dt><dd>{{ dim.raw }}</dd></div>
+      {% endfor %}
+    </dl>
+    <small class="muted">Raw fictional values · not norms or personal scores</small>
+    {% if step.summary.scoring_status == "needs_interest_review" %}
+      <p class="muted">The fictional interest vector is flat; it does not distinguish career options.</p>
+    {% endif %}
+    {% elif step.state == 'next' %}
+      <p>Process the preset inputs with this bank's versioned scoring algorithm, then save this step.</p>
+      <form method="post" action="{% url 'career_accounts:journey_step' journey.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="step" value="{{ step.key }}">
+        <input type="hidden" name="revision" value="{{ journey.revision }}">
+        <button class="primary" type="submit">Calculate and save step</button>
+      </form>
+    {% else %}
+      <p class="muted">Available after the previous stage is saved.</p>
+    {% endif %}
+  </section>
+{% endfor %}
+</div>
+{% if journey.status == "completed" %}
+<section class="workspace-card qa-card">
+  <h2>Fictional assessment journey completed</h2>
+  <p>All four version-pinned scoring summaries are saved and checked against the predefined inputs. No personal result, occupational ranking or counselling recommendation has been generated.</p>
+  <div class="qa-controls"><a class="primary" href="{% url 'career_accounts:psychometric_dashboard' %}">Open results dashboard</a><a class="primary" href="{% url 'career_accounts:journey_counselling' %}">Open guided career counselling</a><a class="secondary" href="{% url 'career_accounts:assessments' %}">Return to assessments</a></div>
+</section>
+{% elif not next_step %}
+<section class="workspace-card qa-card">
+  <h2>Review and finalize</h2>
+  <p>All four results are saved. Review the summaries above before locking this fictional journey.</p>
+  <form method="post" action="{% url 'career_accounts:journey_finish' journey.id %}">
+    {% csrf_token %}
+    <input type="hidden" name="revision" value="{{ journey.revision }}">
+    <label class="qa-check"><input type="checkbox" name="confirm" value="yes" required><span>Finalize these fixed fictional results.</span></label>
+    <div class="qa-controls"><button class="primary" type="submit">Finalize journey</button></div>
+  </form>
+</section>
+{% endif %}
+<div class="qa-controls"><a href="{% url 'career_accounts:assessments' %}">Exit to assessments</a><a href="{% url 'career_accounts:journey_manage' %}">Manage journey data</a></div>
+{% endif %}
+{% endblock %}

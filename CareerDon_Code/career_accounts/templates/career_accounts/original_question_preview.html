@@ -1,0 +1,35 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}{{ config.title }} — Original question review{% endblock %}
+{% block breadcrumb %}Assessments / Original questions / {{ config.title }}{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/original_question_preview.css' %}"><script src="{% static 'career_accounts/original_question_preview.js' %}" defer></script>{% endblock %}
+{% block content %}
+<main class="oqp" id="oqp">
+<p><a href="{% url 'career_accounts:original_question_catalog' %}">← All original question banks</a></p>
+<h1>{{ config.title }}</h1>
+<p class="muted">{{ config.instruction }}</p>
+<div class="workspace-card oqp-notice"><strong>Staff-only question review</strong><p>Actual registered wording, in its stored order. Selections are temporary page controls only, not participant responses. Nothing is submitted, saved or scored.</p></div>
+<div class="workspace-card oqp-body">
+<div id="oqp-status" hidden><div class="oqp-progress-row"><span id="oqp-position" aria-live="polite"></span><strong id="oqp-count" aria-live="polite"></strong></div><progress id="oqp-progress" max="{{ questions|length }}" value="0" aria-label="Temporary selections made"></progress></div>
+{% for item in questions %}
+<section class="oqp-question" data-number="{{ item.number }}">
+  <p class="oqp-number">Question {{ item.number }} of {{ questions|length }}</p>
+  <fieldset class="oqp-options"><legend tabindex="-1">{{ item.prompt }}</legend>
+    {% for option in item.options %}
+    <label class="oqp-option"><input type="radio" name="review-choice-{{ item.number }}" autocomplete="off"><span>{{ option }}</span></label>
+    {% endfor %}
+  </fieldset>
+</section>
+{% endfor %}
+<div id="oqp-end" hidden><h2 tabindex="-1">End of question review</h2><p>You have reached the end of this registered bank. No responses or scoring results were recorded. Document actual review findings in the private worksheet.</p></div>
+<div id="oqp-controls" hidden class="oqp-controls">
+  <button type="button" class="secondary" id="oqp-prev">Previous</button>
+  <button type="button" class="primary" id="oqp-next">Next question</button>
+  <button type="button" class="secondary" id="oqp-clear">Clear selection</button>
+  <button type="button" class="secondary" id="oqp-reset">Reset preview</button>
+</div>
+<noscript><p>All questions are displayed because JavaScript is disabled. Selections are not saved.</p></noscript>
+</div>
+<div class="workspace-card oqp-credits"><h2>Source and review notes</h2><p>{{ config.credit }}</p><p>{{ publisher }} · Registered version: {{ version }}</p><p>{{ config.facts }}</p><ul>{% for label,url in config.refs %}<li><a href="{{ url }}" rel="noopener noreferrer" target="_blank">{{ label }}</a></li>{% endfor %}</ul><p>{{ config.measurement }}</p></div>
+</main>
+{% endblock %}

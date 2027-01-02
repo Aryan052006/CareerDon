@@ -1,0 +1,25 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block breadcrumb %}{{ page.title }}{% endblock %}
+{% block content %}
+<header class="cd-page-heading">
+  <h1>{{ page.title }}</h1><p class="muted">{{ page.description }}</p>
+</header>
+{% if self_service and workflow_enabled and section == "pathway" %}<p><a class="primary" href="{% url 'career_accounts:skill_inventory' %}?counsel=1#roadmap">Build my learning plan</a></p>{% endif %}
+{% if self_service and workflow_enabled and section == 'recommendations' %}<p><a class="secondary" href="{% url 'career_accounts:skill_inventory' %}?discover=1">Discover careers from my saved skills</a></p>{% endif %}
+<section class="workspace-card cd-launch">
+  {% if self_service and section == "reports" %}<div><h2>My career development report</h2><p>Generate a current account-specific summary of your skills, completed assessments, career directions and learning plan.</p></div>{% elif self_service and section == "recommendations" %}<div><h2>My career directions</h2><p>Explore your recorded skills and career interests together. Use your saved goals to compare future skill coverage and build a learning plan.</p></div>{% else %}<div><h2>{{ page.main_title }}</h2><p>{{ page.main_text }}</p></div>{% endif %}
+  {% if workflow_enabled %}
+  <div class="action-row">{% if self_service and section == "reports" %}<a class="primary" href="{% url 'career_accounts:skill_inventory' %}?counsel=1&amp;report=1">Open my career report</a><a class="secondary" href="{% url page.route %}">My assessment results</a>{% elif self_service and section == "recommendations" %}<a class="primary" href="{% url 'career_accounts:skill_inventory' %}?counsel=1">Open my career counselling dashboard</a><a class="secondary" href="{% url page.route %}">View my recommendations (interests only)</a>{% else %}<a class="primary" href="{% url page.route %}">{{ page.action }}</a>{% endif %}<a class="secondary" href="{% url page.secondary_route %}">{{ page.secondary }}</a></div>
+  {% else %}<span class="state">Personal workflow unavailable</span>{% endif %}
+</section>
+<h2 class="section-heading">What to expect</h2>
+<div class="cd-detail-grid">
+  {% for title,description in page.details %}
+  <article class="workspace-card cd-detail"><h3>{{ title }}</h3><p>{{ description }}</p></article>
+  {% endfor %}
+</div>
+{% if section == 'reports' and workflow_enabled and not self_service %}
+<section class="workspace-card cd-manage"><h2>Manage your career plan</h2><p>Open your inventory to revise or delete your current plan. The planning report is generated from that plan.</p><a href="{% url 'career_accounts:personal_planning' %}">Manage my plan</a></section>
+{% endif %}
+{% endblock %}

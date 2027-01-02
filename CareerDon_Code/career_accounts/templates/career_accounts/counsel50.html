@@ -1,0 +1,63 @@
+{% extends 'career_accounts/shell.html' %}
+{% load static %}
+{% block title %}Career counselling{% endblock %}
+{% block breadcrumb %}Career counselling{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/student45.css' %}">
+<link rel="stylesheet" href="{% static 'career_accounts/counsel53.css' %}">
+{% endblock %}
+{% block content %}
+{% url 'career_accounts:skill_inventory' as inv %}
+<div class="s45 counsel53">
+<header><h1>My career counselling</h1><p>Explore careers using the skills you have recorded and your interests.</p></header>
+<div class="c53-stats"><div><strong>{{ recorded_count }}</strong><span>Skills recorded</span></div><div><strong>{{ goal_count }}</strong><span>Learning goals</span></div><div><strong>{{ total }}</strong><span>Career paths</span></div></div>
+<nav aria-label="Counselling sections" class="c53-nav no-print"><a href="#directions">Career directions</a><a href="#reflection">Assessments</a><a href="#growth">Skill growth</a><a href="#roadmap">Learning plan</a></nav>
+<div class="action-row"><a class="secondary" href="{{ inv }}">Edit my skills</a><a class="secondary" href="{{ inv }}?profile=1">My skill profile</a><a class="secondary" href="{% url 'career_accounts:self_service_matching' %}">Interest assessment &amp; permission</a><a class="secondary" href="{{ inv }}?counsel=1&amp;report=1{% if target %}&amp;role={{ target }}{% endif %}">My career report</a></div>
+<section id="directions">
+<h2>Career directions</h2>
+{% if interest_status == 'ready' %}
+<p>Your strongest interest themes: {{ themes|join:", " }}.</p>
+<p>We considered all {{ total }} catalogue roles, using interest profiles wherever a verified reference link exists. These suggestions balance two separate pieces of evidence. A career appears among the leading options when no comparable career improves either measure without reducing the other. Some links use broader occupational examples. Skill levels and targets are self-reported and editorial study guidance.</p>
+{% elif interest_status == 'permission' %}<p>Enable interest matching in your interest recommendations first.</p>
+{% elif interest_status == 'assessment' %}<p>Complete or review your career interests assessment first.</p>
+{% elif interest_status == 'flat' %}<p>Your interest pattern cannot currently be compared. Explore your skills or retake the assessment.</p>
+{% elif interest_status == 'unavailable' %}<p>Interest comparison is unavailable. Your skill options remain accessible.</p>
+{% else %}<p>Currently showing directions based on saved skills. Add your completed interest assessment to explore both dimensions together.</p>{% endif %}
+<form method="post" action="{{ inv }}?counsel=1">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}"><button class="primary" name="counsel50" value="combine">Use my interests and skills</button><p>By selecting this action, you request a temporary combined comparison of your saved skills and completed interest answers. Current interest-matching permission is also required. It does not change your saved profile.</p></form>
+{% if rows %}
+<div class="grid45">
+{% for r in rows %}<article><h3>{{ r.name }}</h3>
+{% if r.interest %}<p>{{ r.interest.band }} · {{ r.interest.theme|join:", " }}</p>{% endif %}
+<p>{{ r.met|length }} of {{ r.total }} core study targets met</p>{% if r.total %}<meter min="0" max="{{ r.total }}" value="{{ r.met|length }}" aria-label="{{ r.name }} study targets met"></meter>{% endif %}
+{% if r.met %}<p><strong>Recorded strengths</strong> — {{ r.met|join:", " }}</p>{% endif %}
+{% if r.practice %}<p><strong>Practise further</strong> — {{ r.practice|join:", " }}</p>{% endif %}
+{% if r.unknown %}<p><strong>Unassessed</strong> — {{ r.unknown|join:", " }}</p>{% endif %}
+<a href="{{ inv }}?explore={{ r.pk }}">Explore skills</a> · <a href="{{ inv }}?counsel=1&amp;role={{ r.pk }}#roadmap">View learning plan</a></article>{% endfor %}</div>
+{% else %}<p>Save experience with relevant skills to discover additional directions. You can browse every role below.</p>{% endif %}
+{% if has_more %}<p>More leading directions are available in the full career list.</p>{% endif %}
+<details><summary>Explore all {{ total }} careers</summary>
+{% for r in all_rows %}<p><a href="{{ inv }}?counsel=1&amp;role={{ r.pk }}#roadmap">{{ r.name }}</a> · {{ r.met|length }} of {{ r.total }} study targets met{% if r.interest %} · {{ r.interest.band }}{% else %} · Interest comparison unavailable{% endif %}</p>{% endfor %}</details>
+<p>Topic coverage and interest similarity are exploration indicators. They do not determine job eligibility or predict success.</p>
+</section>
+<section id="reflection">
+<h2>Assessment reflection</h2>
+<p>Review personality, work preferences and reasoning practice alongside your career choices. These summaries provide context and do not exclude or rank careers.</p>
+<form method="post" action="{{ inv }}?counsel=1#reflection">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}"><button class="secondary" name="counsel50" value="reflect">View my other assessment summaries</button></form>
+{% if reflect_requested %}{% for card in reflections %}<article><h3>{{ card.title }}</h3><p>{{ card.data.explanation }}</p>
+{% for row in card.data.rows %}<p>{{ row.label }} · {{ row.raw }} / {{ row.maximum }}</p>{% endfor %}
+<p>{{ card.data.note }}</p></article>{% empty %}<p>No verified completed summaries are available.</p>{% endfor %}{% endif %}
+</section>
+<section id="growth"><h2>What if I develop my skills?</h2><p>{{ goal_count }} learning goals selected in My Skills. Choose a hypothetical level to calculate how many additional core study targets could be met. This does not update your experience.</p>
+<form action="{{ inv }}?counsel=1#growth" method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+<label>Assume my goals reach<select name="level"><option value="1">Studied basics</option><option value="2">Practised with guidance</option><option value="3" selected>Used independently</option><option value="4">Applied in complex projects</option></select></label>
+<button class="primary" name="counsel50" value="simulate">Compare future skill coverage</button></form>
+{% if sim_requested %}<div class="grid45">{% for r in simulation %}<article><h3>{{ r.name }}</h3><p>{{ r.now }} → {{ r.future }} of {{ r.total }} core targets</p><p>Additional topics met — {{ r.added|join:", " }}</p><a href="{{ inv }}?counsel=1&amp;role={{ r.pk }}#roadmap">View learning plan</a></article>{% empty %}<p>No additional core targets met at this level. Add goals or try another hypothetical level.</p>{% endfor %}</div>{% endif %}
+</section>
+<section id="roadmap"><h2>My learning plan</h2>
+<form method="get" action="{{ inv }}#roadmap"><input type="hidden" name="counsel" value="1"><label>Career to explore<select name="role"><option value="">My learning goals only</option>{% for pk,name in roles %}<option value="{{ pk }}" {% if pk == target %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label><button class="secondary">Build plan</button></form>
+{% if target_name %}<h3>{{ target_name }}</h3>{% endif %}
+{% if problem %}<p>Catalogue prerequisite links need review.</p>{% else %}
+<ol>{% for step in plan %}<li><strong>{{ step.name }}</strong> · {{ step.state }}<p>{{ step.action }} Aim for {{ step.level_label }}.</p></li>{% empty %}<p>No outstanding core targets or learning goals selected.</p>{% endfor %}</ol>{% endif %}
+<a href="{{ inv }}">Update my actual experience</a>
+</section>
+<p class="no-print">Use your browser’s Print or Save as PDF option to keep a copy of the current view. Expand any details you want included before printing.</p>
+</div>{% endblock %}

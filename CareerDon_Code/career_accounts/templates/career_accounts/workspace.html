@@ -1,0 +1,70 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Workspace{% endblock %}
+{% block content %}
+<header class="cd-page-heading">
+  <p class="eyebrow">CAREER CLARITY WORKSPACE</p>
+  <h1>Welcome, {{ user.get_username }}</h1>
+  <p class="muted">Discover your interests, explore career directions and plan your next steps.</p>
+</header>
+<div class="feature-card dashboard-feature cd-hero">
+  <div class="feature-copy">
+    <h2>Discover your career direction.</h2>
+    <p>Understand the work you enjoy, reflect on your preferences and build a practical plan for a career you want to explore.</p>
+    <div class="action-row">
+      <a class="primary" href="{% url 'career_accounts:front_assessments' %}">View assessments</a>
+      <a class="secondary" href="{% url 'career_accounts:front_careers' %}">Explore careers</a>
+    </div>
+  </div>
+  <div class="feature-action">
+    {% if not granted %}
+      <span class="state">Consent needed</span><h3>Review your privacy choices.</h3>
+      <p>A local profile is optional. Decide what you want to share.</p>
+      <a class="secondary" href="{% url 'career_accounts:consent' %}">Review consent</a>
+    {% elif not profile_complete %}
+      <span class="state">Profile not saved</span><h3>Prepare your optional career profile.</h3>
+      <p>Record the career background you choose to share.</p>
+      <a class="secondary" href="{% url 'career_accounts:profile' %}">Create profile</a>
+    {% else %}
+      <span class="state complete">Profile saved</span><h3>Your profile setup is ready.</h3>
+      <p>Each assessment has its own voluntary consent and saved progress.</p>
+      <a class="secondary" href="{% url 'career_accounts:profile' %}">Edit profile</a>
+    {% endif %}
+    <div class="setup-meter">
+      <div class="meter-label"><strong>Profile setup</strong><span>{{ setup.steps }} of 2 steps</span></div>
+      <progress value="{{ setup.steps }}" max="2" aria-label="Profile setup progress">{{ setup.steps }} of 2</progress>
+    </div>
+  </div>
+</div>
+<div class="stat-grid cd-profile-stats">
+  <div><p>Account</p><strong>Active</strong></div>
+  <div><p>Profile access</p><strong>{% if granted %}Enabled{% else %}Disabled{% endif %}</strong></div>
+  <div><p>Career profile</p><strong>{% if profile_complete %}Saved{% else %}Not saved{% endif %}</strong></div>
+</div>
+<div class="section-lead"><h2>Your career-discovery journey</h2><p class="muted">Start with an available assessment, then review your individual results.</p></div>
+<div class="workflow-grid cd-journey">
+  <article class="workflow-step"><h3>Discover your interests</h3><p>Reflect on your interests, personality, reasoning practice and work preferences.</p><a href="{% url 'career_accounts:front_assessments' %}">View assessments →</a></article>
+  <article class="workflow-step"><h3>Explore career directions</h3><p>Review interest-based suggestions and their explanations.</p><a href="{% url 'career_accounts:front_recommendations' %}">View recommendations →</a></article>
+  <article class="workflow-step"><h3>Review your skills</h3><p>Choose a role and reflect on your experience and learning goals.</p><a href="{% url 'career_accounts:front_skill_gaps' %}">Open skill overview →</a></article>
+  <article class="workflow-step"><h3>Plan your development</h3><p>Review suggested activities and bring your plan together in a report.</p><a href="{% url 'career_accounts:front_pathway' %}">View learning pathway →</a></article>
+</div>
+<div class="dashboard-lower">
+  <section>
+    <h2 class="section-heading">Your results and plan</h2>
+    <div class="workspace-card module-list">
+      <a class="module-row" href="{% url 'career_accounts:front_recommendations' %}"><span class="module-mark" aria-hidden="true">✧</span><span><strong>Career recommendations</strong><span>Explore your interest-based career directions.</span></span><span class="row-arrow" aria-hidden="true">›</span></a>
+      <a class="module-row" href="{% url 'career_accounts:front_skill_gaps' %}"><span class="module-mark" aria-hidden="true">▥</span><span><strong>Skill gap analysis</strong><span>Understand self-reported experience and learning goals.</span></span><span class="row-arrow" aria-hidden="true">›</span></a>
+      <a class="module-row" href="{% url 'career_accounts:front_reports' %}"><span class="module-mark" aria-hidden="true">▤</span><span><strong>My reports</strong><span>Review assessment summaries and your current plan.</span></span><span class="row-arrow" aria-hidden="true">›</span></a>
+    </div>
+  </section>
+  <section>
+    <h2 class="section-heading">Your information</h2>
+    <div class="workspace-card privacy-card">
+      <h3>You remain in control.</h3>
+      <p>Profile information is optional. Each personal workflow has its own permission and data-management controls.</p>
+      <div class="privacy-line"><span>Privacy choices</span><strong>{% if granted %}Enabled{% else %}Not enabled{% endif %}</strong></div>
+      <div class="privacy-line"><span>Career profile</span><strong>{% if profile_complete %}Saved{% else %}Not available{% endif %}</strong></div>
+      <a href="{% url 'career_accounts:consent' %}">Manage privacy and consent</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+<h2>Sources and credits</h2>
+<p class="ic-note">These are the registered references used for the saved fictional demonstration and technical checks. Product-use and final attribution review are separate.</p>
+{% for credit in data.credits %}
+<div class="ic-card">
+  <h3>{{ credit.title }}</h3>
+  <p>{{ credit.publisher }}{% if credit.version %} · {{ credit.version }}{% endif %}</p>
+  <p>{{ credit.purpose }}</p>
+  {% if credit.source_url %}<p class="ic-note">Source: {{ credit.source_url }}</p>{% endif %}
+  {% if credit.terms_url %}<p class="ic-note">Registered terms: {{ credit.terms_url }}</p>{% endif %}
+  {% if credit.attribution %}<p>{{ credit.attribution }}</p>{% endif %}
+</div>
+{% endfor %}

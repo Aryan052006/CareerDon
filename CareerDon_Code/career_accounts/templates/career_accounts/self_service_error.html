@@ -1,0 +1,5 @@
+{% extends "career_accounts/self_service_base.html" %}
+{% block assessment_content %}
+<section class="workspace-card"><h1>Assessment could not be updated</h1><p>The current form, consent, answers or bank version could not be verified. No change was saved. Return to the assessments page or manage your saved record.</p>
+<div class="action-row"><a class="primary" href="{% url 'career_accounts:front_assessments' %}">My assessments</a><a class="secondary" href="{% url 'career_accounts:self_service_manage' %}">Manage saved data</a></div></section>
+{% endblock %}

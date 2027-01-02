@@ -1,0 +1,28 @@
+{% extends "career_accounts/base.html" %}
+{% block layout %}
+<header class="auth-top">
+  <a class="wordmark" href="{% url 'career_accounts:home' %}">CareerDON<span>.</span></a>
+  <span class="product-name">Career Clarity Engine</span>
+</header>
+<main class="auth-layout" id="main-content">
+  <section class="auth-intro" aria-label="About Career Clarity">
+    <div class="intro-body">
+      <p class="eyebrow">CAREER CLARITY</p>
+      <h1>Find your direction.<br>Build your next chapter.</h1>
+      <p>Explore career interests, understand your strengths and plan your learning journey.</p>
+      <div class="intro-steps">
+        <div><span>01</span><p>Understand your interests</p></div>
+        <div><span>02</span><p>Explore career possibilities</p></div>
+        <div><span>03</span><p>Plan your next steps</p></div>
+      </div>
+    </div>
+    <p class="local-note">Local development preview · use fictional information only.</p>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      {% include "career_accounts/messages.html" %}
+      {% block auth_content %}{% endblock %}
+    </div>
+  </section>
+</main>
+{% endblock %}

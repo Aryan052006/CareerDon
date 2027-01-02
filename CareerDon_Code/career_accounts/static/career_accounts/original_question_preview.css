@@ -1,0 +1,9 @@
+.oqp{max-width:980px}.oqp [hidden]{display:none!important}.oqp .workspace-card{margin:18px 0}.oqp-notice{border-left:4px solid #20594f}
+.oqp-body{border-top:3px solid #20594f;padding:clamp(18px,3vw,32px)}.oqp-progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#365e55}
+.oqp progress{width:100%;height:14px;accent-color:#20594f;margin:12px 0 22px}.oqp-number{color:#20594f;font-size:14px;font-weight:600}
+.oqp-question{padding:12px 0 22px}.oqp-options{border:0;padding:0;margin:0;min-width:0}
+.oqp-options legend{font-size:clamp(20px,2.2vw,26px);font-weight:650;line-height:1.4;margin:0 0 20px}
+.oqp-option{display:flex;align-items:center;gap:12px;border:1px solid #dae2dd;border-radius:8px;padding:14px;margin:10px 0;cursor:pointer;background:#fff;color:#19342e}
+.oqp-option:has(input:checked){background:#e6efea;border-color:#20594f}.oqp-option input{accent-color:#20594f;width:19px;height:19px;flex:none}
+.oqp-controls{display:flex;flex-wrap:wrap;gap:10px;padding-top:12px}.oqp-controls button:disabled{opacity:.5;cursor:default}
+.oqp-credits p,.oqp-credits li{line-height:1.6;overflow-wrap:anywhere}

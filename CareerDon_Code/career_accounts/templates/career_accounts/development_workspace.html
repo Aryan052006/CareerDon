@@ -1,0 +1,69 @@
+{% extends "career_accounts/admin_shell.html" %}
+{% block title %}Admin workspace{% endblock %}
+{% block breadcrumb %}Admin workspace{% endblock %}
+{% block content %}
+<header class="cd-page-heading"><h1>Admin workspace</h1><p class="muted">Manage accounts, review registered content and run restricted technical demonstrations.</p></header>
+<section class="workspace-card cd-launch">
+  <div><h2>Local testing only</h2><p>Use invented information in fictional assessment and counselling rehearsals. These demonstrations do not generate authorized personal scores or approve any source.</p></div>
+  <span class="state{% if qa_enabled %} complete{% endif %}">{% if qa_enabled %}QA enabled{% else %}QA disabled{% endif %}</span>
+</section>
+<h2 class="section-heading">Workspace summary</h2>
+<div class="stat-grid cd-profile-stats">
+  <div><p>Active end-user accounts</p><strong>{{ counts.accounts }}</strong></div>
+  <div><p>Completed personal assessment records</p><strong>{{ counts.personal_completed }}</strong></div>
+  <div><p>Saved legacy plan references</p><strong>{{ counts.personal_plans }}</strong></div>
+  <div><p>Saved skill profiles</p><strong>{{ counts.skill_profiles }}</strong></div>
+  <div><p>Saved matching permissions</p><strong>{{ counts.self_matching_permissions }}</strong></div>
+</div>
+<p class="muted">Stored record counts, not a measure of current approval, eligibility or assessment quality.</p>
+<section class="workspace-card">
+  <h2>Career catalogue</h2>
+  <div class="stat-grid cd-profile-stats">
+    <div><p>Branches</p><strong>{{ counts.catalogue_branches }}</strong></div>
+    <div><p>Domains</p><strong>{{ counts.catalogue_domains }}</strong></div>
+    <div><p>Skills</p><strong>{{ counts.catalogue_skills }}</strong></div>
+    <div><p>Career paths</p><strong>{{ counts.catalogue_roles }}</strong></div>
+    <div><p>Editable occupation links</p><strong>{{ counts.catalogue_links }}</strong></div>
+  </div>
+  {% if not counts.links_initialized %}<p>Initialize the editable mappings using the setup command in the release guide.</p>{% endif %}
+  {% url 'admin:career_catalogue_role_changelist' as manage_roles %}
+  {% url 'admin:career_catalogue_skill_changelist' as manage_skills %}
+  {% url 'admin:career_catalogue_referencelink_changelist' as manage_links %}
+  <div class="action-row">{% if manage_roles %}<a class="primary" href="{{ manage_roles }}">Manage careers</a>{% endif %}{% if manage_skills %}<a class="secondary" href="{{ manage_skills }}">Manage skills</a>{% endif %}{% if manage_links %}<a class="secondary" href="{{ manage_links }}">Manage occupation links</a>{% endif %}</div>
+</section>
+<section class="workspace-card">
+  <h2>Management</h2>
+  <div class="admin-quick">
+    <a class="secondary" href="{% url 'career_accounts:admin_users' %}">Manage users</a>
+    <a class="secondary" href="{% url 'career_accounts:admin_banks' %}">Assessment versions</a>
+    <a class="secondary" href="{% url 'career_accounts:admin_self_service_monitor' %}">Assessment monitoring</a>
+    <a class="secondary" href="{% url 'career_accounts:admin_sources' %}">Data sources</a>
+    <a class="secondary" href="{% url 'career_accounts:admin_demos' %}">Demo records</a>
+    <a class="secondary" href="{% url 'career_accounts:admin_audit' %}">Activity log</a>
+  </div>
+</section>
+<section class="workspace-card cd-manage">
+  <h2>Technical demonstration records</h2>
+  <p>These counts include retained records from earlier local development stages. They exclude personal assessment results.</p>
+  <div class="stat-grid">
+    <div><p>Assessment sessions</p><strong>{{ counts.demo_assessments }}</strong></div>
+    <div><p>Guided journeys</p><strong>{{ counts.demo_journeys }}</strong></div>
+    <div><p>Delivery rehearsals</p><strong>{{ counts.demo_rehearsals }}</strong></div>
+    <div><p>Skill plans</p><strong>{{ counts.demo_skill_plans }}</strong></div>
+    <div><p>Saved report references</p><strong>{{ counts.demo_reports }}</strong></div>
+  </div>
+</section>
+<div class="catalog-grid cd-assessments">
+  {% if qa_enabled %}<article class="workspace-card catalog-card"><h2>Interactive counselling demonstration</h2><p>Change invented answers, calculate results, compare actual career directions, create a sample learning plan and print a report.</p><a class="primary" href="{% url 'career_accounts:interactive_counselling_demo' %}">Open interactive demonstration</a></article>{% endif %}
+  <article class="workspace-card catalog-card"><h2>Assessment QA</h2><p>Inspect bank metadata, fictional assessments, guided journeys, delivery rehearsal and manage test records.</p><a class="secondary" href="{% url 'career_accounts:assessments' %}">Assessment QA</a></article>
+  <article class="workspace-card catalog-card"><h2>Source registry</h2><p>Inspect imported occupational reference metadata and review status.</p><a class="secondary" href="{% url 'career_accounts:careers' %}">Source registry</a></article>
+  <article class="workspace-card catalog-card"><h2>Recommendation QA</h2><p>Review fictional matches and sample occupation browsing.</p><a class="secondary" href="{% url 'career_accounts:recommendations' %}">Recommendation QA</a></article>
+  <article class="workspace-card catalog-card"><h2>Skills and pathways QA</h2><p>Try the sample skill inventory and learning pathway without treating them as personal evidence.</p><div class="action-row"><a class="secondary" href="{% url 'career_accounts:skill_gaps' %}">Skill QA</a><a class="secondary" href="{% url 'career_accounts:pathway' %}">Pathway QA</a></div></article>
+  <article class="workspace-card catalog-card"><h2>Report QA</h2><p>Inspect fictional report generation and report-history management.</p><a class="secondary" href="{% url 'career_accounts:reports' %}">Report QA</a></article>
+  {% if qa_enabled %}<article class="workspace-card catalog-card"><h2>Integrated fictional demonstration</h2><p>Explore the end-to-end sample workflow, separate from personal results.</p><a class="secondary" href="{% url 'career_accounts:integrated_counselling' %}">Open counselling demo</a></article>{% endif %}
+</div>
+{% if reviewer and qa_enabled %}
+<section class="workspace-card cd-manage"><h2>Staff review tools</h2><p>Read-only registered question review. Actual permission and reviewer checks remain enforced by the existing views.</p><div class="action-row"><a class="secondary" href="{% url 'career_accounts:assessment_review' %}">Review bank metadata</a><a class="secondary" href="{% url 'career_accounts:original_question_catalog' %}">Review original questions</a></div></section>
+{% endif %}
+<a href="{% url 'career_accounts:workspace' %}">Return to my workspace</a>
+{% endblock %}

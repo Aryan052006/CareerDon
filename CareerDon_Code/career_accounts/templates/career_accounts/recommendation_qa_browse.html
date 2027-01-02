@@ -1,0 +1,15 @@
+{% extends "career_accounts/recommendation_qa_base.html" %}
+{% block title %}Fictional career directory{% endblock %}
+{% block breadcrumb %}Career exploration / Test directory{% endblock %}
+{% block rec_content %}
+<a class="rec-back" href="{% url 'career_accounts:careers' %}">← Reference sources</a>
+<h1>Fictional career directory</h1>
+<p class="muted rec-intro">Search the invented QA records. No source occupations or personalized matches are displayed.</p>
+<form method="get" class="workspace-card rec-filter"><div class="field"><label for="q">Search by sample title, area or QA ID</label><input id="q" name="q" maxlength="100" value="{{ query }}" placeholder="e.g. Analysis"></div><button class="primary" type="submit">Search</button>{% if query %}<a class="secondary" href="{% url 'career_accounts:qa_career_browse' %}">Clear</a>{% endif %}</form>
+<p class="muted">{{ fixtures|length }} fictional record{{ fixtures|length|pluralize }}</p>
+<div class="workspace-card rec-directory">
+  {% for fixture in fixtures %}
+  <a class="rec-directory-row" href="{% url 'career_accounts:qa_career_detail' fixture.id %}"><div><strong>{{ fixture.title }}</strong><span>{{ fixture.id }} · {{ fixture.area }}</span></div><span class="state {% if fixture.status == 'rankable' %}complete{% endif %}">{{ fixture.status_label }}</span><span aria-hidden="true">›</span></a>
+  {% empty %}<p class="rec-dir-empty">No fictional career record matches this search.</p>{% endfor %}
+</div>
+{% endblock %}

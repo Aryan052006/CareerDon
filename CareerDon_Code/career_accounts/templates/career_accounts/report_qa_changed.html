@@ -1,0 +1,4 @@
+{% extends "career_accounts/report_qa_base.html" %}
+{% block report_content %}
+<h1>Report unavailable or outdated</h1><div class="workspace-card"><p role="alert">The report inputs changed, verification failed, or the submitted request was invalid. No previous scores have been copied into history.</p><div class="action-row"><a class="primary" href="{% url 'career_accounts:qa_report_current' %}">Open current report</a><a class="secondary" href="{% url 'career_accounts:qa_report_manage' %}">Manage history</a></div></div>
+{% endblock %}

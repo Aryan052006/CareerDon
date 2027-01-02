@@ -1,0 +1,79 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}My assessment results{% endblock %}
+{% block breadcrumb %}Assessments / My results{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/personal_results.css' %}">{% endblock %}
+{% block content %}
+<div class="personal-results">
+  <a href="{% url 'career_accounts:original_assessment_hub' %}">← My assessments</a>
+  <header class="pr-header">
+    <h1>My assessment results</h1>
+    <p class="muted">Review your completed assessments and reflect on your interests, preferences and practice performance.</p>
+  </header>
+  <div class="workspace-card pr-overview">
+    <div><span>Completed assessments</span><strong>{{ results.completed }} of 4</strong></div>
+    <div><span>In progress</span><strong>{{ results.in_progress }}</strong></div>
+    <div><span>Currently available</span><strong>{{ results.available }} of 4</strong></div>
+  </div>
+  {% if results.reviewer %}
+  <section class="workspace-card pr-notice">
+    <h2>Reviewer account</h2>
+    <p>Staff accounts can inspect questions and the separate demonstration, but cannot participate in this assessment pilot or access another account's results.</p>
+    <a class="secondary" href="{% url 'career_accounts:original_assessment_hub' %}">Return to assessments</a>
+  </section>
+  {% elif not results.completed %}
+  <section class="workspace-card pr-notice">
+    <h2>No completed assessments yet</h2>
+    <p>When you complete an available supervised assessment, your verified summary will appear here. Only current, authorized results are displayed.</p>
+    <a class="primary" href="{% url 'career_accounts:original_assessment_hub' %}">Go to original assessments</a>
+  </section>
+  {% endif %}
+  <nav class="pr-navigation" aria-label="Assessment result sections">
+    {% for card in results.cards %}<a href="#result-{{ card.slug }}">{{ card.title }}</a>{% endfor %}
+  </nav>
+  <div class="pr-grid">
+    {% for card in results.cards %}
+    <section class="workspace-card pr-card" id="result-{{ card.slug }}">
+      <div class="pr-card-title">
+        <h2>{{ card.title }}</h2>
+        <span class="state{% if card.status == 'completed' %} complete{% endif %}">{{ card.status_label }}</span>
+      </div>
+      {% if card.status == 'completed' %}
+        <p class="pr-meta">Completed {{ card.finished|date:"d M Y" }} · {{ card.total }} responses</p>
+        {% if card.data.is_practice %}<p class="pr-practice"><strong>{{ card.data.practice_total }}</strong> / {{ card.total }} correct</p>{% endif %}
+        <h3>{{ card.data.heading }}</h3>
+        <p class="pr-meta">Raw scale: {{ card.data.minimum }}–{{ card.data.maximum }} per dimension</p>
+        {% for dim in card.data.rows %}
+        <div class="pr-dimension">
+          <div class="pr-dimension-label"><span>{{ dim.label }}</span><strong>{{ dim.raw }} / {{ dim.maximum }}</strong></div>
+          <meter min="{{ dim.minimum }}" max="{{ dim.maximum }}" value="{{ dim.raw }}" aria-label="{{ dim.label }}: {{ dim.raw }} on a scale from {{ dim.minimum }} to {{ dim.maximum }}">{{ dim.raw }}</meter>
+          {% if dim.has_mean %}<p class="pr-meta">Mean rating: {{ dim.mean|floatformat:1 }} / 5</p>{% endif %}
+        </div>
+        {% endfor %}
+        {% if card.data.note %}<p class="pr-note">{{ card.data.note }}</p>{% endif %}
+        <p class="pr-explanation">{{ card.data.explanation }}</p>
+        <p class="pr-meta">Available while your pilot authorization remains current (through {{ card.expiry|date:"d M Y" }}).</p>
+        {% if card.inline_credit %}<p class="pr-credit">{{ card.inline_credit }}</p>{% endif %}
+        <div class="pr-actions"><a class="secondary" href="{{ card.action_url }}">{{ card.action }}</a><a href="{{ card.credits_url }}">Assessment credits</a></div>
+      {% elif card.status == 'in_progress' %}
+        <p>{{ card.answered }} of {{ card.total }} scorable responses saved.</p>
+        <progress max="{{ card.total }}" value="{{ card.answered }}" aria-label="{{ card.title }} completion"></progress>
+        <p class="muted">A score is available only after final submission.</p>
+        <a class="secondary" href="{{ card.action_url }}">{{ card.action }}</a>
+      {% else %}
+        {% if card.status == 'invited' %}<p>Review the current consent notice before beginning the {{ card.total }}-question assessment.</p>{% else %}<p>No current result is available for this assessment.</p>{% endif %}
+        <a class="secondary" href="{{ card.action_url }}">{{ card.action }}</a>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  <section class="workspace-card pr-notice">
+    <h2>How to use these results</h2>
+    <p>Each assessment measures a different set of responses. Do not compare raw scores across assessments or treat them as percentiles, diagnoses or an overall career-fit score. Separate matching permission is required before the career-interest results may be used for personalized career exploration.</p>
+    <p><a class="primary" href="{% url 'career_accounts:personal_matching' %}">Explore my career directions</a></p>
+    <h3>Your assessment data</h3>
+    <p>Withdraw and delete your stored responses and summaries using the original pilot settings. This dashboard does not create a separate copy.</p>
+    <div class="pr-actions"><a href="{% url 'career_accounts:interest_pilot_manage' %}">Manage career-interest data</a><a href="{% url 'career_accounts:extended_pilot_manage' %}">Manage other assessment data</a></div>
+  </section>
+</div>
+{% endblock %}

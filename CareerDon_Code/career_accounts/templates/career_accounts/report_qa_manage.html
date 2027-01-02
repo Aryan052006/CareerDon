@@ -1,0 +1,6 @@
+{% extends "career_accounts/report_qa_base.html" %}
+{% block report_content %}
+<h1>Manage report history</h1><p class="muted">Only report reference creation times are shown here. Deleting a reference does not delete assessments or skill inventories. Downloaded files remain on the device.</p>
+{% for r in records %}<section class="workspace-card"><h3>Fictional report · {{ r.created_at|date:"j M Y, H:i:s" }}</h3><form method="post" action="{% url 'career_accounts:qa_report_delete' r.pk %}">{% csrf_token %}<label class="report-check"><input type="checkbox" name="confirm" value="yes" required> Delete this report reference</label><button type="submit" class="secondary">Delete reference</button></form></section>{% empty %}<div class="workspace-card"><p>No saved report references.</p></div>{% endfor %}
+<div class="action-row"><a href="{% url 'career_accounts:reports' %}">Reports workspace</a><a href="{% url 'career_accounts:demo_manage' %}">Manage test assessments</a><a href="{% url 'career_accounts:qa_skill_manage' %}">Manage skill records</a></div>
+{% endblock %}

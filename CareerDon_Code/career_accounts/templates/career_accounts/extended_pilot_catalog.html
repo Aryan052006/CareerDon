@@ -1,0 +1,12 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Assessment pilots{% endblock %}
+{% block breadcrumb %}Assessments / Assessment pilots{% endblock %}
+{% block content %}
+<h1>Explore your assessments</h1>
+<p class="muted">Four optional supervised research assessments. Each requires its own current approval and invitation. Personal career recommendations remain unavailable.</p>
+<div class="catalog-grid">
+<article class="workspace-card catalog-card"><h2>Career interests</h2><p>30 questions</p><p>Explore the work activities you enjoy.</p><a class="secondary" href="{% url 'career_accounts:interest_pilot' %}">Check availability</a></article>
+{% for card in cards %}<article class="workspace-card catalog-card"><h2>{{ card.title }}</h2><p>{{ card.total }} questions</p><p>{{ card.intro }}</p><a class="secondary" href="{% url 'career_accounts:extended_pilot' card.slug %}">Check availability</a></article>{% endfor %}
+</div>
+<div class="workspace-card"><h2>Manage pilot data</h2><p>Withdraw participation and delete saved responses and summaries.</p><p><a href="{% url 'career_accounts:interest_pilot_manage' %}">Career-interest data</a></p><p><a href="{% url 'career_accounts:extended_pilot_manage' %}">Personality, reasoning and work-preference data</a></p></div>
+{% endblock %}

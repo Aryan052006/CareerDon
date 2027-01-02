@@ -1,0 +1,42 @@
+{% extends 'career_accounts/shell.html' %}
+{% load static %}
+{% block title %}My skill profile{% endblock %}
+{% block breadcrumb %}My skill profile{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/student45.css' %}">{% endblock %}
+{% block content %}
+<div class="s45">
+<h1>My skill profile</h1>
+<p><a class="secondary" href="{% url 'career_accounts:skill_inventory' %}?discover=1">Discover careers from my saved skills</a></p>
+{% if not has_profile %}
+<p>Choose a skill you’ve used or something you want to learn. Save it to start your profile.</p>
+{% else %}
+<p>{{ stage }}{% if branch %} · {{ branch }}{% endif %}{% if career %} · Exploring {{ career }}{% endif %}</p>
+{% if retired %}<p>Your saved career is no longer available. Choose another career to compare skills.</p>{% endif %}
+{% if unavailable %}<p>{{ unavailable }} saved skill(s) are unavailable in the current catalogue and excluded from this summary.</p>{% endif %}
+{% if next_item %}
+<section><small>Suggested next step</small><h2>{{ next_item.name }}</h2>
+{% if next_item.level == "Unassessed" %}<p>Have you tried this skill in a course or project? Record your starting level when you’re ready.</p>
+{% else %}<p>Try a small project using this skill. Update your experience after you can describe what you did independently.</p>{% endif %}
+{% if next_item.before %}<p>Foundations to review — {{ next_item.before|join:", " }}</p>{% endif %}</section>
+{% endif %}
+{% if career %}
+<h2>{{ career }} study targets</h2>
+{% if core_count %}
+<p>Compare your self-reported experience with {{ core_count }} core study targets. A learning goal counts as experience only when you record a level. This comparison cannot predict job performance.</p>
+<div class="grid45">
+<article><small>At or above target</small><h2>{{ met|length }}</h2>{% for item in met %}<p>{{ item.name }}</p>{% endfor %}</article>
+<article><small>Below study target</small><h2>{{ practice|length }}</h2>{% for item in practice %}<p><strong>{{ item.name }}</strong><br>{{ item.level }} → {{ item.target }}</p>{% endfor %}</article>
+<article><small>Unassessed</small><h2>{{ unknown|length }}</h2><p>No experience level recorded yet.</p>{% for item in unknown %}<p>{{ item.name }}</p>{% endfor %}</article>
+</div>
+{% else %}<p>No core targets are listed for this career yet.</p>{% endif %}
+{% if optional %}<details><summary>Optional topics ({{ optional|length }})</summary>{% for item in optional %}<p>{{ item.name }} · {{ item.level }} · Suggested level — {{ item.target }}</p>{% endfor %}</details>{% endif %}
+{% elif not retired %}<p>Choose a career in My Skills whenever you want to compare your experience with its study targets.</p>{% endif %}
+<section><h2>My experience ({{ experience|length }})</h2>
+{% for item in experience %}<p><strong>{{ item.name }}</strong> · {{ item.level }}{% if item.goal %} · Learning goal{% endif %}</p>{% empty %}<p>No experience levels saved yet.</p>{% endfor %}
+<h2>My learning goals ({{ goals|length }})</h2>
+{% for item in goals %}<p>{{ item.name }}{% if item.before %} · Review first — {{ item.before|join:", " }}{% endif %}</p>{% empty %}<p>Mark “Learn next” to add a goal.</p>{% endfor %}</section>
+{% endif %}
+<a class="primary" href="{% url 'career_accounts:skill_inventory' %}">Edit my skills</a>
+<a class="secondary" href="{% url 'career_accounts:skill_path' %}">View learning pathway</a>
+</div>
+{% endblock %}

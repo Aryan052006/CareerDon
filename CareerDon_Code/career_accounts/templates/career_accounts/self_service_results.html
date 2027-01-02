@@ -1,0 +1,26 @@
+{% extends "career_accounts/self_service_base.html" %}
+{% block assessment_content %}
+<header class="cd-page-heading"><h1>My assessment results</h1><p>Review the results calculated from your own saved answers.</p></header>
+<div class="workspace-card"><h2>{{ completed }} of 4 assessments completed</h2><p>Each assessment has its own scale. Results are descriptive, not norms, diagnoses or an overall career-fit score.</p></div>
+<div class="pr-grid">
+{% for card in cards %}
+<section class="workspace-card pr-card">
+<h2>{{ card.title }}</h2><span class="state{% if card.status_key == 'completed' %} complete{% endif %}">{{ card.status }}</span>
+{% if card.data %}
+<p>Completed {{ card.finished|date:"d M Y" }}</p>
+{% if card.data.is_practice %}<p><strong>{{ card.data.practice_total }}</strong> / {{ card.total }} correct</p>{% endif %}
+<h3>{{ card.data.heading }}</h3>
+{% for dim in card.data.rows %}
+<div class="pr-dimension"><div class="pr-dimension-label"><span>{{ dim.label }}</span><strong>{{ dim.raw }} / {{ dim.maximum }}</strong></div>
+<meter min="{{ dim.minimum }}" max="{{ dim.maximum }}" value="{{ dim.raw }}" aria-label="{{ dim.label }}: {{ dim.raw }} on a scale from {{ dim.minimum }} to {{ dim.maximum }}">{{ dim.raw }}</meter>
+{% if dim.has_mean %}<p>Mean rating: {{ dim.mean|floatformat:1 }} / 5</p>{% endif %}</div>
+{% endfor %}
+<p>{{ card.data.note }}</p><p>{{ card.data.explanation }}</p>
+{% elif card.status_key != 'completed' %}
+<p>{{ card.intro }}</p><a class="secondary" href="{% url 'career_accounts:self_service_landing' card.slug %}">{{ card.action }}</a>
+{% endif %}
+</section>
+{% endfor %}
+</div>
+<div class="action-row"><a class="primary" href="{% url 'career_accounts:self_service_matching' %}">Explore my career recommendations</a><a class="secondary" href="{% url 'career_accounts:self_service_careers' %}">Explore careers</a><a class="secondary" href="{% url 'career_accounts:self_service_manage' %}">Manage my assessment data</a></div>
+{% endblock %}

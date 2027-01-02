@@ -1,0 +1,13 @@
+{% extends "career_accounts/report_qa_base.html" %}
+{% block report_content %}
+<p class="cd-dev-back"><a href="{% url 'career_accounts:development_workspace' %}">← Development workspace</a></p>
+<h1>My reports</h1><p class="muted">Bring together fictional assessment results, career matches, skill evidence and learning activities.</p>
+{% if qa_enabled %}<div class="workspace-card"><h2>My career planning report</h2><p>Review your current career direction, self-reported skill inventory and learning activities in one printable report.</p><a class="primary" href="{% url 'career_accounts:personal_report' %}">Open my report</a></div>{% endif %}
+<div class="workspace-card report-notice"><h2>Career Clarity Report</h2><p>Local fictional workflow only. Personal assessments and recommendations are not enabled by this report.</p>
+{% if not qa_enabled %}<p>Local assessment QA is disabled.</p>
+{% elif not setup.granted %}<p>Review consent before opening your test report.</p><a class="primary" href="{% url 'career_accounts:consent' %}">Review consent</a>
+{% elif not setup.profile_saved %}<p>Save a fictional career profile before viewing reports.</p><a class="primary" href="{% url 'career_accounts:profile' %}">Create profile</a>
+{% else %}<a class="primary" href="{% url 'career_accounts:qa_report_current' %}">Open Career Clarity Report</a>{% endif %}
+</div>
+<div class="workspace-card"><h2>Report history</h2><p>Report history stores a reference to the current verified inputs, not copies of scores. References can be deleted independently of original test records.</p>{% if qa_enabled %}<a class="secondary" href="{% url 'career_accounts:qa_report_manage' %}">Manage history</a>{% endif %}</div>
+{% endblock %}

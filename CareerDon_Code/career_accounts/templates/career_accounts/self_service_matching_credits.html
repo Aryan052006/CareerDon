@@ -1,0 +1,15 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Reference credits{% endblock %}
+{% block breadcrumb %}Recommendations / Credits{% endblock %}
+{% block content %}
+<a href="{% url 'career_accounts:self_service_matching' %}">← My career recommendations</a>
+<h1>Reference credits and limitations</h1>
+<section class="workspace-card">
+<h2>Occupational reference</h2>
+<p>O*NET® Database {{ source.version }} (US occupational information), published by {{ source.publisher }}. O*NET® is a trademark of the U.S. Department of Labor, Employment and Training Administration. CareerDON is an independent development prototype; no endorsement is claimed.</p>
+{% if source.source_url %}<p>Source reference: {{ source.source_url }}</p>{% endif %}
+{% if source.license_url %}<p>Registered terms reference: {{ source.license_url }}</p>{% endif %}
+<h2>Assessment reference</h2><p>{{ assessment_credit }}</p>
+<h2>Interpretation</h2><p>The comparison uses patterns of six interests. It is not an assessment of job suitability, qualifications, employment prospects, intelligence or ability. The source is registered and technically checked for this local integration, not cleared here for public deployment or validated for the intended Indian audience.</p>
+</section>
+{% endblock %}

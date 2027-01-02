@@ -1,0 +1,21 @@
+{% extends "career_accounts/demo_base.html" %}
+{% block title %}Manage guided journey{% endblock %}
+{% block breadcrumb %}Assessments / Manage journey{% endblock %}
+{% block qa_content %}
+<h1>Manage guided journey</h1>
+<p class="muted">Delete your saved fictional journey, even after withdrawing profile consent.</p>
+<section class="workspace-card qa-card">
+{% if journey_id %}
+  <h2>Delete saved journey</h2>
+  <p>This permanently removes the journey and its four scoring summaries. It does not affect your individual Stage 15 test sessions, profile, or existing reports.</p>
+  <form method="post" action="{% url 'career_accounts:journey_delete' journey_id %}">
+    {% csrf_token %}
+    <label class="qa-check"><input type="checkbox" name="confirm" value="yes" required><span>I confirm deletion of my saved fictional journey.</span></label>
+    <div class="qa-controls"><button class="primary" type="submit">Delete journey</button><a href="{% url 'career_accounts:assessments' %}">Cancel</a></div>
+  </form>
+{% else %}
+  <h2>No saved journey</h2><p>No guided assessment journey is stored for this account.</p>
+  <a class="secondary" href="{% url 'career_accounts:assessments' %}">Return to assessments</a>
+{% endif %}
+</section>
+{% endblock %}

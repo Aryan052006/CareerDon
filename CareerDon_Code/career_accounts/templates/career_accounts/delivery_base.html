@@ -1,0 +1,11 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Assessment delivery{% endblock %}
+{% block breadcrumb %}Assessments / Delivery rehearsal{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/assessment_delivery.css' %}">{% endblock %}
+{% block content %}
+<div class="delivery-wrap">
+<a class="delivery-back" href="{% url 'career_accounts:assessments' %}">← Assessments</a>
+{% block delivery_content %}{% endblock %}
+</div>
+{% endblock %}

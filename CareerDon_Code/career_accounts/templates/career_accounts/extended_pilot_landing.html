@@ -1,0 +1,31 @@
+{% extends "career_accounts/extended_pilot_base.html" %}
+{% block pilot_content %}
+<h1>{{ config.title|default:"Assessment pilots" }}</h1>
+<p class="muted">{{ config.intro }}</p>
+{% if available %}
+<div class="workspace-card delivery-main">
+  <h2>Supervised research pilot</h2><p>Invitation only · Access through {{ expiry }}</p>
+  {% if attempt %}
+    {% include "career_accounts/extended_pilot_progress.html" %}
+    {% if attempt.status == "completed" %}<a class="primary" href="{% url 'career_accounts:extended_pilot_result' slug attempt.pk %}">View my summary</a>
+    {% else %}<a class="primary" href="{% url 'career_accounts:extended_pilot_item' slug attempt.pk attempt.position %}">Resume assessment</a>{% endif %}
+  {% else %}
+    <p>{{ notice }}</p><p><strong>Review and retention contact:</strong> {{ contact }}</p>
+    <form method="post" action="{% url 'career_accounts:extended_pilot_start' slug %}">{% csrf_token %}
+      <input type="hidden" name="notice" value="{{ notice_version }}">
+      <p><label><input type="checkbox" name="adult" value="yes" required> I am an adult.</label></p>
+      <p><label><input type="checkbox" name="audience" value="yes" required> I belong to the intended undergraduate, graduate or postgraduate career-exploration audience.</label></p>
+      <p><label><input type="checkbox" name="agree" value="yes" required> I have read the notice and voluntarily consent to this local research pilot.</label></p>
+      <button type="submit" class="primary">Begin assessment</button>
+    </form>
+  {% endif %}
+</div>
+{% else %}
+<div class="workspace-card delivery-main">
+  <h2>Personal assessment is not available yet</h2>
+  <p>This assessment requires a current supervised pilot invitation and approval. Check your other assessment invitations or contact your supervisor about availability.</p>
+  <a class="secondary" href="{% url 'career_accounts:front_assessments' %}">Back to assessments</a>
+</div>
+{% endif %}
+<p><a href="{% url 'career_accounts:extended_pilot_manage' %}">Manage pilot data</a></p>
+{% endblock %}

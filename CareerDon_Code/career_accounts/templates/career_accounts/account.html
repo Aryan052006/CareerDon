@@ -1,0 +1,26 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Account settings{% endblock %}
+{% block breadcrumb %}Account settings{% endblock %}
+{% block content %}
+<h1>Account settings</h1>
+<p class="muted">Manage your local sign-in and recovery preferences.</p>
+<div class="workspace-card narrow">
+  <h2>Sign-in details</h2>
+  <p><strong>Username:</strong> {{ user.get_username }}</p>
+  <a class="secondary" href="{% url 'career_accounts:password_change' %}">Change password</a>
+</div>
+<div class="workspace-card narrow">
+  <h2>Recovery email</h2>
+  {% if contact %}
+    <p>{{ contact.email }}</p>
+    {% if contact.verified_at %}<p class="state complete">Verified</p>
+    {% else %}
+      <p class="state">Awaiting verification</p>
+      <p>For the local preview, confirmation links appear in the VS Code terminal. No real email is sent.</p>
+      <form method="post" action="{% url 'career_accounts:send_verification' %}">{% csrf_token %}<button type="submit" class="primary">Generate verification link</button></form>
+    {% endif %}
+  {% else %}
+    <p>No recovery address was added during registration. Password recovery is unavailable for this account.</p>
+  {% endif %}
+</div>
+{% endblock %}

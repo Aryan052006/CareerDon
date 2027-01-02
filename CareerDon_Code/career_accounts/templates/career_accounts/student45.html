@@ -1,0 +1,54 @@
+{% extends 'career_accounts/shell.html' %}
+{% load static %}
+{% block title %}My skills{% endblock %}
+{% block breadcrumb %}My skills{% endblock %}
+{% block extra_head %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'career_accounts/student45.css' %}">
+{% if not pathway %}<script defer src="{% static 'career_accounts/student45.js' %}"></script>{% endif %}
+{% endblock %}
+{% block content %}
+<div class="s45"><p><a class="primary" href="{% url 'career_accounts:skill_inventory' %}?counsel=1">Open my career counselling dashboard</a></p>
+<p><a href="{% url 'career_accounts:skill_inventory' %}?profile=1">View my saved skill profile</a></p>
+{% if pathway %}
+<h1>My learning goals</h1>
+<p>Practise each chosen skill in a small project and record what you can do independently.</p>
+{% for row in goals %}<p>• {{ row.skill.name }}</p>{% empty %}<p>Select “Learn next” on a skill to add it here.</p>{% endfor %}
+{% if role_name %}<h2>{{ role_name }}</h2><p>These study targets are suggestions. You can pick the optional topics that interest you.</p>
+<div class="grid45">{% for item in plan %}<article><small>{{ item.category|capfirst }}{% if item.goal %} · Learning goal{% endif %}</small>
+<h3>{{ item.name }}</h3><p>Your level — {{ item.current }}</p><p>Study target — {{ item.target }}</p>
+{% if item.requires %}Review first — {{ item.requires|join:", " }}{% endif %}</article>{% endfor %}</div>{% endif %}
+<a class="primary" href="{% url 'career_accounts:skill_inventory' %}">Edit my skills</a>
+{% else %}
+<h1>My skills</h1>
+<p><a class="secondary" href="{% url 'career_accounts:skill_inventory' %}?discover=1">Discover careers from my saved skills</a></p>{% if preview47 %}<p role="status">Previewing {{ preview47 }}. Save your skills to set this career as your target.</p>{% endif %}
+<p>Find a skill, choose what you’ve done with it and mark what you’d like to learn next.</p>
+{% if confirmed %}<p role="status">Your choices are saved. <a href="{% url 'career_accounts:skill_path' %}">View my learning goals</a></p>{% endif %}
+<form method="post" id="editor45">{% csrf_token %}
+<input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="editor45" value="1">
+<section>
+<h2>Explore a field</h2>
+<p>Your branch brings related skills to the top. You can explore any career.</p>
+<div class="grid45">
+<label>Branch<select name="branch"><option value="">All branches</option>{% for b in branches %}<option value="{{ b.pk }}" {% if saved.branch == b.pk|stringformat:'s' %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label>
+<label>Education<select name="stage"><option>UG</option><option {% if saved.stage == 'PG' %}selected{% endif %}>PG</option></select></label>
+<label>Career to explore<select name="role"><option value="">I’m still exploring</option>{% for r in roles %}<option value="{{ r.pk }}" {% if saved.role == r.pk|stringformat:'s' %}selected{% endif %}>{{ r.name }}</option>{% endfor %}</select></label>
+</div><p id="why45"></p></section>
+<section id="inventory"><h2>Find a skill</h2>
+<div class="grid45"><label>Skill or career<input type="search" id="search45" value="{{ query }}" placeholder="Try AI, Python or Embedded C"></label>
+<label>Domain<select id="domain45"><option value="">All domains</option>{% for d in domains %}<option value="{{ d.pk }}">{{ d.name }}</option>{% endfor %}</select></label></div>
+<div class="chips45"><button type="button">AI</button><button type="button">Python</button><button type="button">Embedded C</button><button type="button">CAD</button><button type="button">Clear filters</button></div>
+<label><input id="only45" type="checkbox"> Show only my selections</label>
+<p id="count45" aria-live="polite"></p>
+<div class="grid45" id="cards45">
+{% for row in rows %}<article data-key="{{ row.key }}"><strong>{{ row.skill.name }}</strong><small></small>
+<select name="l{{ row.key }}" aria-label="{{ row.skill.name }} experience"><option value="">Choose experience</option>{% for n,text in levels.items %}<option value="{{ n }}" {% if row.level == n %}selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+<label><input type="checkbox" name="g{{ row.key }}" value="yes" {% if row.goal %}checked{% endif %}> Learn next</label></article>{% endfor %}
+</div><button type="button" id="more45" hidden>Show more skills</button></section>
+<section><p id="total45"></p><p><label><input type="checkbox" required name="agree" value="yes"> Save these choices to my account until I edit or delete them.</label></p>
+<button class="primary">Save my skills</button> <a href="{% url 'career_accounts:skill_path' %}">View saved goals</a></section>
+</form>{{ payload|json_script:"data45" }}
+{% endif %}
+<p><a href="?classic=1">Open original occupational {% if pathway %}pathway{% else %}comparison{% endif %}</a> · Original choices are kept separately.</p>
+{% if stored %}<details><summary>Delete all skill choices</summary><form method="post" action="{% url 'career_accounts:skill_inventory' %}">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}"><label><input type="checkbox" name="delete" value="yes" required> Delete my catalogue and original skill choices, targets and goals.</label> <button class="secondary">Delete</button></form></details>{% endif %}
+</div>
+{% endblock %}

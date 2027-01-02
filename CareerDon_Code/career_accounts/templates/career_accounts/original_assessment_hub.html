@@ -1,0 +1,30 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Original assessments{% endblock %}
+{% block breadcrumb %}Assessments / Original assessments{% endblock %}
+{% block content %}
+<p><a href="{% url 'career_accounts:front_assessments' %}">← Assessments</a></p>
+<h1>My assessments</h1>
+<p class="muted">Check which assessments are currently available to you. Each supervised pilot has its own invitation and voluntary consent.</p>
+<div class="workspace-card notice-card"><div><h3>My assessment results</h3><p>View summaries for your completed assessments.</p></div><a class="primary" href="{% url 'career_accounts:personal_results_dashboard' %}">View my results</a></div>
+{% if reviewer %}
+<div class="workspace-card notice-card">
+  <div><h3>Reviewer tools</h3><p>Test the actual registered question wording and navigation without collecting responses or showing scoring keys.</p></div>
+  <a class="primary" href="{% url 'career_accounts:development_workspace' %}">Open staff development tools</a>
+</div>
+{% endif %}
+<div class="catalog-grid">
+{% for card in cards %}
+<article class="workspace-card catalog-card">
+  <div class="catalog-heading"><h2>{{ card.title }}</h2><span class="state{% if card.status == 'Completed' %} complete{% endif %}">{{ card.status }}</span></div>
+  <p class="catalog-subtitle">{{ card.total }} questions</p><p>{{ card.intro }}</p>
+  {% if card.key == 'onet_mini_ip' %}<a class="secondary" href="{% url 'career_accounts:interest_pilot' %}">{{ card.action }}</a>
+  {% else %}<a class="secondary" href="{% url 'career_accounts:extended_pilot' card.slug %}">{{ card.action }}</a>{% endif %}
+</article>
+{% endfor %}
+</div>
+<div class="workspace-card">
+<h3>Manage pilot data</h3><p>Withdraw or delete your own saved pilot responses and results.</p>
+<p><a href="{% url 'career_accounts:interest_pilot_manage' %}">Career interests</a></p>
+<p><a href="{% url 'career_accounts:extended_pilot_manage' %}">Personality, reasoning and work preferences</a></p>
+</div>
+{% endblock %}

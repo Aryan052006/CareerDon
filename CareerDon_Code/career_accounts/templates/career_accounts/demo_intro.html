@@ -1,0 +1,23 @@
+{% extends "career_accounts/demo_base.html" %}
+{% block title %}{{ title }} — Test instructions{% endblock %}
+{% block qa_content %}
+<h1>{{ title }}</h1>
+<p class="muted">Local test instructions</p>
+<div class="workspace-card qa-card">
+  <h2>Before you begin</h2>
+  <p>{{ total }} item positions · saved progress · review before scoring</p>
+  <ul class="qa-instructions">
+    <li>Use an invented test persona rather than your real preferences or abilities.</li>
+    <li>You can navigate back, save answers, clear a response or return later.</li>
+    <li>Scoring requires all required responses. Work Preferences “Not sure” is preserved but is not scored.</li>
+    {% if external %}<li>External source question wording is withheld pending review. You will test the actual option scales and scoring positions with fictional selections.</li>{% else %}<li>This is the CareerDON original internal draft bank. It is not a validated assessment or a personal result.</li>{% endif %}
+    <li>Your test selections and result are stored under your local account, separately from the original CLI attempts. You can delete this test session.</li>
+  </ul>
+  {% if error %}<p role="alert" class="qa-error">{{ error }}</p>{% endif %}
+  <form method="post" class="form">
+    {% csrf_token %}
+    <label class="qa-check"><input type="checkbox" name="fictional" value="yes" required><span>I confirm I am testing fictional responses only, not taking an assessment of myself or another person.</span></label>
+    <div class="action-row"><button class="primary" type="submit">Start test assessment</button><a class="secondary" href="{% url 'career_accounts:assessments' %}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

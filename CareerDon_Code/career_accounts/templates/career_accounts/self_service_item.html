@@ -1,0 +1,24 @@
+{% extends "career_accounts/self_service_base.html" %}
+{% block assessment_content %}
+<h1>{{ config.title }}</h1><p class="muted">{{ config.intro }}</p>
+<div class="workspace-card delivery-main">
+<p>{{ p.answered }} of {{ p.total }} scorable responses saved</p>
+<progress value="{{ p.answered }}" max="{{ p.total }}" aria-label="Assessment progress" style="width:100%;accent-color:#20594f"></progress>
+<p class="delivery-number">Question {{ number }} of {{ p.total }}</p><h2>{{ prompt }}</h2>
+<form method="post">{% csrf_token %}
+<input type="hidden" name="revision" value="{{ attempt.revision }}">
+<fieldset class="delivery-options"><legend class="delivery-legend">Choose one response</legend>
+{% for option in options %}<label class="delivery-option"><input type="radio" name="option" value="{{ option.code }}" {% if selected == option.code %}checked{% endif %}><span>{{ option.label }}</span></label>{% endfor %}
+</fieldset>
+<div class="delivery-actions">
+{% if number > 1 %}<button class="secondary" name="action" value="previous">Previous</button>{% endif %}
+<button class="primary" name="action" value="next">{% if number == p.total %}Save and review{% else %}Save and continue{% endif %}</button>
+<button class="secondary" name="action" value="exit">Save and exit</button>
+<button class="secondary" name="action" value="clear">Clear response</button>
+<button class="secondary" name="action" value="review">Review responses</button>
+</div>
+</form>
+<p class="muted">You can leave an item unanswered while navigating. All scorable responses are needed for a result.</p>
+<p class="muted">{{ config.credit }}</p>
+</div>
+{% endblock %}

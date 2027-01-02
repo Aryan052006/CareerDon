@@ -1,0 +1,6 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Career Clarity Report — CareerDON{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/report_qa.css' %}">{% endblock %}
+{% block breadcrumb %}My reports{% endblock %}
+{% block content %}<div class="report-wrap">{% block report_content %}{% endblock %}</div>{% endblock %}

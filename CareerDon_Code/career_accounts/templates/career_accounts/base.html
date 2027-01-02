@@ -1,0 +1,16 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>{% block title %}Career Clarity{% endblock %} — CareerDON</title>
+  <link rel="stylesheet" href="{% static 'career_accounts/accounts.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+{% block layout %}{% endblock %}
+</body>
+
+</html>

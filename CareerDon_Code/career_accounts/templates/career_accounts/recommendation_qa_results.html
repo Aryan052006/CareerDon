@@ -1,0 +1,62 @@
+{% extends "career_accounts/recommendation_qa_base.html" %}
+{% block title %}Fictional recommendation results{% endblock %}
+{% block breadcrumb %}Career recommendations / Test results{% endblock %}
+{% block rec_content %}
+<a class="rec-back" href="{% url 'career_accounts:recommendations' %}">← Recommendations</a>
+<h1>Fictional career comparison</h1>
+<p class="muted rec-intro">{% if mode == "session" %}Your account's fictional RIASEC response test{% else %}Fixed fictional example responses{% endif %} · original Stage 10 matching algorithm</p>
+<div class="workspace-card rec-notice"><div><h3>Invented career data — not career advice</h3><p>All sample career names, tasks and interest ratings are invented QA fixtures. No O*NET, ESCO or NCO record is ranked here. Correlations are not success probabilities.</p></div><span class="state">Test only</span></div>
+{% if mode == "example" %}
+<form method="get" class="workspace-card rec-filter">
+  <div class="field"><label for="scenario">Example scenario</label><select id="scenario" name="scenario">{% for value,label in scenarios %}<option value="{{ value }}" {% if scenario == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <input type="hidden" name="fit" value="{{ data.filter }}"><button class="primary" type="submit">Run example</button>
+</form>
+{% endif %}
+<div class="rec-two">
+  <section class="workspace-card rec-profile">
+    <h2>Fictional interest profile</h2>
+    <p>{{ data.answered }} / 30 scorable positions{% if data.highest %} · highest: {{ data.highest }}{% endif %}</p>
+    <div class="rec-bars">{% for dim in data.dimensions %}
+      <div class="rec-bar"><div><span>{{ dim.name }} ({{ dim.code }})</span><strong>{% if dim.score is not None %}{{ dim.score }} / 20{% else %}Incomplete{% endif %}</strong></div>
+      {% if dim.score is not None %}<progress aria-label="{{ dim.name }} raw score" value="{{ dim.score }}" max="20">{{ dim.score }}</progress>{% else %}<span class="rec-missing-bar">Not scored</span>{% endif %}</div>
+    {% endfor %}</div>
+  </section>
+  <section class="workspace-card rec-profile">
+    <h2>{{ data.headline }}</h2><p>{{ data.message }}</p>
+    <dl class="rec-stats">
+      <div><dt>Fixture records</dt><dd>{{ data.candidate_count }}</dd></div>
+      <div><dt>Rankable fixtures</dt><dd>{{ data.rankable_count }}</dd></div>
+      <div><dt>Evaluated</dt><dd>{{ data.evaluated }}</dd></div>
+      <div><dt>Qualifying matches</dt><dd>{% if data.match_count is not None %}{{ data.match_count }}{% else %}—{% endif %}</dd></div>
+      <div><dt>Missing / flat fixtures</dt><dd>{{ data.missing }} / {{ data.flat }}</dd></div>
+    </dl>
+    <a href="{% url 'career_accounts:qa_career_browse' %}">Browse all fictional records</a>
+  </section>
+</div>
+{% if data.status == "matched" %}
+<section class="rec-results">
+  <div class="rec-heading"><div><h2>Ranked test matches</h2><p class="muted">{{ data.shown }} of {{ data.match_count }} qualifying records shown.</p></div>
+  <form method="get" class="rec-fit">
+    {% if mode == "example" %}<input type="hidden" name="scenario" value="{{ scenario }}">{% endif %}
+    <div class="field"><label for="fit">Fit category</label><select name="fit" id="fit">{% for value,label in filters %}<option value="{{ value }}" {% if data.filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <button class="secondary" type="submit">Apply</button>
+  </form></div>
+  <div class="workspace-card rec-fit-summary"><span>Best <strong>{{ data.fit_counts.Best }}</strong></span><span>Good <strong>{{ data.fit_counts.Good }}</strong></span><span>Okay <strong>{{ data.fit_counts.Okay }}</strong></span><span>Below threshold <strong>{{ data.excluded }}</strong></span></div>
+  <div class="rec-match-grid">
+    {% for match in data.matches %}
+    <article class="workspace-card rec-match">
+      <div class="rec-match-top"><span class="muted">Rank {{ match.rank }} · {{ match.id }}</span><span class="state {% if match.fit == 'Best' %}complete{% endif %}">{{ match.fit }} pattern</span></div>
+      <h3>{{ match.title }}</h3><p class="rec-area">{{ match.area }}</p>
+      <div class="rec-r"><span>Pearson correlation (r)</span><strong>{{ match.display_r }}</strong></div>
+      {% if match.tie_count > 1 %}<p class="local-note">Exact tie with {{ match.tie_count|add:"-1" }} other record{{ match.tie_count|add:"-1"|pluralize }}; ordered by fixture ID.</p>{% endif %}
+      <p>Highest sample dimensions: {{ match.highest }}.{% if match.shared_highest %} Shared highest dimension(s): {{ match.shared_highest }}.{% endif %}</p>
+      <div class="action-row"><a class="secondary" href="{% url 'career_accounts:qa_career_detail' match.id %}">View sample role</a><a class="primary" href="{% url 'career_accounts:qa_skill_inventory' match.id %}">Test skill comparison</a></div>
+    </article>
+    {% empty %}<div class="workspace-card"><h3>No results in this filter</h3><p>Choose another category. The original ranking is unchanged.</p></div>{% endfor %}
+  </div>
+</section>
+{% else %}
+<div class="workspace-card"><h2>{{ data.headline }}</h2><p>{{ data.message }} Browse sample careers without scoring, or try another fictional test.</p><div class="action-row"><a class="primary" href="{% url 'career_accounts:qa_career_browse' %}">Browse fictional careers</a><a class="secondary" href="{% url 'career_accounts:recommendations' %}">Change test input</a></div></div>
+{% endif %}
+<details class="workspace-card rec-method"><summary>How the test matching works</summary><p>The original Pearson correlation algorithm compares six centered patterns. Best: r ≥ 0.729; Good: r ≥ 0.608; Okay: r ≥ 0.426, using exact comparisons. Values below the threshold are not ranked. IPIP, reasoning, preferences, education and skills do not alter the score. Missing and flat ratings are not treated as zero.</p><p class="local-note">Policy: {{ data.policy_version }} · Fixtures: {{ data.fixture_version }}</p><p class="rec-digest">Fixture fingerprint: {{ data.candidate_hash }}</p></details>
+{% endblock %}

@@ -39,8 +39,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "career_catalogue.apps.CatalogueConfig",
 
     'career_clarity',
+    "career_accounts.apps.CareerAccountsConfig",
 ]
 
 MIDDLEWARE = [
@@ -128,3 +130,15 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Stage 13 local development configuration
+
+if DEBUG:
+    CAREER_ACCOUNTS_DEMO_ENABLED = True
+
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+    DEFAULT_FROM_EMAIL = "careerdon-local@example.com"
+
+# Stage 15 - Local assessment testing
+CAREER_ASSESSMENT_DEMO_ENABLED = DEBUG

@@ -1,0 +1,47 @@
+<article class="report-document">
+  <div class="report-notice workspace-card"><h2>Fictional test report</h2><p>For internal CareerDON workflow testing only. This is not a validated psychometric report, personal career recommendation, eligibility decision or skill certification. Occupational and personal-use authorizations are unchanged.</p></div>
+  <div class="report-stats">
+    <div><span>Completed test assessments</span><strong>{{ report.completed }} / 4</strong></div>
+    <div><span>Verified fictional skill plans</span><strong>{{ report.saved_skills }}</strong></div>
+    <div><span>Qualifying fictional matches</span><strong>{% if report.matches %}{% if report.matches.match_count is not None %}{{ report.matches.match_count }}{% else %}Not ranked{% endif %}{% else %}Unavailable{% endif %}</strong></div>
+  </div>
+  {% if report.unavailable %}<div class="workspace-card report-warning"><p role="alert">{{ report.unavailable }} saved test record(s) could not be verified. Their results are withheld, and saving/export is disabled. Review or delete the affected test records.</p></div>{% endif %}
+  <h2>Assessment summary</h2>
+  <div class="report-assessments">
+    {% for a in report.assessments %}
+    <section class="workspace-card report-assessment"><div class="report-header"><h3>{{ a.title }}</h3><span class="state {% if a.state == 'completed' %}complete{% endif %}">{{ a.state|capfirst }}</span></div>
+    {% if a.state == "completed" %}
+      <p>{{ a.answered }} / {{ a.total }} scorable responses. {{ a.note }}</p>
+      {% for d in a.dimensions %}<div class="report-score"><div><span>{{ d.name }}</span><strong>{{ d.raw }} / {{ a.max }}</strong></div><progress value="{{ d.raw }}" max="{{ a.max }}" aria-label="{{ d.name }}, raw score {{ d.raw }} of {{ a.max }}">{{ d.raw }} / {{ a.max }}</progress></div>{% endfor %}
+      <p class="report-small">Raw scale {{ a.min }}–{{ a.max }}; bars show raw sums relative to scale maximum, not population percentiles. Scoring: {{ a.scoring_version }}.</p>
+      {% if a.scoring_status == 'needs_interest_review' %}<p>Flat fictional interest profile: no ranking is available.</p>{% endif %}
+    {% elif a.state == "in_progress" %}<p>{{ a.answered }} / {{ a.total }} scorable responses saved. No partial score reported.</p>
+    {% elif a.state == "unavailable" %}<p>Verification failed; no score displayed.</p>
+    {% else %}<p>No fictional assessment started.</p>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  <h2>Fictional career matches</h2>
+  <section class="workspace-card">
+  {% if report.matches %}
+    <h3>{{ report.matches.headline }}</h3><p>{{ report.matches.message }} {{ report.matches.evaluated }} of {{ report.matches.candidate_count }} invented profiles evaluated.</p>
+    {% if report.matches.highest %}<p>Highest raw interest dimension(s): {{ report.matches.highest }}.</p>{% endif %}
+    {% if report.matches.rows %}<div class="report-table-wrap"><table class="report-table"><thead><tr><th>Rank</th><th>Sample career</th><th>Fit category</th><th>Correlation r</th></tr></thead><tbody>{% for m in report.matches.rows %}<tr><td>{{ m.rank }}</td><td>{{ m.title }} ({{ m.id }})</td><td>{{ m.fit }}</td><td>{{ m.display_r }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+    <p class="report-small">Pearson correlation is not a probability or guarantee of success. Other assessments and skill declarations do not alter this fictional ranking. Policy: {{ report.matches.policy_version }}; catalog: {{ report.matches.fixture_version }}.</p>
+  {% else %}<p>No verified completed fictional RIASEC result available. A recommendation is not invented.</p>{% endif %}
+  </section>
+  <h2>Skill evidence &amp; learning pathway</h2>
+  {% for s in report.skills %}
+    <section class="workspace-card report-role">
+    <h3>{{ s.title }} · {{ s.role }}</h3><p>Invented requirements; declared evidence is not verified competence.</p>
+    <div class="report-partition"><span><strong>{{ s.essential }}</strong> Essential</span><span><strong>{{ s.supported }}</strong> Declared</span><span><strong>{{ s.needs }}</strong> Learning need</span><span><strong>{{ s.unknown }}</strong> Unknown</span></div>
+    <div class="report-table-wrap"><table class="report-table"><thead><tr><th>Sample skill</th><th>Requirement</th><th>Evidence status</th><th>Focus</th></tr></thead><tbody>{% for r in s.rows %}<tr><td>{{ r.label }}</td><td>{{ r.relation|capfirst }}</td><td>{{ r.state_label }}</td><td>{% if r.focus %}Yes{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+    <p class="report-small">The {{ s.optional }} optional skills are outside the essential counts. Unknown evidence is not a skill deficit.</p>
+    <h4>Suggested learning activities</h4><p>{{ s.reviewed_count }} / {{ s.task_count }} activities reviewed (not completed training).</p>
+    {% if s.task_count %}<progress value="{{ s.reviewed_count }}" max="{{ s.task_count }}" aria-label="Activities reviewed"></progress>{% endif %}
+    {% for p in s.phases %}<h4>{{ p.title }}</h4>{% for a in p.actions %}<div class="report-action"><strong>{{ a.label }}</strong> <span class="state {% if a.reviewed %}complete{% endif %}">{% if a.reviewed %}Reviewed{% else %}To review{% endif %}</span><ol>{% for step in a.steps %}<li>{{ step }}</li>{% endfor %}</ol><p><strong>Evidence to look for:</strong> {{ a.completion_evidence }}</p></div>{% endfor %}{% empty %}<p>No specific learning activities identified.</p>{% endfor %}
+    <p class="report-small">No course availability, time-to-competence or eligibility claims. Policies: {{ s.policy_version }}; {{ s.pathway_policy }}.</p>
+    </section>
+  {% empty %}<div class="workspace-card"><p>No verified fictional skill inventories saved.</p></div>{% endfor %}
+  <p class="report-small">Report format: {{ report.version }}. This report does not change source approval or activate a knowledge snapshot.</p>
+</article>

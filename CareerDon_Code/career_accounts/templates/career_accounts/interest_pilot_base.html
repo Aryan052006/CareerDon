@@ -1,0 +1,12 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Career interests{% endblock %}
+{% block breadcrumb %}Assessments / Career interests{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/assessment_delivery.css' %}">{% endblock %}
+{% block content %}
+<div class="delivery-wrap">
+<a class="delivery-back" href="{% url 'career_accounts:front_assessments' %}">← Assessments</a>
+{% block pilot_content %}{% endblock %}
+{% if inline_credit %}<div class="workspace-card"><p class="muted">{{ inline_credit }}</p><a href="{% url 'career_accounts:interest_pilot_credits' %}">Assessment credits</a></div>{% elif expiry %}<p class="local-note"><a href="{% url 'career_accounts:interest_pilot_credits' %}">Assessment credits</a></p>{% endif %}
+</div>
+{% endblock %}

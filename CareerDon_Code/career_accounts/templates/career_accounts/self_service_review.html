@@ -1,0 +1,16 @@
+{% extends "career_accounts/self_service_base.html" %}
+{% block assessment_content %}
+<h1>Review {{ config.title|lower }}</h1>
+<section class="workspace-card delivery-main">
+<h2>{{ p.answered }} of {{ p.total }} scorable responses saved</h2>
+<progress value="{{ p.answered }}" max="{{ p.total }}" aria-label="Assessment progress" style="width:100%;accent-color:#20594f"></progress>
+{% if p.missing %}
+<p>Complete the following questions before submitting:</p>
+<div class="action-row">{% for n in p.missing %}<a class="secondary" href="{% url 'career_accounts:self_service_item' config.slug attempt.pk n %}">{{ n }}</a>{% endfor %}</div>
+{% else %}
+<p>All responses are ready. Submit to calculate your individual assessment summary.</p>
+<form method="post" action="{% url 'career_accounts:self_service_submit' config.slug attempt.pk %}">{% csrf_token %}<input type="hidden" name="revision" value="{{ attempt.revision }}"><button class="primary" type="submit">Submit assessment</button></form>
+{% endif %}
+<p><a href="{% url 'career_accounts:self_service_item' config.slug attempt.pk 1 %}">Review from first question</a></p>
+</section>
+{% endblock %}

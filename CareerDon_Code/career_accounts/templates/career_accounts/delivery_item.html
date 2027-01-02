@@ -1,0 +1,26 @@
+{% extends "career_accounts/delivery_base.html" %}
+{% block delivery_content %}
+<h1>Interactive delivery rehearsal</h1>
+<p class="muted">Respond for the imagined persona only. These items are original workflow practice, not a validated instrument.</p>
+<div class="workspace-card delivery-main">
+  {% include "career_accounts/delivery_progress.html" %}
+  <p class="delivery-number">Question {{ number }} of {{ total }}</p>
+  <h2>{{ prompt }}</h2>
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="revision" value="{{ attempt.revision }}">
+    <fieldset class="delivery-options"><legend class="delivery-legend">Choose one fictional response</legend>
+    {% for option in options %}
+      <label class="delivery-option"><input type="radio" name="option" value="{{ option.code }}" {% if selected == option.code %}checked{% endif %}><span>{{ option.label }}</span></label>
+    {% endfor %}
+    </fieldset>
+    <div class="delivery-actions">
+      {% if number > 1 %}<button class="secondary" type="submit" name="action" value="previous">Previous</button>{% endif %}
+      <button class="primary" type="submit" name="action" value="next">{% if number == total %}Save and review{% else %}Save and continue{% endif %}</button>
+      <button class="secondary" type="submit" name="action" value="exit">Save and exit</button>
+      <button class="secondary" type="submit" name="action" value="clear">Clear response</button>
+      <button class="secondary" type="submit" name="action" value="review">Review</button>
+    </div>
+  </form>
+  <p class="muted delivery-note">You may leave an item unanswered while navigating; all six must be answered to finalize.</p>
+</div>
+{% endblock %}

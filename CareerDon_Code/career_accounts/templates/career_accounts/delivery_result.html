@@ -1,0 +1,15 @@
+{% extends "career_accounts/delivery_base.html" %}
+{% block delivery_content %}
+<h1>Rehearsal completed</h1>
+<p class="muted">Saved responses were finalized and their counts verified.</p>
+<div class="workspace-card delivery-main">
+  {% include "career_accounts/delivery_progress.html" %}
+  <h2>Fictional response summary</h2>
+  <div class="delivery-count-grid">
+  {% for row in counts %}<div><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>{% endfor %}
+  </div>
+  <p>These are simple response counts, not personality traits, aptitude scores, interest-profile scores, or career recommendations. This rehearsal cannot be used by the career matching engine.</p>
+  <a class="primary" href="{% url 'career_accounts:delivery' %}">Return to delivery overview</a>
+  <a class="secondary" href="{% url 'career_accounts:delivery_manage' %}">Manage rehearsal data</a>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "career_accounts/base.html" %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'career_accounts/workspace.css' %}">
+<link rel="stylesheet" href="{% static 'career_accounts/workspace_polish.css' %}">
+<script defer src="{% static 'career_accounts/workspace_polish.js' %}"></script>
+{% endblock %}
+{% block layout %}
+<div class="workspace-shell">
+  <aside class="sidebar">
+    <a class="wordmark" href="{% url 'career_accounts:workspace' %}">CareerDON<span>.</span></a>
+    <details class="workspace-navigation" id="workspace-navigation" open>
+      <summary>Workspace navigation</summary>
+      <nav aria-label="Workspace" class="workspace-nav">
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-item {% if section == 'overview' %}active{% endif %}" href="{% url 'career_accounts:workspace' %}" {% if section == 'overview' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">▦</span> Overview</a>
+        <a class="nav-item {% if section == 'assessments' %}active{% endif %}" href="{% url 'career_accounts:front_assessments' %}" {% if section == 'assessments' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">☷</span> Assessments</a>
+        <a class="nav-item {% if section == 'careers' %}active{% endif %}" href="{% url 'career_accounts:front_careers' %}" {% if section == 'careers' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">⌕</span> Career exploration</a>
+        <a class="nav-item {% if section == 'recommendations' %}active{% endif %}" href="{% url 'career_accounts:front_recommendations' %}" {% if section == 'recommendations' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">✧</span> Recommendations</a>
+        <a class="nav-item {% if section == 'skill_gaps' %}active{% endif %}" href="{% url 'career_accounts:front_skill_gaps' %}" {% if section == 'skill_gaps' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">▥</span> Skill gap analysis</a>
+        <a class="nav-item {% if section == 'pathway' %}active{% endif %}" href="{% url 'career_accounts:front_pathway' %}" {% if section == 'pathway' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">↗</span> Learning pathway</a>
+        <a class="nav-item {% if section == 'reports' %}active{% endif %}" href="{% url 'career_accounts:front_reports' %}" {% if section == 'reports' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">▤</span> My reports</a>
+        <p class="nav-label">ACCOUNT</p>
+        <a class="nav-item {% if section == 'profile' %}active{% endif %}" href="{% url 'career_accounts:profile' %}" {% if section == 'profile' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">○</span> My career profile</a>
+        <a class="nav-item {% if section == 'consent' %}active{% endif %}" href="{% url 'career_accounts:consent' %}" {% if section == 'consent' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">◇</span> Privacy &amp; consent</a>
+        <a class="nav-item {% if section == 'account' %}active{% endif %}" href="{% url 'career_accounts:account' %}" {% if section == 'account' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">⚙</span> Account settings</a>
+      </nav>
+    </details>
+    <div class="sidebar-bottom">
+      {% if user.is_authenticated and user.is_active and user.is_staff and user.is_superuser %}
+      <a class="nav-item {% if section == 'development' %}active{% endif %}" href="{% url 'career_accounts:development_workspace' %}" {% if section == 'development' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">◇</span> Admin workspace</a>
+      {% endif %}
+      <form method="post" action="{% url 'career_accounts:logout' %}">{% csrf_token %}<button class="nav-item sign-out" type="submit">↪ Sign out</button></form>
+      <p>Career Clarity Engine</p>
+    </div>
+  </aside>
+  <div class="workspace-main">
+    <header class="workspace-header">
+      <div class="breadcrumb">Workspace / {% block breadcrumb %}Overview{% endblock %}</div>
+      <div class="user-display"><span class="avatar" aria-hidden="true">{{ user.get_username|first|upper }}</span><strong>{{ user.get_username }}</strong></div>
+    </header>
+    <main class="workspace-content" id="main-content" tabindex="-1">
+      {% include "career_accounts/messages.html" %}
+      {% block content %}{% endblock %}
+      <footer class="workspace-footer">{% block footer_note %}Local development preview — use test identities and fictional information only.{% endblock %}</footer>
+    </main>
+  </div>
+</div>
+{% endblock %}

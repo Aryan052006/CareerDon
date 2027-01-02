@@ -1,0 +1,15 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Original question review{% endblock %}
+{% block breadcrumb %}Assessments / Original questions / Review{% endblock %}
+{% block content %}
+<p><a href="{% url 'career_accounts:original_assessment_hub' %}">← Original assessments</a></p>
+<h1>Original question delivery preview</h1>
+<p class="muted">Reviewer only. Inspect the actual registered question banks using the one-question delivery layout. Test selections stay on this page and are never submitted, scored, or saved.</p>
+<div class="catalog-grid">
+{% for card in cards %}
+<article class="workspace-card catalog-card"><h2>{{ card.title }}</h2><p class="catalog-subtitle">{{ card.total }} questions</p><p>{{ card.intro }}</p>
+<a class="primary" href="{% url 'career_accounts:original_question_preview' card.key %}">Preview actual questions</a></article>
+{% endfor %}
+</div>
+<div class="workspace-card"><h3>Review evidence</h3><p>Compare the wording and option labels to the selected original edition; record findings separately in the local review worksheet. No reviewer decision is granted by visiting this screen.</p><a href="{% url 'career_accounts:assessment_review' %}">Open recorded bank metadata</a></div>
+{% endblock %}

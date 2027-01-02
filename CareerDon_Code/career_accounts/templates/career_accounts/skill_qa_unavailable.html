@@ -1,0 +1,7 @@
+{% extends "career_accounts/skill_qa_base.html" %}
+{% block title %}Skill comparison unavailable{% endblock %}
+{% block breadcrumb %}Skill gap analysis{% endblock %}
+{% block skill_content %}
+<h1>Skill comparison unavailable</h1>{% if role %}<p class="muted">{{ role.title }} · {{ role.id }}</p>{% endif %}
+<div class="workspace-card"><p role="alert">{{ reason }}</p><div class="action-row"><a class="primary" href="{% url 'career_accounts:skill_gaps' %}">Back to sample roles</a><a class="secondary" href="{% url 'career_accounts:qa_skill_manage' %}">Manage fictional records</a></div></div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Career assessments{% endblock %}
+{% block breadcrumb %}Assessments{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/assessment_delivery.css' %}"><link rel="stylesheet" href="{% static 'career_accounts/personal_results.css' %}">{% endblock %}
+{% block content %}
+<a href="{% url 'career_accounts:front_assessments' %}">← My assessments</a>
+{% block assessment_content %}{% endblock %}
+{% endblock %}

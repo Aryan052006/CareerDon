@@ -1,0 +1,15 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}{{ module.title }}{% endblock %}
+{% block breadcrumb %}{{ module.title }}{% endblock %}
+{% block content %}
+<h1>{{ module.title }}</h1>
+<p class="muted">{{ module.intro }}</p>
+<div class="workspace-card empty-module">
+  <span class="catalog-symbol" aria-hidden="true">{% if section == "recommendations" %}✧{% elif section == "skill_gaps" %}▥{% elif section == "pathway" %}↗{% else %}▤{% endif %}</span>
+  <h2>{{ module.heading }}</h2>
+  <p>{{ module.detail }}</p>
+  <a href="{% url next_url_name %}" class="primary">{{ module.next_label }}</a>
+</div>
+<h2 class="section-heading">Planned for this workspace</h2>
+<ul class="workspace-card planned-list">{% for feature in module.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+{% endblock %}

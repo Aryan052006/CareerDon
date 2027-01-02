@@ -1,0 +1,8 @@
+{% extends "career_accounts/skill_qa_base.html" %}
+{% block title %}Manage fictional skill records{% endblock %}
+{% block breadcrumb %}Skill gap analysis / Manage test data{% endblock %}
+{% block skill_content %}
+<h1>Manage fictional skill records</h1><p class="muted skill-intro">Delete a test inventory and its task-review checklist. Deletion is permanent.</p>
+{% for record in records %}<div class="workspace-card"><h3>{{ record.title }}</h3><form class="form" method="post" action="{% url 'career_accounts:qa_skill_delete' record.id %}">{% csrf_token %}<label class="skill-check"><input type="checkbox" name="confirm" value="yes" required><span>Delete this test record.</span></label><div><button class="secondary" type="submit">Delete test record</button></div></form></div>{% empty %}<div class="workspace-card"><p>No fictional skill records saved.</p></div>{% endfor %}
+<a href="{% url 'career_accounts:skill_gaps' %}">Back to skill gap analysis</a>
+{% endblock %}

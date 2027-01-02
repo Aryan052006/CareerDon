@@ -1,0 +1,25 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Privacy & consent{% endblock %}
+{% block breadcrumb %}Privacy &amp; consent{% endblock %}
+{% block content %}
+<h1>Privacy and consent</h1>
+<p class="muted">Choose whether to enable your local Career Launch profile.</p>
+<div class="workspace-card narrow">
+  <h2>Development preview notice</h2>
+  <p>{{ notice }}</p>
+  <p class="field-help">Notice version: {{ policy_version }}</p>
+  {% if latest %}<p class="field-help">Latest decision: {{ latest.get_decision_display }} · {{ latest.recorded_at|date:"d M Y H:i" }}</p>{% endif %}
+  {% if granted %}
+    <p class="state complete">Consent granted</p>
+    <a href="{% url 'career_accounts:profile' %}" class="primary">Continue to profile</a>
+    <form method="post" class="form">{% csrf_token %}<button class="secondary" type="submit" name="decision" value="withdrawn">Withdraw consent</button></form>
+  {% else %}
+    <form method="post" class="form">
+      {% csrf_token %}
+      {% include "career_accounts/form_fields.html" %}
+      <button name="decision" value="granted" type="submit" class="primary">Grant consent and continue</button>
+      <button name="decision" value="declined" type="submit" class="secondary" formnovalidate>Decline</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

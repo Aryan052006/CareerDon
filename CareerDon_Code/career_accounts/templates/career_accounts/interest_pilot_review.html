@@ -1,0 +1,15 @@
+{% extends "career_accounts/interest_pilot_base.html" %}
+{% block pilot_content %}
+<h1>Review responses</h1>
+<div class="workspace-card delivery-main">
+  {% include "career_accounts/interest_pilot_progress.html" %}
+  <p>Review or change any response before submitting. Submitted responses cannot be edited.</p>
+  {% for row in rows %}<p><a href="{% url 'career_accounts:interest_pilot_item' attempt.pk row.number %}">Question {{ row.number }}</a> — {% if row.answer %}{{ row.answer }}{% else %}Not answered{% endif %}</p>{% endfor %}
+  {% if complete %}
+  <form method="post" action="{% url 'career_accounts:interest_pilot_submit' attempt.pk %}">{% csrf_token %}
+    <input type="hidden" name="revision" value="{{ attempt.revision }}">
+    <button class="primary" type="submit">Submit assessment</button>
+  </form>
+  {% else %}<p>Answer all 30 items before submitting.</p>{% endif %}
+</div>
+{% endblock %}

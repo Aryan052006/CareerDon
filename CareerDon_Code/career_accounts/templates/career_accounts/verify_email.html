@@ -1,0 +1,12 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Verify recovery address{% endblock %}
+{% block breadcrumb %}Account settings / Verification{% endblock %}
+{% block content %}
+<h1>Verify recovery address</h1>
+<div class="workspace-card narrow">
+{% if valid %}<p>Confirm that this signed-in account owns the recovery link.</p>
+<form method="post">{% csrf_token %}<button type="submit" class="primary">Confirm verification</button></form>
+{% else %}<p>The link is invalid, expired, already used, or belongs to another account.</p>{% endif %}
+<p><a href="{% url 'career_accounts:account' %}">Return to account settings</a></p>
+</div>
+{% endblock %}

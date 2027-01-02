@@ -1,0 +1,15 @@
+{% extends "career_accounts/admin_shell.html" %}
+{% block title %}Assessment monitoring{% endblock %}
+{% block breadcrumb %}Assessment monitoring{% endblock %}
+{% block content %}
+<header class="cd-page-heading"><h1>Assessment monitoring</h1><p>Review technical bank availability and aggregate progress. Users start independently.</p></header>
+<section class="workspace-card"><h2>Self-service assessments</h2><span class="state{% if enabled %} complete{% endif %}">{% if enabled %}Local self-service enabled{% else %}Unavailable in this environment{% endif %}</span><p>Bank integrity checks and versioned scoring remain in place. No individual invitations or approvals are required for self-service.</p></section>
+<div class="catalog-grid">
+{% for row in rows %}
+<article class="workspace-card catalog-card"><h2>{{ row.title }}</h2><p>{{ row.total }} questions</p><span class="state{% if row.passed %} complete{% endif %}">{% if row.passed %}Technical check passed{% else %}Bank unavailable{% endif %}</span>
+<dl><dt>In progress</dt><dd>{{ row.started }}</dd><dt>Completed</dt><dd>{{ row.completed }}</dd></dl></article>
+{% endfor %}
+</div>
+<p>Counts are local self-service records, not product-release clearance or proof of measurement validity.</p>
+<a class="secondary" href="{% url 'career_accounts:admin_banks' %}">Manage assessment versions</a>
+{% endblock %}

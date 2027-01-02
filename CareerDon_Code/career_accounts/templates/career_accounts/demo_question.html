@@ -1,0 +1,31 @@
+{% extends "career_accounts/demo_base.html" %}
+{% block title %}{{ title }} — Question {{ number }}{% endblock %}
+{% block qa_content %}
+<div class="qa-heading"><div><h1>{{ title }}</h1><p class="muted">Item {{ number }} of {{ progress.total }}</p></div><span class="state">In progress</span></div>
+<div class="workspace-card qa-progress">
+  <div class="meter-label"><strong>Scorable responses</strong><span>{{ progress.answered }} / {{ progress.total }}</span></div>
+  <progress value="{{ progress.answered }}" max="{{ progress.total }}" aria-label="Scorable responses">{{ progress.percent }}%</progress>
+</div>
+<div class="workspace-card qa-card">
+  <form method="post">
+    {% csrf_token %}<input type="hidden" name="revision" value="{{ session.revision }}">
+    <fieldset class="qa-options">
+      <legend>{{ prompt|linebreaksbr }}</legend>
+      <p class="muted qa-option-help">Select a fictional test response. You can leave this item unanswered.</p>
+      {% for option in options %}
+        <label class="qa-option"><input type="radio" name="option" value="{{ option.code }}" {% if option.code == selected %}checked{% endif %}><span>{{ option.label }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <div class="qa-controls">
+      <button class="secondary" name="action" value="previous" type="submit" {% if number == 1 %}disabled{% endif %}>Previous</button>
+      <button class="primary" name="action" value="next" type="submit">{% if number == progress.total %}Save &amp; review{% else %}Save &amp; next{% endif %}</button>
+    </div>
+    <div class="qa-controls qa-utility">
+      <button class="secondary" name="action" value="clear" type="submit">Clear response</button>
+      <button class="secondary" name="action" value="review" type="submit">Save &amp; review</button>
+      <button class="secondary" name="action" value="exit" type="submit">Save &amp; exit</button>
+    </div>
+  </form>
+</div>
+<p class="local-note">Responses save when you use the controls above. Closing the tab before saving may discard the current selection.</p>
+{% endblock %}

@@ -1,0 +1,11 @@
+.review-back{display:inline-block;margin-bottom:1rem;color:#20564f;font-weight:600}
+.review-notice{border-left:4px solid #9e704a;margin:1.25rem 0;color:#243c35}
+.review-notice p{margin:.5rem 0 0;max-width:75ch}
+.review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.review-heading h2{margin:0}
+.review-question-list{display:grid;gap:1rem;margin:1.2rem 0}
+.review-question h3{font-size:1.1rem;margin:.25rem 0 .9rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-number{font-size:.83rem;font-weight:600;color:#53665d;margin:0}
+.review-options{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.review-options li{border:1px solid #dfe5df;border-radius:6px;padding:10px 14px;background:#f6f8f5;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-checks{margin-top:1.5rem}.review-checks ul{padding-left:1.4rem;line-height:1.7}.review-hash{overflow-wrap:anywhere;font-size:.8rem;color:#51655f}

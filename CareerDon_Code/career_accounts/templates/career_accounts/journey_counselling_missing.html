@@ -1,0 +1,12 @@
+{% extends "career_accounts/recommendation_qa_base.html" %}
+{% block title %}Guided career counselling{% endblock %}
+{% block breadcrumb %}Recommendations / Guided counselling{% endblock %}
+{% block rec_content %}
+<h1>Guided career counselling</h1>
+<p class="muted rec-intro">Connect a finished fictional assessment journey with matching and learning activities.</p>
+<div class="workspace-card rec-launch">
+  <h2>Complete the guided assessment journey first</h2>
+  <p>Start or resume the four fixed-case assessment steps and finalize their scoring summaries. No sample career matches are generated before final review.</p>
+  <a class="primary" href="{% url 'career_accounts:assessment_journey' %}">Open guided assessment</a>
+</div>
+{% endblock %}

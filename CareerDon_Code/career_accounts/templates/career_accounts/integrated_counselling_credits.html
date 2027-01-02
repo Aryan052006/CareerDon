@@ -1,0 +1,5 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Counselling demonstration credits{% endblock %}
+{% block breadcrumb %}Assessments / Counselling demo / Credits{% endblock %}
+{% block extra_head %}{{ block.super }}{% include "career_accounts/integrated_counselling_style.html" %}{% endblock %}
+{% block content %}<main class="integrated"><p><a href="{% url 'career_accounts:integrated_counselling' %}">← Counselling demo</a></p>{% include "career_accounts/integrated_counselling_credit_content.html" %}</main>{% endblock %}

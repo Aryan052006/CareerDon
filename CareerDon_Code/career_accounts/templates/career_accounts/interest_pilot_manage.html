@@ -1,0 +1,17 @@
+{% extends "career_accounts/interest_pilot_base.html" %}
+{% block pilot_content %}
+<h1>Manage pilot data</h1>
+<p>Withdraw your participation and delete your saved selections and summary. Your invitation remains marked withdrawn.</p>
+{% for row in rows %}
+<div class="workspace-card delivery-main">
+  <h2>Career-interest pilot</h2><p>Expiry: {{ row.expires }} · {% if row.withdrawn %}Withdrawn{% elif row.has_attempt %}Assessment stored{% else %}No assessment stored{% endif %}</p>
+  {% if not row.withdrawn or row.has_attempt %}
+  <form method="post" action="{% url 'career_accounts:interest_pilot_withdraw' row.id %}">{% csrf_token %}
+    <p><label><input type="checkbox" name="confirm" value="yes" required> Withdraw and permanently delete my responses and results.</label></p>
+    <button type="submit" class="secondary">Withdraw and delete</button>
+  </form>
+  {% endif %}
+</div>
+{% empty %}<div class="workspace-card"><p>No pilot invitations or saved responses.</p></div>{% endfor %}
+<a href="{% url 'career_accounts:interest_pilot' %}">Return to career interests</a>
+{% endblock %}

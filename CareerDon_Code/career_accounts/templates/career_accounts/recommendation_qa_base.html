@@ -1,0 +1,8 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/recommendation_qa.css' %}">{% endblock %}
+{% block content %}
+<div class="rec-wrap">
+  {% block rec_content %}{% endblock %}
+</div>
+{% endblock %}

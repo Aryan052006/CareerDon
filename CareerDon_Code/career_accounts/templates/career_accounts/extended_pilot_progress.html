@@ -1,0 +1,2 @@
+<div class="delivery-progress-label"><span>{{ answered }} of {{ total }} scorable responses saved</span><strong>{{ percent }}%</strong></div>
+<progress max="{{ total }}" value="{{ answered }}" aria-label="Assessment progress" style="width:100%;accent-color:#20594f"></progress>{% if work_preferences %}<p class="muted">{{ selected }} selections saved, including “Not sure” if selected.</p>{% endif %}

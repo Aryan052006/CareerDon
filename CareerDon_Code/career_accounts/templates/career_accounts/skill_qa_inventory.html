@@ -1,0 +1,29 @@
+{% extends "career_accounts/skill_qa_base.html" %}
+{% block title %}{{ role.title }} — Skill comparison{% endblock %}
+{% block breadcrumb %}Skill gap analysis / Fictional inventory{% endblock %}
+{% block skill_content %}
+<a class="skill-back" href="{% url 'career_accounts:skill_gaps' %}">← Skill gap workspace</a>
+<h1>{{ role.title }}</h1><p class="muted skill-intro">{{ role.id }} · Fictional skill comparison</p>
+<div class="workspace-card skill-notice"><div><h3>Invented requirements only</h3><p>Choose statuses for an imaginary persona. Declared evidence means fictional self-report, not proven competency. Blank and Unsure remain unknown, not gaps.</p></div><span class="state">{% if saved %}Inventory saved{% else %}Not saved{% endif %}</span></div>
+<div class="skill-stats">
+  <div><span>Essential sample skills</span><strong>{{ data.essential }}</strong></div>
+  <div><span>Declared evidence</span><strong>{{ data.supported }}</strong></div>
+  <div><span>Explicit learning needs</span><strong>{{ data.needs }}</strong></div>
+  <div><span>Unknown evidence</span><strong>{{ data.unknown }}</strong></div>
+</div>
+<div class="workspace-card skill-progress">
+  <label for="cov">Declared essential evidence (not proficiency)</label><progress id="cov" value="{{ data.supported }}" max="{{ data.essential }}">{{ data.supported }} of {{ data.essential }}</progress><p>{{ data.supported }} of {{ data.essential }} essential sample skills declared. Optional skills are not included in this total.</p>
+</div>
+<form method="post">
+  {% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+  <h2 class="section-heading">Essential sample skills</h2>
+  <div class="workspace-card skill-directory">{% for row in data.essential_rows %}{% include "career_accounts/skill_qa_row.html" %}{% endfor %}</div>
+  <h2 class="section-heading">Optional sample skills</h2>
+  <div class="workspace-card skill-directory">{% for row in data.optional_rows %}{% include "career_accounts/skill_qa_row.html" %}{% endfor %}</div>
+  <div class="workspace-card">
+    {% if not saved %}<label class="skill-check"><input type="checkbox" name="fictional" value="yes" required><span>I confirm these are invented skill declarations for local workflow testing only.</span></label>{% endif %}
+    <p class="local-note">Focus checkboxes select extra review activities. A selected optional skill never becomes essential. Changed declarations or focus reset the task-review checklist.</p>
+    <div class="action-row"><button class="primary" type="submit">Save &amp; analyze</button>{% if saved %}<a class="secondary" href="{% url 'career_accounts:qa_skill_pathway' role.id %}">View learning pathway</a>{% endif %}<a class="secondary" href="{% url 'career_accounts:skill_gaps' %}">Back</a></div>
+  </div>
+</form>
+{% endblock %}

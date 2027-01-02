@@ -1,0 +1,28 @@
+{% extends "career_accounts/admin_shell.html" %}
+{% block title %}{% if kind == 'bank' %}Assessment versions{% else %}Data sources{% endif %}{% endblock %}
+{% block breadcrumb %}{% if kind == 'bank' %}Assessment versions{% else %}Data sources{% endif %}{% endblock %}
+{% block content %}
+<header class="cd-page-heading"><h1>{% if kind == 'bank' %}Assessment versions{% else %}Data sources{% endif %}</h1><p class="muted">Inspect registered versions and maintain internal review notes. Notes never grant approval or change the imported records.</p></header>
+<div class="action-row">
+{% if kind == 'bank' %}<a class="secondary" href="{% url 'career_accounts:assessment_review' %}">Bank inspection</a><a class="secondary" href="{% url 'career_accounts:original_question_catalog' %}">Original question review</a>{% else %}<a class="secondary" href="{% url 'career_accounts:careers' %}">Reference registry</a>{% endif %}
+</div>
+{% for row in rows %}<section class="workspace-card admin-registry">
+<div>
+{% if kind == 'bank' %}<h2>{{ row.title }}</h2><p>{{ row.instrument_key }} · Version {{ row.version_tag }}</p><dl><dt>Registered review state</dt><dd>{{ row.review_state }}</dd><dt>Items</dt><dd>{{ row.item_count }}</dd><dt>Scoring version</dt><dd>{{ row.scoring_version }}</dd><dt>Stored delivery drafts (all pins)</dt><dd>{{ row.drafts }}</dd></dl>
+{% else %}<h2>{{ row.source_key }}</h2><p>{{ row.publisher }} · {{ row.claimed_version|default:"Version unknown" }}</p><dl><dt>Recorded approval state</dt><dd>{{ row.approval_state }}</dd><dt>Manifest files</dt><dd>{{ row.file_count }}</dd></dl>{% endif %}
+<dl><dt>Exact version ID</dt><dd class="admin-id">{{ row.id }}</dd></dl>
+</div>
+<div>
+<h3>Internal review note</h3>
+<form class="admin-form" method="post" action="{% url 'career_accounts:admin_review_note' kind row.id %}">{% csrf_token %}
+<input type="hidden" name="action" value="save"><input type="hidden" name="pin" value="{{ row.pin }}">
+<div class="field"><label for="state-{{ row.id }}">Review label</label><select name="state" id="state-{{ row.id }}">{% for value,label in states %}<option value="{{ value }}" {% if row.note.state == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+<div class="field"><label for="note-{{ row.id }}">Technical note (max 500 characters)</label><textarea id="note-{{ row.id }}" name="note" maxlength="500" rows="3">{{ row.note.note|default_if_none:"" }}</textarea></div>
+<small>Do not enter participant names, answers, or other personal information.</small>
+<label class="admin-check"><input type="checkbox" name="confirm" value="yes" required> Confirm note update</label><button class="primary" type="submit">Save note</button>
+</form>
+{% if row.note %}<form class="admin-form admin-remove" method="post" action="{% url 'career_accounts:admin_review_note' kind row.id %}">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="pin" value="{{ row.pin }}"><label class="admin-check"><input type="checkbox" name="confirm" value="yes" required> Confirm removing this note</label><button class="secondary admin-danger" type="submit">Remove note</button></form>{% endif %}
+</div>
+</section>{% empty %}<section class="workspace-card"><p>No registered versions found.</p></section>{% endfor %}
+{% include "career_accounts/admin_pagination.html" %}
+{% endblock %}

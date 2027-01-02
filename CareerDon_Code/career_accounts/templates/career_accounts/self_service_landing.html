@@ -1,0 +1,21 @@
+{% extends "career_accounts/self_service_base.html" %}
+{% block assessment_content %}
+<header class="cd-page-heading"><h1>{{ config.title }}</h1><p>{{ config.intro }} · {{ config.total }} questions</p></header>
+<section class="workspace-card delivery-main">
+{% if ready %}
+<h2>Before you begin</h2><p>{{ notice }}</p>
+<p>You can save your progress and return later. All scorable responses are needed to calculate a result.</p>
+<p class="muted">{{ config.credit }}</p>
+<form method="post" action="{% url 'career_accounts:self_service_start' config.slug %}">
+{% csrf_token %}<input type="hidden" name="notice" value="{{ notice_version }}">
+<p><label><input type="checkbox" name="adult" value="yes" required> I am 18 or older.</label></p>
+<p><label><input type="checkbox" name="audience" value="yes" required> I am in the intended undergraduate, graduate or postgraduate audience.</label></p>
+<p><label><input type="checkbox" name="agree" value="yes" required> I understand the notice and choose to save my answers and results.</label></p>
+<button class="primary" type="submit">Begin assessment</button>
+</form>
+{% else %}
+<h2>Assessment unavailable</h2><p>The current assessment cannot be opened. Check the availability later.</p>
+{% if record %}<p><a class="secondary" href="{% url 'career_accounts:self_service_manage' %}">Manage saved assessment</a></p>{% endif %}
+{% endif %}
+</section>
+{% endblock %}

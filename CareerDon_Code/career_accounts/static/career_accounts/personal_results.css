@@ -1,0 +1,32 @@
+.personal-results{max-width:1260px}
+.personal-results h1{margin:.85rem 0 .4rem}
+.personal-results h2{font-size:1.25rem;line-height:1.3;margin:0}
+.personal-results h3{font-size:1rem;margin:1.15rem 0 .35rem}
+.personal-results p{line-height:1.55}
+.pr-header{margin-bottom:1.4rem}
+.pr-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin-bottom:1.25rem}
+.pr-overview>div{padding:1.2rem 1.5rem;border-right:1px solid #dce3df;display:grid;gap:.35rem}
+.pr-overview>div:last-child{border-right:0}
+.pr-overview span,.pr-meta{color:#536861;font-size:.85rem}
+.pr-overview strong{color:#205850;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.pr-notice{border-left:3px solid #205850;margin:1.25rem 0}
+.pr-navigation{display:flex;gap:.5rem 1.3rem;flex-wrap:wrap;margin:1.2rem 0}
+.pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.pr-card{min-width:0;padding:1.35rem;margin:0;scroll-margin-top:1rem}
+.pr-card-title,.pr-dimension-label{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.pr-dimension{border-top:1px solid #e5eae6;padding:.65rem 0}
+.pr-dimension-label strong{color:#205850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-dimension .pr-meta{margin:.35rem 0 0}
+.personal-results meter,.personal-results progress{display:block;width:100%;height:13px;margin:.45rem 0;accent-color:#205850}
+.personal-results meter{appearance:none;background:#e4eae5;border:0;border-radius:4px;overflow:hidden}
+.personal-results meter::-webkit-meter-bar{background:#e4eae5;border:0;border-radius:4px;box-shadow:none}
+.personal-results meter::-webkit-meter-optimum-value,.personal-results meter::-webkit-meter-suboptimum-value,.personal-results meter::-webkit-meter-even-less-good-value{background:#286b60;border-radius:4px}
+.personal-results meter::-moz-meter-bar{background:#286b60}
+.pr-note{background:#eef3ef;border-left:3px solid #205850;padding:.65rem .9rem}
+.pr-practice{font-size:1.3rem;color:#205850}.pr-practice strong{font-size:2rem}
+.pr-explanation,.pr-credit{font-size:.86rem;color:#41554f}
+.pr-credit{overflow-wrap:anywhere;white-space:pre-line}
+.pr-actions{display:flex;gap:.75rem 1rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.pr-actions a{max-width:100%}
+@media(max-width:1000px){.pr-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.pr-overview{grid-template-columns:1fr}.pr-overview>div{border-right:0;border-bottom:1px solid #dce3df}.pr-overview>div:last-child{border-bottom:0}.pr-card{padding:1rem}}

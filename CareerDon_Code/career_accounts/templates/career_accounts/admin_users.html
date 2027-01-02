@@ -1,0 +1,24 @@
+{% extends "career_accounts/admin_shell.html" %}
+{% block title %}Manage users{% endblock %}
+{% block breadcrumb %}Users{% endblock %}
+{% block content %}
+<header class="cd-page-heading"><h1>Users</h1><p class="muted">Review accounts and manage ordinary account access. Personal answers and scores are not displayed here.</p></header>
+<section class="workspace-card">
+<form method="get" class="admin-filter">
+  <div class="field"><label for="q">Username</label><input id="q" name="q" value="{{ q }}" maxlength="150" placeholder="Search usernames"></div>
+  <div class="field"><label for="status">Account filter</label><select name="status" id="status">
+    <option value="all" {% if status == 'all' %}selected{% endif %}>All accounts</option>
+    <option value="active" {% if status == 'active' %}selected{% endif %}>Active end users</option>
+    <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive end users</option>
+    <option value="admin" {% if status == 'admin' %}selected{% endif %}>Staff / administrators</option>
+  </select></div><button class="primary" type="submit">Filter</button>
+</form>
+<div class="admin-table-wrap" tabindex="0" role="region" aria-label="Account list">
+<table class="admin-table"><thead><tr><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Access</th><th scope="col">Joined</th><th scope="col">Manage</th></tr></thead><tbody>
+{% for account in page %}<tr><td><strong>{{ account.username }}</strong></td><td>{% if account.is_staff and account.is_superuser %}Administrator{% elif account.is_staff or account.is_superuser %}Restricted staff{% else %}End user{% endif %}</td><td><span class="state{% if account.is_active %} complete{% endif %}">{% if account.is_active %}Active{% else %}Inactive{% endif %}</span></td><td>{{ account.date_joined|date:"d M Y" }}</td><td><a href="{% url 'career_accounts:admin_user_detail' account.pk %}">View account</a></td></tr>
+{% empty %}<tr><td colspan="5">No matching accounts.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% include "career_accounts/admin_pagination.html" %}
+</section>
+{% endblock %}

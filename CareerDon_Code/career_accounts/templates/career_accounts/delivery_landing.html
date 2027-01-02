@@ -1,0 +1,40 @@
+{% extends "career_accounts/delivery_base.html" %}
+{% block delivery_content %}
+<h1>Assessment delivery</h1>
+<p class="muted">Prepare the assessment workflow with saved individual responses and final review.</p>
+<section class="workspace-card delivery-main">
+  <div class="delivery-heading"><h2>Interactive delivery rehearsal</h2><span class="state complete">Local practice</span></div>
+  <p>{{ notice }}</p>
+  {% if attempt %}
+  {% include "career_accounts/delivery_progress.html" %}
+  {% if attempt.status == "completed" %}
+  <a class="primary" href="{% url 'career_accounts:delivery_result' attempt.pk %}">View rehearsal result</a>
+  {% else %}
+  <a class="primary" href="{% url 'career_accounts:delivery_item' attempt.pk attempt.position %}">Resume rehearsal</a>
+  <a class="secondary" href="{% url 'career_accounts:delivery_review' attempt.pk %}">Review progress</a>
+  {% endif %}
+  {% else %}
+  <form method="post" action="{% url 'career_accounts:delivery_start' %}">{% csrf_token %}
+    <input type="hidden" name="notice" value="{{ notice_version }}">
+    <label class="delivery-confirm"><input type="checkbox" name="fictional" value="yes" required> I will choose fictional responses for this local rehearsal.</label>
+    <button class="primary" type="submit">Start six-question rehearsal</button>
+  </form>
+  {% endif %}
+  <a class="delivery-manage" href="{% url 'career_accounts:delivery_manage' %}">Manage rehearsal data</a>
+</section>
+<h2>Personal assessment release status</h2>
+<p class="muted">Real instrument delivery is separated from testing. A technical pass or draft does not authorize participant use.</p>
+<div class="catalog-grid">
+{% for row in releases %}
+<article class="workspace-card">
+  <div class="delivery-heading"><h3>{{ row.title }}</h3><span class="state">Not released</span></div>
+  <dl class="catalog-data">
+    <div><dt>Item positions</dt><dd>{{ row.items }}</dd></div>
+    <div><dt>Technical check</dt><dd>{{ row.technical|title }}</dd></div>
+    <div><dt>Delivery draft</dt><dd>{% if row.has_draft %}Current{% else %}Not prepared{% endif %}</dd></div>
+  </dl>
+  <ul class="delivery-blockers">{% for blocker in row.blockers %}<li>{{ blocker }}</li>{% endfor %}</ul>
+</article>
+{% endfor %}
+</div>
+{% endblock %}

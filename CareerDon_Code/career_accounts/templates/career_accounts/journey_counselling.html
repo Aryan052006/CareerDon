@@ -1,0 +1,14 @@
+{% extends "career_accounts/recommendation_qa_base.html" %}
+{% load static %}
+{% block title %}Guided career counselling{% endblock %}
+{% block breadcrumb %}Recommendations / Guided counselling{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/journey_counselling.css' %}">{% endblock %}
+{% block rec_content %}
+<a class="rec-back" href="{% url 'career_accounts:assessment_journey' %}">← Back to assessment journey</a>
+<div class="counselling-heading">
+  <div><h1>Career clarity · guided counselling</h1><p class="muted rec-intro">{{ data.case_title }} — finalized fictional journey</p></div>
+  <div class="counselling-footer"><a class="secondary" href="{% url 'career_accounts:psychometric_dashboard' %}">Assessment results dashboard</a><a class="secondary" href="{{ download_url }}">Download fictional report</a></div>
+</div>
+{% include "career_accounts/journey_counselling_sections.html" %}
+<div class="counselling-footer"><a href="{% url 'career_accounts:assessment_journey' %}">Return to guided assessment</a><a class="primary" href="{{ download_url }}">Download fictional report</a></div>
+{% endblock %}

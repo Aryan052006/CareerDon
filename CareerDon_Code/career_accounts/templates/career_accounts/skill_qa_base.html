@@ -1,0 +1,8 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/skill_qa.css' %}">{% endblock %}
+{% block content %}
+<div class="skill-wrap">
+  {% block skill_content %}{% endblock %}
+</div>
+{% endblock %}

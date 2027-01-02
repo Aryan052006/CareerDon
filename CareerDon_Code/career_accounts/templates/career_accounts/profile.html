@@ -1,0 +1,15 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}My career profile{% endblock %}
+{% block breadcrumb %}My career profile{% endblock %}
+{% block content %}
+<p class="eyebrow">YOUR BACKGROUND</p><h1>My career profile</h1>
+<p class="muted">Share only the fictional career information you choose. You can leave optional fields blank.</p>
+<div class="workspace-card narrow">
+  <h2>Education and career goals</h2>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% include "career_accounts/form_fields.html" %}
+    <div class="action-row"><button type="submit" class="primary">Save profile</button><a class="secondary" href="{% url 'career_accounts:workspace' %}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "career_accounts/extended_pilot_base.html" %}
+{% block pilot_content %}
+<h1>{{ config.title }} summary</h1>
+<p class="muted">{{ summary.interpretation }}</p>
+<div class="workspace-card delivery-main">
+{% include "career_accounts/extended_pilot_progress.html" %}
+{% if config.slug == "reasoning" %}<h2>Practice result: {{ summary.total_correct }} of 24 correct</h2>{% else %}<h2>Reflection summary</h2>{% endif %}
+{% for dim in summary.dimensions %}
+<p><strong>{{ dim.label }}</strong> <span class="muted">{{ dim.raw }} / {{ dim.maximum }} (range {{ dim.minimum }}–{{ dim.maximum }}){% if work_preferences %} · Mean {{ dim.mean }} / 5{% endif %}</span></p>
+<progress max="{{ dim.maximum }}" value="{{ dim.raw }}" aria-label="{{ dim.label }} raw total" style="width:100%;accent-color:#20594f"></progress>
+{% endfor %}
+{% if summary.flat %}<p>All preference totals are equal. No distinct priority is identified.</p>{% endif %}
+<p>Personal career recommendations are not enabled in this supervised pilot.</p>
+<a class="primary" href="{% url 'career_accounts:personal_results_dashboard' %}">View all my assessment results</a>
+<a class="secondary" href="{% url 'career_accounts:extended_pilot' slug %}">Return to assessment</a>
+</div>
+<p><a href="{% url 'career_accounts:extended_pilot_manage' %}">Manage pilot data</a></p>
+{% endblock %}

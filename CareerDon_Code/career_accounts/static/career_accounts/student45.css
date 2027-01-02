@@ -1,0 +1,10 @@
+.s45 section,.s45 article{background:white;border:1px solid #d8e3df;border-radius:12px;padding:clamp(14px,2vw,26px);margin:16px 0}
+.s45 .grid45{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.s45 article{margin:0;padding:16px;overflow-wrap:anywhere}
+.s45 article:has(:checked[type=checkbox]),.s45 article:has(option:checked:not([value=""])){background:#edf7f3;border-color:#428071}
+.s45 select,.s45 input[type=search]{display:block;width:100%;min-width:0;padding:10px;border:1px solid #9cb2ab;border-radius:7px;background:white;font:inherit;color:#163b35;margin:8px 0;box-sizing:border-box}
+.s45 .grid45>*{min-width:0}
+.s45 small{display:block;color:#34675b;font-size:.88rem}
+.s45 button[type=button]{padding:7px 13px;background:#eff6f3;color:#164d43;border:1px solid #abcbc3;border-radius:20px;margin:6px 5px 6px 0;cursor:pointer;font:inherit}
+.s45 [hidden]{display:none!important}
+.s45 #total45{font-weight:600;color:#185b50}

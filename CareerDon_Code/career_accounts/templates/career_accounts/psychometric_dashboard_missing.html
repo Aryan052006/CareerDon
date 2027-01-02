@@ -1,0 +1,10 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Psychometric results dashboard{% endblock %}
+{% block breadcrumb %}Assessments / Results{% endblock %}
+{% block content %}
+<h1>Psychometric results dashboard</h1>
+<div class="workspace-card notice-card">
+  <div><h2>Finalize the guided assessment journey</h2><p>Complete all four fixed fictional assessment stages and confirm the final review before displaying the results. The separate six-question delivery rehearsal does not produce psychometric scores.</p></div>
+  <a class="primary" href="{% url 'career_accounts:assessment_journey' %}">Open guided journey</a>
+</div>
+{% endblock %}

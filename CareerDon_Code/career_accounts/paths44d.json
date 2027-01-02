@@ -1,0 +1,1090 @@
+{
+  "roles": {
+    "Frontend Developer": {
+      "core": {
+        "JavaScript": 3,
+        "HTML": 2,
+        "CSS": 2,
+        "Responsive design": 2
+      },
+      "optional": {
+        "React": 1,
+        "TypeScript": 1,
+        "Accessibility testing": 1,
+        "Vue.js": 1,
+        "Angular": 1
+      }
+    },
+    "Backend Developer": {
+      "core": {
+        "REST API": 3,
+        "SQL": 2,
+        "Git": 2
+      },
+      "optional": {
+        "Django": 1,
+        "Node.js": 1,
+        "Spring Boot": 1,
+        "PostgreSQL": 1,
+        "MySQL": 1
+      }
+    },
+    "Full Stack Developer": {
+      "core": {
+        "JavaScript": 3,
+        "REST API": 2,
+        "SQL": 2,
+        "Web development": 2
+      },
+      "optional": {
+        "React": 1,
+        "Node.js": 1,
+        "Django": 1,
+        "Git": 1
+      }
+    },
+    "Software Engineer": {
+      "core": {
+        "Programming": 3,
+        "Data structures": 2,
+        "Algorithms": 2,
+        "Git": 2
+      },
+      "optional": {
+        "Python": 1,
+        "Java": 1,
+        "C++": 1,
+        "C#": 1,
+        "Flutter": 1,
+        "Kotlin": 1,
+        "C": 1,
+        "Object oriented programming": 1,
+        "Rust": 1,
+        "Swift": 1
+      }
+    },
+    "Distributed Systems Engineer": {
+      "core": {
+        "Distributed systems": 3,
+        "Data structures": 2,
+        "Algorithms": 2
+      },
+      "optional": {
+        "Linux": 1,
+        "Go": 1,
+        "Rust": 1
+      }
+    },
+    "Software Test Engineer": {
+      "core": {
+        "Software testing": 3,
+        "Unit testing": 2,
+        "Programming": 2
+      },
+      "optional": {
+        "Python": 1,
+        "Git": 1
+      }
+    },
+    "Cloud Engineer": {
+      "core": {
+        "Cloud computing": 3,
+        "Linux": 2,
+        "Network routing": 2
+      },
+      "optional": {
+        "AWS": 1,
+        "Azure": 1,
+        "Google Cloud": 1,
+        "Terraform": 1,
+        "Docker": 1
+      }
+    },
+    "Site Reliability Engineer": {
+      "core": {
+        "Monitoring": 3,
+        "Linux": 2,
+        "Continuous integration": 2
+      },
+      "optional": {
+        "Docker": 1,
+        "Kubernetes": 1,
+        "DevOps": 1,
+        "Terraform": 1
+      }
+    },
+    "Network Engineer": {
+      "core": {
+        "Network routing": 3,
+        "Monitoring": 2,
+        "Linux": 2
+      },
+      "optional": {
+        "Cloud computing": 1,
+        "AWS": 1
+      }
+    },
+    "Security Operations Analyst": {
+      "core": {
+        "Log analysis": 3,
+        "Incident response": 2,
+        "Cybersecurity": 2
+      },
+      "optional": {
+        "Linux": 1,
+        "Identity and access management": 1,
+        "Risk assessment": 1
+      }
+    },
+    "Network Security Engineer": {
+      "core": {
+        "Network security": 3,
+        "Cybersecurity": 2,
+        "Risk assessment": 2
+      },
+      "optional": {
+        "Identity and access management": 1,
+        "Linux": 1,
+        "Secure coding": 1
+      }
+    },
+    "ML Engineer": {
+      "core": {
+        "Machine learning": 3,
+        "Python": 2,
+        "Model evaluation": 2,
+        "Statistics": 2
+      },
+      "optional": {
+        "PyTorch": 1,
+        "TensorFlow": 1,
+        "Scikit-learn": 1,
+        "Model deployment": 1,
+        "Data preparation": 1
+      }
+    },
+    "Computer Vision Engineer": {
+      "core": {
+        "Computer vision": 3,
+        "Python": 2,
+        "Linear algebra": 2
+      },
+      "optional": {
+        "OpenCV": 1,
+        "PyTorch": 1,
+        "Deep learning": 1,
+        "Model evaluation": 1
+      }
+    },
+    "NLP Engineer": {
+      "core": {
+        "Natural language processing": 3,
+        "Python": 2,
+        "Embeddings": 2
+      },
+      "optional": {
+        "Large language models": 1,
+        "PyTorch": 1,
+        "Deep learning": 1
+      }
+    },
+    "Generative AI Engineer": {
+      "core": {
+        "Generative AI": 3,
+        "Large language models": 2,
+        "Model evaluation": 2
+      },
+      "optional": {
+        "Retrieval augmented generation": 1,
+        "Embeddings": 1,
+        "Prompt design": 1,
+        "Artificial intelligence": 1
+      }
+    },
+    "Data Analyst": {
+      "core": {
+        "SQL": 3,
+        "Data visualization": 2,
+        "Statistics": 2
+      },
+      "optional": {
+        "Power BI": 1,
+        "Tableau": 1,
+        "Excel": 1,
+        "Pandas": 1
+      }
+    },
+    "Data Scientist": {
+      "core": {
+        "Python": 3,
+        "Statistics": 2,
+        "Data preparation": 2,
+        "SQL": 2
+      },
+      "optional": {
+        "Machine learning": 1,
+        "Data science": 1,
+        "Pandas": 1,
+        "NumPy": 1,
+        "Data visualization": 1
+      }
+    },
+    "Data Engineer": {
+      "core": {
+        "ETL": 3,
+        "SQL": 2,
+        "Data modelling": 2
+      },
+      "optional": {
+        "Data warehousing": 1,
+        "Spark": 1,
+        "Kafka": 1,
+        "Data quality checks": 1
+      }
+    },
+    "Embedded Firmware Engineer": {
+      "core": {
+        "Embedded C": 3,
+        "Microcontrollers": 2,
+        "Firmware": 2,
+        "C": 2
+      },
+      "optional": {
+        "Real time operating system": 1,
+        "SPI": 1,
+        "I2C": 1,
+        "UART": 1,
+        "PCB design": 1
+      }
+    },
+    "IoT Developer": {
+      "core": {
+        "Internet of things": 3,
+        "Microcontrollers": 2,
+        "Sensor integration": 2
+      },
+      "optional": {
+        "MQTT": 1,
+        "Arduino": 1,
+        "ESP32": 1,
+        "Embedded systems": 1
+      }
+    },
+    "Edge AI Developer": {
+      "core": {
+        "Edge AI": 3,
+        "Model deployment": 2,
+        "Embedded systems": 2
+      },
+      "optional": {
+        "TinyML": 1,
+        "Model quantization": 1,
+        "Embedded C": 1,
+        "Microcontrollers": 1
+      }
+    },
+    "Digital Design Engineer": {
+      "core": {
+        "Digital logic": 3,
+        "RTL design": 2,
+        "VLSI": 2
+      },
+      "optional": {
+        "Verilog": 1,
+        "VHDL": 1,
+        "FPGA": 1,
+        "Timing analysis": 1
+      }
+    },
+    "Verification Engineer": {
+      "core": {
+        "Functional verification": 3,
+        "Digital logic": 2,
+        "SystemVerilog": 2
+      },
+      "optional": {
+        "Verilog": 1,
+        "Timing analysis": 1
+      }
+    },
+    "RF Engineer": {
+      "core": {
+        "RF engineering": 3,
+        "Antennas": 2,
+        "Link budget analysis": 2
+      },
+      "optional": {
+        "Signal processing": 1,
+        "MATLAB": 1,
+        "Modulation": 1
+      }
+    },
+    "Wireless Network Engineer": {
+      "core": {
+        "Wireless communication": 3,
+        "Link budget analysis": 2,
+        "Modulation": 2
+      },
+      "optional": {
+        "RF engineering": 1,
+        "Optical communication": 1
+      }
+    },
+    "Power Systems Engineer": {
+      "core": {
+        "Power systems": 3,
+        "Load flow analysis": 2,
+        "Electrical protection": 2
+      },
+      "optional": {
+        "ETAP": 1,
+        "MATLAB": 1
+      }
+    },
+    "Electrical Design Engineer": {
+      "core": {
+        "Electrical machines": 3,
+        "Electrical protection": 2,
+        "Power systems": 2
+      },
+      "optional": {
+        "Power electronics": 1,
+        "ETAP": 1
+      }
+    },
+    "Grid Integration Engineer": {
+      "core": {
+        "Grid integration": 3,
+        "Power systems": 2,
+        "Renewable energy": 2
+      },
+      "optional": {
+        "Power electronics": 1,
+        "Load flow analysis": 1
+      }
+    },
+    "Electric Vehicle Engineer": {
+      "core": {
+        "Electric drives": 3,
+        "Power electronics": 2,
+        "Battery management systems": 2
+      },
+      "optional": {
+        "Charging infrastructure": 1,
+        "Simulink": 1
+      }
+    },
+    "Battery Systems Engineer": {
+      "core": {
+        "Battery management systems": 3,
+        "Battery diagnostics": 2,
+        "Thermal management": 2
+      },
+      "optional": {
+        "Power electronics": 1,
+        "Simulink": 1
+      }
+    },
+    "Automotive Design Engineer": {
+      "core": {
+        "Suspension design": 3,
+        "Vehicle dynamics": 2,
+        "Vehicle testing": 2
+      },
+      "optional": {
+        "SolidWorks": 1,
+        "CATIA": 1,
+        "Automotive electronics": 1
+      }
+    },
+    "Vehicle Dynamics Engineer": {
+      "core": {
+        "Vehicle dynamics": 3,
+        "Vehicle testing": 2,
+        "Suspension design": 2
+      },
+      "optional": {
+        "CAN bus": 1,
+        "Automotive electronics": 1
+      }
+    },
+    "Thermal Engineer": {
+      "core": {
+        "Heat transfer": 3,
+        "Thermodynamics": 2,
+        "Thermal management": 2
+      },
+      "optional": {
+        "HVAC design": 1,
+        "Computational fluid dynamics": 1
+      }
+    },
+    "CFD Engineer": {
+      "core": {
+        "Computational fluid dynamics": 3,
+        "Fluid mechanics": 2,
+        "Thermodynamics": 2
+      },
+      "optional": {
+        "ANSYS Fluent": 1,
+        "OpenFOAM": 1
+      }
+    },
+    "Mechanical Design Engineer": {
+      "core": {
+        "Machine design": 3,
+        "Computer aided design": 2,
+        "Engineering drawing": 2
+      },
+      "optional": {
+        "SolidWorks": 1,
+        "Finite element analysis": 1,
+        "CATIA": 1,
+        "ANSYS Mechanical": 1
+      }
+    },
+    "Product Design Engineer": {
+      "core": {
+        "Computer aided design": 3,
+        "Geometric dimensioning and tolerancing": 2,
+        "Engineering drawing": 2
+      },
+      "optional": {
+        "AutoCAD": 1,
+        "SolidWorks": 1,
+        "CATIA": 1
+      }
+    },
+    "Manufacturing Engineer": {
+      "core": {
+        "Manufacturing processes": 3,
+        "Quality control": 2,
+        "Lean manufacturing": 2
+      },
+      "optional": {
+        "Computer aided manufacturing": 1,
+        "CNC machining": 1,
+        "Additive manufacturing": 1
+      }
+    },
+    "Production Planner": {
+      "core": {
+        "Production planning": 3,
+        "Manufacturing processes": 2,
+        "Lean manufacturing": 2
+      },
+      "optional": {
+        "Quality control": 1,
+        "Statistical process control": 1
+      }
+    },
+    "Quality Engineer": {
+      "core": {
+        "Quality control": 3,
+        "Statistical process control": 2,
+        "Manufacturing processes": 2
+      },
+      "optional": {
+        "Lean manufacturing": 1,
+        "Production planning": 1
+      }
+    },
+    "Construction Planner": {
+      "core": {
+        "Construction planning": 3,
+        "Project scheduling": 2,
+        "Cost estimation": 2
+      },
+      "optional": {
+        "Quantity surveying": 1,
+        "Building information modelling": 1
+      }
+    },
+    "Land Surveyor": {
+      "core": {
+        "Land surveying": 3,
+        "AutoCAD": 2,
+        "Quantity surveying": 2
+      },
+      "optional": {
+        "Construction planning": 1,
+        "Building information modelling": 1
+      }
+    },
+    "BIM Engineer": {
+      "core": {
+        "Building information modelling": 3,
+        "Revit": 2,
+        "AutoCAD": 2
+      },
+      "optional": {
+        "Construction planning": 1,
+        "Quantity surveying": 1
+      }
+    },
+    "Structural Engineer": {
+      "core": {
+        "Structural analysis": 3,
+        "Steel design": 2,
+        "Concrete design": 2
+      },
+      "optional": {
+        "Finite element analysis": 1,
+        "STAAD.Pro": 1,
+        "ETABS": 1
+      }
+    },
+    "Geotechnical Engineer": {
+      "core": {
+        "Soil mechanics": 3,
+        "Foundation design": 2,
+        "Structural analysis": 2
+      },
+      "optional": {
+        "Finite element analysis": 1,
+        "Concrete design": 1
+      }
+    },
+    "Chemical Process Engineer": {
+      "core": {
+        "Material balances": 3,
+        "Mass transfer": 2,
+        "Process safety": 2
+      },
+      "optional": {
+        "Heat transfer": 1,
+        "Thermodynamics": 1
+      }
+    },
+    "Process Simulation Engineer": {
+      "core": {
+        "Process simulation": 3,
+        "Thermodynamics": 2,
+        "Material balances": 2
+      },
+      "optional": {
+        "Aspen Plus": 1,
+        "Mass transfer": 1
+      }
+    },
+    "Aerodynamics Engineer": {
+      "core": {
+        "Aerodynamics": 3,
+        "Computational fluid dynamics": 2,
+        "Flight mechanics": 2
+      },
+      "optional": {
+        "MATLAB": 1,
+        "Aircraft structures": 1
+      }
+    },
+    "Avionics Engineer": {
+      "core": {
+        "Avionics": 3,
+        "Flight mechanics": 2,
+        "MATLAB": 2
+      },
+      "optional": {
+        "Aircraft structures": 1,
+        "Aerodynamics": 1
+      }
+    },
+    "Flight Dynamics Engineer": {
+      "core": {
+        "Flight mechanics": 3,
+        "Aerodynamics": 2,
+        "MATLAB": 2
+      },
+      "optional": {
+        "Computational fluid dynamics": 1,
+        "Finite element analysis": 1
+      }
+    },
+    "Instrumentation Engineer": {
+      "core": {
+        "Instrumentation": 3,
+        "Sensor calibration": 2,
+        "Process control": 2
+      },
+      "optional": {
+        "SCADA": 1,
+        "Programmable logic controllers": 1
+      }
+    },
+    "Automation Engineer": {
+      "core": {
+        "Industrial automation": 3,
+        "Programmable logic controllers": 2,
+        "SCADA": 2
+      },
+      "optional": {
+        "Instrumentation": 1,
+        "Sensor calibration": 1
+      }
+    },
+    "Control Systems Engineer": {
+      "core": {
+        "Process control": 3,
+        "PID control": 2,
+        "Simulink": 2
+      },
+      "optional": {
+        "Programmable logic controllers": 1,
+        "Industrial automation": 1
+      }
+    },
+    "Robotics Engineer": {
+      "core": {
+        "Robot kinematics": 3,
+        "Motion planning": 2,
+        "Robotics": 2
+      },
+      "optional": {
+        "Robot Operating System": 1,
+        "Computer vision": 1,
+        "C++": 1,
+        "Python": 1
+      }
+    },
+    "Robot Integration Engineer": {
+      "core": {
+        "Sensor integration": 3,
+        "Robotics": 2,
+        "Robot Operating System": 2
+      },
+      "optional": {
+        "C++": 1,
+        "Python": 1
+      }
+    },
+    "Biomedical Engineer": {
+      "core": {
+        "Biomedical instrumentation": 3,
+        "Medical device testing": 2,
+        "Biomechanics": 2
+      },
+      "optional": {
+        "Signal processing": 1,
+        "MATLAB": 1
+      }
+    },
+    "Medical Imaging Engineer": {
+      "core": {
+        "Medical imaging": 3,
+        "Image segmentation": 2,
+        "Signal processing": 2
+      },
+      "optional": {
+        "MATLAB": 1,
+        "Biomedical instrumentation": 1
+      }
+    },
+    "Clinical Engineer": {
+      "core": {
+        "Medical device testing": 3,
+        "Biomedical instrumentation": 2,
+        "Medical imaging": 2
+      },
+      "optional": {
+        "Biomechanics": 1,
+        "Signal processing": 1
+      }
+    },
+    "Bioinformatics Analyst": {
+      "core": {
+        "Bioinformatics": 3,
+        "Statistics": 2,
+        "Data quality checks": 2
+      },
+      "optional": {
+        "Python": 1,
+        "R": 1,
+        "Data visualization": 1
+      }
+    },
+    "Computational Biologist": {
+      "core": {
+        "Computational biology": 3,
+        "Statistics": 2,
+        "Bioinformatics": 2
+      },
+      "optional": {
+        "Python": 1,
+        "R": 1
+      }
+    },
+    "Bioprocess Engineer": {
+      "core": {
+        "Bioprocess engineering": 3,
+        "Quality assurance": 2,
+        "Process documentation": 2
+      },
+      "optional": {
+        "Biomaterials": 1,
+        "Materials characterization": 1
+      }
+    },
+    "Biomaterials Engineer": {
+      "core": {
+        "Biomaterials": 3,
+        "Materials characterization": 2,
+        "Biocompatibility assessment": 2
+      },
+      "optional": {
+        "Quality assurance": 1,
+        "Process documentation": 1
+      }
+    },
+    "Environmental Engineer": {
+      "core": {
+        "Environmental impact assessment": 3,
+        "Environmental modelling": 2,
+        "Water treatment": 2
+      },
+      "optional": {
+        "Geographic information systems": 1,
+        "Air quality monitoring": 1
+      }
+    },
+    "Water Treatment Engineer": {
+      "core": {
+        "Water treatment": 3,
+        "Environmental impact assessment": 2,
+        "Environmental modelling": 2
+      },
+      "optional": {
+        "Life cycle assessment": 1,
+        "Geographic information systems": 1
+      }
+    },
+    "Waste Management Specialist": {
+      "core": {
+        "Waste management": 3,
+        "Life cycle assessment": 2,
+        "Environmental impact assessment": 2
+      },
+      "optional": {
+        "Geographic information systems": 1,
+        "Environmental modelling": 1
+      }
+    },
+    "Supply Chain Analyst": {
+      "core": {
+        "Supply chain management": 3,
+        "Inventory planning": 2,
+        "Demand forecasting": 2
+      },
+      "optional": {
+        "Excel": 1,
+        "SQL": 1,
+        "Power BI": 1
+      }
+    },
+    "Operations Research Analyst": {
+      "core": {
+        "Operations research": 3,
+        "Linear programming": 2,
+        "Demand forecasting": 2
+      },
+      "optional": {
+        "SQL": 1,
+        "Excel": 1
+      }
+    },
+    "Industrial Engineer": {
+      "core": {
+        "Operations research": 3,
+        "Supply chain management": 2,
+        "Inventory planning": 2
+      },
+      "optional": {
+        "Linear programming": 1,
+        "Power BI": 1
+      }
+    },
+    "Metallurgical Engineer": {
+      "core": {
+        "Physical metallurgy": 3,
+        "Heat treatment": 2,
+        "Metallography": 2
+      },
+      "optional": {
+        "Materials characterization": 1,
+        "Mechanical testing": 1
+      }
+    },
+    "Materials Engineer": {
+      "core": {
+        "Materials characterization": 3,
+        "Materials selection": 2,
+        "Mechanical testing": 2
+      },
+      "optional": {
+        "Failure analysis": 1,
+        "Metallography": 1
+      }
+    },
+    "Agricultural Engineer": {
+      "core": {
+        "Farm machinery": 3,
+        "Soil conservation": 2,
+        "Irrigation design": 2
+      },
+      "optional": {
+        "Precision agriculture": 1,
+        "Sensor integration": 1
+      }
+    },
+    "Irrigation Engineer": {
+      "core": {
+        "Irrigation design": 3,
+        "Soil conservation": 2,
+        "Geographic information systems": 2
+      },
+      "optional": {
+        "Remote sensing": 1,
+        "Sensor integration": 1
+      }
+    },
+    "Precision Agriculture Specialist": {
+      "core": {
+        "Precision agriculture": 3,
+        "Remote sensing": 2,
+        "Geographic information systems": 2
+      },
+      "optional": {
+        "Sensor integration": 1,
+        "Farm machinery": 1
+      }
+    },
+    "Marine Engineer": {
+      "core": {
+        "Marine machinery": 3,
+        "Marine electrical systems": 2,
+        "Ship stability": 2
+      },
+      "optional": {
+        "Marine structures": 1,
+        "Hydrodynamics": 1
+      }
+    },
+    "Naval Architect": {
+      "core": {
+        "Naval architecture": 3,
+        "Ship stability": 2,
+        "Marine structures": 2
+      },
+      "optional": {
+        "Hydrodynamics": 1,
+        "Computer aided design": 1
+      }
+    },
+    "Mine Planning Engineer": {
+      "core": {
+        "Mine planning": 3,
+        "Rock mechanics": 2,
+        "Mine safety": 2
+      },
+      "optional": {
+        "Geological modelling": 1,
+        "Geographic information systems": 1
+      }
+    },
+    "Mineral Processing Engineer": {
+      "core": {
+        "Mineral processing": 3,
+        "Mine safety": 2,
+        "Geological modelling": 2
+      },
+      "optional": {
+        "Mine planning": 1,
+        "Geographic information systems": 1
+      }
+    },
+    "Mine Surveyor": {
+      "core": {
+        "Mine surveying": 3,
+        "Geographic information systems": 2,
+        "Mine safety": 2
+      },
+      "optional": {
+        "Mine planning": 1,
+        "Geological modelling": 1
+      }
+    },
+    "Reservoir Engineer": {
+      "core": {
+        "Reservoir engineering": 3,
+        "Reservoir simulation": 2,
+        "Petrophysics": 2
+      },
+      "optional": {
+        "Petroleum geology": 1,
+        "Thermodynamics": 1
+      }
+    },
+    "Energy Systems Analyst": {
+      "core": {
+        "Energy modelling": 3,
+        "Thermodynamics": 2,
+        "Renewable energy": 2
+      },
+      "optional": {
+        "Reservoir simulation": 1,
+        "Reservoir engineering": 1
+      }
+    },
+    "Petroleum Geologist": {
+      "core": {
+        "Petroleum geology": 3,
+        "Petrophysics": 2,
+        "Reservoir engineering": 2
+      },
+      "optional": {
+        "Reservoir simulation": 1,
+        "Energy modelling": 1
+      }
+    },
+    "Textile Engineer": {
+      "core": {
+        "Fibre science": 3,
+        "Weaving": 2,
+        "Textile testing": 2
+      },
+      "optional": {
+        "Knitting": 1,
+        "Technical textiles": 1
+      }
+    },
+    "Textile Technologist": {
+      "core": {
+        "Textile chemistry": 3,
+        "Dyeing": 2,
+        "Fibre science": 2
+      },
+      "optional": {
+        "Technical textiles": 1,
+        "Knitting": 1
+      }
+    },
+    "Textile Quality Engineer": {
+      "core": {
+        "Textile testing": 3,
+        "Quality control": 2,
+        "Fibre science": 2
+      },
+      "optional": {
+        "Weaving": 1,
+        "Textile chemistry": 1
+      }
+    }
+  },
+  "prerequisites": {
+    "Machine learning": [
+      "Statistics"
+    ],
+    "Deep learning": [
+      "Machine learning"
+    ],
+    "Generative AI": [
+      "Artificial intelligence"
+    ],
+    "Large language models": [
+      "Deep learning"
+    ],
+    "PyTorch": [
+      "Python"
+    ],
+    "Model evaluation": [
+      "Machine learning"
+    ],
+    "React": [
+      "JavaScript"
+    ],
+    "Django": [
+      "Python"
+    ],
+    "Embedded C": [
+      "C"
+    ],
+    "Edge AI": [
+      "Embedded systems",
+      "Machine learning"
+    ],
+    "Model deployment": [
+      "Model evaluation"
+    ],
+    "Model quantization": [
+      "Machine learning"
+    ],
+    "TinyML": [
+      "Embedded systems"
+    ],
+    "Retrieval augmented generation": [
+      "Embeddings"
+    ],
+    "Computer vision": [
+      "Linear algebra"
+    ],
+    "TensorFlow": [
+      "Python"
+    ],
+    "NumPy": [
+      "Python"
+    ],
+    "Pandas": [
+      "Python"
+    ],
+    "Scikit-learn": [
+      "Python"
+    ],
+    "ETL": [
+      "SQL"
+    ],
+    "Kubernetes": [
+      "Cloud computing"
+    ],
+    "Timing analysis": [
+      "Digital logic"
+    ],
+    "RTL design": [
+      "Digital logic"
+    ],
+    "Battery management systems": [
+      "Power electronics"
+    ],
+    "Load flow analysis": [
+      "Power systems"
+    ],
+    "Thermal management": [
+      "Heat transfer"
+    ],
+    "Computational fluid dynamics": [
+      "Fluid mechanics"
+    ],
+    "Foundation design": [
+      "Soil mechanics"
+    ],
+    "Aspen Plus": [
+      "Material balances"
+    ],
+    "PID control": [
+      "Process control"
+    ],
+    "Motion planning": [
+      "Robot kinematics"
+    ],
+    "Demand forecasting": [
+      "Statistics"
+    ],
+    "Reservoir simulation": [
+      "Reservoir engineering"
+    ],
+    "Ship stability": [
+      "Naval architecture"
+    ],
+    "Textile testing": [
+      "Fibre science"
+    ]
+  }
+}

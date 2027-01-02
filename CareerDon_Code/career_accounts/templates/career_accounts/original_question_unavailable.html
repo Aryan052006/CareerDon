@@ -1,0 +1,6 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Question bank unavailable{% endblock %}
+{% block breadcrumb %}Assessments / Original questions{% endblock %}
+{% block content %}
+<h1>Question bank unavailable</h1><div class="workspace-card"><p>The exact registered question bank failed its current technical check. Review the import and registered version before trying again.</p><a class="secondary" href="{% url 'career_accounts:original_question_catalog' %}">Back to review</a></div>
+{% endblock %}

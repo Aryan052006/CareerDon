@@ -1,0 +1,30 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Assessment bank review{% endblock %}
+{% block breadcrumb %}Assessments / Bank review{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/assessment_review.css' %}">{% endblock %}
+{% block content %}
+<a class="review-back" href="{% url 'career_accounts:assessments' %}">← Assessments</a>
+<h1>Assessment bank review</h1>
+<p class="muted">Inspect registered question wording and response choices before release.</p>
+<div class="workspace-card review-notice">
+  <strong>Internal administrator review only</strong>
+  <p>This is read-only inspection of the existing local banks, not a questionnaire. No responses are accepted, answer keys disclosed, or permissions changed. Technical verification is not a personal-use authorization or psychometric validation.</p>
+</div>
+<div class="catalog-grid">
+{% for bank in banks %}
+<article class="workspace-card catalog-card">
+  <div class="review-heading"><h2>{{ bank.title }}</h2><span class="state {% if not bank.blockers %}complete{% endif %}">{% if bank.blockers %}Blocked{% else %}Bank verified{% endif %}</span></div>
+  <dl class="catalog-data"><div><dt>Item positions</dt><dd>{{ bank.item_count }}</dd></div>{% if not bank.blockers %}<div><dt>Version</dt><dd>{{ bank.version }}</dd></div><div><dt>Scoring dimensions</dt><dd>{{ bank.dimension_count }}</dd></div>{% endif %}</dl>
+  {% if bank.blockers %}{% for blocker in bank.blockers %}<p>{{ blocker }}</p>{% endfor %}{% else %}
+  <a class="primary" href="{% url 'career_accounts:assessment_review_detail' bank.key %}">Inspect question wording</a>
+  {% endif %}
+</article>
+{% endfor %}
+</div>
+<section class="workspace-card review-checks">
+  <h2>Review checklist</h2>
+  <ul>{% for check in checks %}<li>{{ check }}</li>{% endfor %}</ul>
+  <p>Use the local management command to export metadata and a private evidence checklist. No source text or participant data is included in that export.</p>
+</section>
+{% endblock %}

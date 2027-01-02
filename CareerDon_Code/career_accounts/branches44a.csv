@@ -1,0 +1,25 @@
+id,name,aliases,UG,PG
+computer,Computer Engineering,CSE|Computer Science and Engineering,Software Engineering|Computer Networks,Distributed Systems|Computer Vision
+it,Information Technology,IT,Web Development|Network Security,Cloud Computing|Information Security
+aids,Artificial Intelligence and Data Science,AI and DS|AI DS|AIDS,Data Analytics|Machine Learning,Deep Learning|Natural Language Processing
+entc,Electronics and Telecommunication,ENTC|E and TC|ECE|Electronics and Communication,Embedded Systems|Digital Electronics,VLSI Design|Wireless Communication
+electrical,Electrical Engineering,EE,Electrical Machines|Power Systems,Power Electronics|Smart Grids
+mechanical,Mechanical Engineering,Mech|ME,Machine Design|Manufacturing,Thermal Engineering|Computational Fluid Dynamics
+civil,Civil Engineering,,Construction Management|Surveying,Structural Engineering|Geotechnical Engineering
+chemical,Chemical Engineering,,Process Engineering|Thermodynamics,Process Simulation|Separation Technology
+automobile,Automobile Engineering,Automotive Engineering,Vehicle Design|Electric Vehicles,Vehicle Dynamics|Automotive Electronics
+aerospace,Aerospace Engineering,Aeronautical Engineering,Aerodynamics|Avionics,Flight Mechanics|Aerospace Structures
+instrumentation,Instrumentation Engineering,Instrumentation and Control,Sensors|Industrial Automation,Process Control|Industrial Instrumentation
+mechatronics,Mechatronics Engineering,,Robotics|Embedded Systems,Intelligent Control|Industrial Robotics
+biomedical,Biomedical Engineering,BME,Medical Devices|Biomedical Instrumentation,Medical Imaging|Biomechanics
+biotech,Biotechnology,Biotech,Bioinformatics|Bioprocess Engineering,Computational Biology|Biomaterials
+environmental,Environmental Engineering,,Water Treatment|Waste Management,Environmental Modelling|Sustainable Infrastructure
+production,Production Engineering,,Manufacturing|Quality Engineering,Advanced Manufacturing|Production Planning
+industrial,Industrial Engineering,,Supply Chain Management|Quality Engineering,Operations Research|Industrial Analytics
+metallurgy,Metallurgical Engineering,Metallurgy,Materials Science|Metal Processing,Physical Metallurgy|Materials Characterisation
+agriculture,Agricultural Engineering,,Farm Machinery|Irrigation,Precision Agriculture|Soil and Water Engineering
+marine,Marine Engineering,,Marine Machinery|Ship Systems,Marine Structures|Marine Energy Systems
+mining,Mining Engineering,,Mine Surveying|Mineral Processing,Rock Mechanics|Mine Planning
+petroleum,Petroleum Engineering,,Reservoir Engineering|Petroleum Geology,Reservoir Simulation|Energy Systems
+textile,Textile Engineering,,Fibre Science|Textile Manufacturing,Technical Textiles|Textile Chemistry
+other,Other / Interdisciplinary,Other|Interdisciplinary,,

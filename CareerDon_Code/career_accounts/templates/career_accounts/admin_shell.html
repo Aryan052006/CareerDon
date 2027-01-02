@@ -1,0 +1,44 @@
+{% extends "career_accounts/base.html" %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'career_accounts/workspace.css' %}">
+<link rel="stylesheet" href="{% static 'career_accounts/workspace_polish.css' %}">
+<link rel="stylesheet" href="{% static 'career_accounts/admin_console.css' %}">
+<script defer src="{% static 'career_accounts/workspace_polish.js' %}"></script>
+{% endblock %}
+{% block layout %}
+<div class="workspace-shell">
+  <aside class="sidebar">
+    <a class="wordmark" href="{% url 'career_accounts:development_workspace' %}">CareerDON<span>.</span></a>
+    <details class="workspace-navigation" id="workspace-navigation" open>
+      <summary>Admin navigation</summary>
+      <nav aria-label="Administration" class="workspace-nav">
+        <p class="nav-label">ADMINISTRATION</p>
+        <a class="nav-item {% if admin_section == 'overview' %}active{% endif %}" href="{% url 'career_accounts:development_workspace' %}" {% if admin_section == 'overview' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">▦</span> Admin overview</a>
+        <a class="nav-item {% if admin_section == 'users' %}active{% endif %}" href="{% url 'career_accounts:admin_users' %}" {% if admin_section == 'users' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">○</span> Users</a>
+        <a class="nav-item {% if admin_section == 'bank' %}active{% endif %}" href="{% url 'career_accounts:admin_banks' %}" {% if admin_section == 'bank' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">☷</span> Assessment versions</a>
+        <a class="nav-item {% if admin_section == 'delivery' %}active{% endif %}" href="{% url 'career_accounts:admin_self_service_monitor' %}" {% if admin_section == 'delivery' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">✓</span> Assessment monitoring</a>
+        <a class="nav-item {% if admin_section == 'source' %}active{% endif %}" href="{% url 'career_accounts:admin_sources' %}" {% if admin_section == 'source' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">▤</span> Data sources</a>
+        <a class="nav-item {% if admin_section == 'demos' %}active{% endif %}" href="{% url 'career_accounts:admin_demos' %}" {% if admin_section == 'demos' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">◇</span> Demo records</a>
+        <a class="nav-item {% if admin_section == 'audit' %}active{% endif %}" href="{% url 'career_accounts:admin_audit' %}" {% if admin_section == 'audit' %}aria-current="page"{% endif %}><span class="nav-mark" aria-hidden="true">↻</span> Activity log</a>
+      </nav>
+    </details>
+    <div class="sidebar-bottom">
+      <a class="nav-item" href="{% url 'career_accounts:workspace' %}">↪ End-user workspace</a>
+      <form method="post" action="{% url 'career_accounts:logout' %}">{% csrf_token %}<button class="nav-item sign-out" type="submit">↪ Sign out</button></form>
+      <p>Career Clarity Engine</p>
+    </div>
+  </aside>
+  <div class="workspace-main">
+    <header class="workspace-header">
+      <div class="breadcrumb">Admin / {% block breadcrumb %}Overview{% endblock %}</div>
+      <div class="user-display"><span class="avatar" aria-hidden="true">{{ user.get_username|first|upper }}</span><strong>{{ user.get_username }}</strong></div>
+    </header>
+    <main class="workspace-content" id="main-content" tabindex="-1">
+      {% include "career_accounts/messages.html" %}
+      {% block content %}{% endblock %}
+      <footer class="workspace-footer">{% block footer_note %}Local administration only. Review notes do not grant source or assessment authorization.{% endblock %}</footer>
+    </main>
+  </div>
+</div>
+{% endblock %}

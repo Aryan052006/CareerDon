@@ -1,0 +1,39 @@
+{% extends "career_accounts/admin_shell.html" %}
+{% block title %}Assessment delivery{% endblock %}
+{% block breadcrumb %}Assessment delivery{% endblock %}
+{% block content %}
+<header class="cd-page-heading"><h1>Assessment delivery</h1><p class="muted">Track the readiness of the four original assessments and manage supervised access to reviewed versions.</p></header>
+<section class="workspace-card cd-launch">
+  <div><h2>Release requirements</h2><p>Technical inspection, exact delivery draft, documented current authorization, local flags and participant invitation are separate requirements. Invitations do not create consent or approve a bank.</p></div>
+  <a class="secondary" href="{% url 'career_accounts:original_question_catalog' %}">Inspect original questions</a>
+</section>
+{% if not workflow_enabled %}<p class="local-note">The shared local assessment workflow flag is off. Invitations cannot be created.</p>{% endif %}
+<div class="catalog-grid cd-assessments">
+{% for row in rows %}
+<article class="workspace-card catalog-card">
+  <div class="catalog-heading"><h2>{{ row.title }}</h2><span class="state{% if row.ready %} complete{% endif %}">{% if row.ready %}Ready to invite{% else %}Blocked{% endif %}</span></div>
+  <p class="catalog-subtitle">{{ row.total }} questions</p>
+  <dl class="catalog-data">
+    <div><dt>Bank technical check</dt><dd>{% if row.technical %}Pass{% else %}Blocked{% endif %}</dd></div>
+    <div><dt>Exact delivery draft</dt><dd>{% if row.draft %}Ready{% else %}Missing / stale{% endif %}</dd></div>
+    <div><dt>Authorization</dt><dd>{% if row.authorization == 'current_record' %}Current record{% elif row.authorization == 'missing' %}Missing{% elif row.authorization == 'expired' %}Expired{% elif row.authorization == 'revoked' %}Revoked{% else %}Blocked / stale{% endif %}</dd></div>
+    <div><dt>Pilot configuration flag</dt><dd>{% if row.flag %}On{% else %}Off{% endif %}</dd></div>
+    {% if row.release %}<div><dt>Release expiry</dt><dd>{{ row.release.expires_on|date:"d M Y" }}</dd></div><div><dt>Unclosed invitation records</dt><dd>{{ row.open_invitations }}</dd></div>{% endif %}
+  </dl>
+  {% if row.release %}
+  <a class="{% if row.ready %}primary{% else %}secondary{% endif %}" href="{% url 'career_accounts:admin_delivery_invitations' row.key row.release.id %}">Manage invitations</a>
+  {% else %}
+  <p class="muted">No authorization record exists. Follow the review procedure below.</p>
+  {% endif %}
+</article>
+{% endfor %}
+</div>
+<section class="workspace-card">
+<h2>Prepare review materials</h2>
+<p>Run these existing commands from the project directory. The preparation creates draft metadata and private review worksheets only.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">python manage.py check_original_assessment_readiness
+python manage.py prepare_assessment_delivery --create-drafts
+python manage.py prepare_original_assessment_review --folder stage39_review</pre>
+<p>Use a new folder name if it already exists. Complete actual documented review and authorization using the existing operator commands. Do not create a release merely to clear the blocked message.</p>
+</section>
+{% endblock %}

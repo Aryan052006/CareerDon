@@ -1,0 +1,46 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Career recommendations{% endblock %}
+{% block breadcrumb %}Recommendations / My career directions{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/personal_matching.css' %}">{% endblock %}
+{% block content %}
+<div class="pm-page">
+<header class="cd-page-heading"><h1>My career directions</h1><p class="muted">Explore career options based on the work activities you enjoy.</p></header>
+{% if status_message %}<p role="status">{{ status_message }}</p>{% endif %}
+{% if stage == "assessment" %}
+<section class="workspace-card pm-notice"><h2>Complete your career-interest assessment</h2><p>We need your completed and current interest responses to suggest career directions. If your saved assessment is no longer current, manage it and start again.</p><div class="action-row"><a class="primary" href="{% url 'career_accounts:self_service_landing' 'career-interests' %}">Career interests</a><a class="secondary" href="{% url 'career_accounts:self_service_results' %}">My results</a></div></section>
+{% elif stage == "consent" %}
+<section class="workspace-card pm-notice"><h2>Use your interests to explore careers</h2><p>{{ notice }}</p>
+<form method="post" action="{% url 'career_accounts:self_service_matching_opt_in' %}">
+{% csrf_token %}<input type="hidden" name="pin" value="{{ pin }}"><label class="pm-check"><input name="agree" type="checkbox" value="yes" required> I choose to use my completed career-interest assessment for career recommendations.</label>
+<button class="primary" type="submit">Show my career recommendations</button></form><a href="{% url 'career_accounts:self_service_results' %}">Not now — return to results</a></section>
+{% elif stage == "results" %}
+{% if data.status == "matched" %}
+<section class="workspace-card pm-notice"><h2>Your strongest interest themes</h2><div class="pm-tags">{% for interest in data.interests %}<span>{{ interest }}</span>{% endfor %}</div><p>Career options are ordered by how similar their overall interest patterns are to yours. Options with equally similar patterns appear in a stable order.</p></section>
+<div class="section-lead"><h2>Career directions to explore</h2><p class="muted">{{ data.total }} qualifying directions · Page {{ page }}</p></div>
+<div class="pm-grid">
+{% for card in data.cards %}
+<article class="workspace-card pm-card"><h3>{{ card.title }}</h3><p class="pm-label">Typical interest themes</p><div class="pm-tags">{% for theme in card.themes %}<span>{{ theme }}</span>{% endfor %}</div><p>{{ card.explanation }}</p><a class="secondary" href="{% url 'career_accounts:skill_inventory' %}?q={{ card.title|urlencode }}">Compare skills for this career</a></article>
+{% empty %}<section class="workspace-card"><p>No directions on this page. Return to the first page.</p><a href="{% url 'career_accounts:self_service_matching' %}">First page</a></section>{% endfor %}
+</div>
+<nav aria-label="Recommendation pages" class="action-row" style="margin:1rem 0">{% if previous %}<a class="secondary" href="?page={{ previous }}">Previous</a>{% endif %}{% if next_page %}<a class="secondary" href="?page={{ next_page }}">More career directions</a>{% endif %}</nav>
+{% elif data.status == "needs_interest_review" %}
+<section class="workspace-card pm-notice"><h2>No distinct interest pattern yet</h2><p>All six interest totals are equal. We cannot distinguish career directions from this pattern. You can still explore the career catalogue without a personalized ranking.</p></section>
+{% else %}
+<section class="workspace-card pm-notice"><h2>No qualifying career suggestions</h2><p>The current interest pattern does not meet the comparison threshold. It does not mean you cannot succeed in a career. Explore options independently or review your interests.</p></section>
+{% endif %}
+<section class="workspace-card pm-notice"><h2>Use these suggestions to explore</h2><p>Consider your interests along with your experience, goals and local education and employment options. These are US occupational references, not Indian vacancies, salaries or qualification requirements. Personality, reasoning practice, work preferences and skills do not change this interest-only ordering.</p></section>
+{% elif stage == "reference" %}
+<section class="workspace-card pm-notice"><h2>Career reference currently unavailable</h2><p>The current reference data could not be verified. Your assessment is unchanged. Please try again later.</p></section>
+{% elif stage == "conflict" %}
+<section class="workspace-card pm-notice"><h2>Matching permission could not be saved</h2><p>Return to recommendations and review the current notice again.</p><a class="primary" href="{% url 'career_accounts:self_service_matching' %}">Return to recommendations</a></section>
+{% else %}
+<section class="workspace-card pm-notice"><h2>Career recommendations unavailable</h2><p>This feature is not available in the current environment.</p></section>
+{% endif %}
+<div class="action-row"><a class="secondary" href="{% url 'career_accounts:self_service_careers' %}">Explore all careers</a><a class="secondary" href="{% url 'career_accounts:self_service_results' %}">My assessment results</a></div>
+{% if stored %}
+<section class="workspace-card pm-notice"><h2>Manage matching permission</h2><p>You can withdraw permission without losing your assessment results. Recommendations are calculated on demand and are not stored separately.</p><form method="post" action="{% url 'career_accounts:self_service_matching_withdraw' %}">{% csrf_token %}<label class="pm-check"><input type="checkbox" name="confirm" value="yes" required> Withdraw my permission to use my interest answers for career matching.</label><button class="secondary" type="submit">Withdraw matching permission</button></form></section>
+{% endif %}
+<p><a href="{% url 'career_accounts:self_service_matching_credits' %}">Reference credits and limitations</a> · <a href="{% url 'career_accounts:self_service_manage' %}">Manage assessment data</a></p>
+</div>
+{% endblock %}

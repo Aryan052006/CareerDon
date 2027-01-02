@@ -1,0 +1,54 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Career skills{% endblock %}
+{% block breadcrumb %}Career skills{% endblock %}
+{% block content %}
+<h1>{% if pathway %}My learning pathway{% else %}Compare my skills{% endif %}</h1>
+{% if error %}<p role="alert">This form or the current skill data could not be verified. Refresh and try again.</p>
+{% else %}
+{% if not pathway %}
+<p>Save your experience and learning goals to compare occupations. You can use this independently of the interest assessment.</p>
+<div class="action-row"><a href="#inventory" class="primary">Edit my skills</a><a class="secondary" href="{% url 'career_accounts:skill_path' %}">My learning pathway</a></div>
+<section class="workspace-card" style="margin:1rem 0;padding:1.3rem">
+<h2>{% if ranked %}Careers by current skill coverage{% else %}Explore career skills{% endif %}</h2>
+<form method="get"><input type="hidden" name="classic" value="1"><label>Career title <input type="search" name="q" value="{{ search }}" maxlength="120"></label> <button class="secondary">Search</button> <a href="{% url 'career_accounts:skill_inventory' %}">Clear</a></form>
+<p>Showing {{ rows|length }} of {{ count }} careers with usable skill ratings. {% if ranked %}Sorted by the share of focus skills you have used. Ties favour more shared skills.{% else %}Add experience to see a personalized order.{% endif %}</p>
+<p>Each fraction shows skills you have used out of the role’s focus skills. The second column assumes you gain experience in every relevant learning goal. This comparison measures breadth only. It cannot predict proficiency or job success.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:10px"><thead><tr><th>Career</th><th>Now</th><th>With goals</th><th>Unassessed</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><a href="?classic=1&amp;role={{ row.token }}#target">{{ row.title }}</a></td><td>{{ row.current }}/{{ row.total }}</td><td>{{ row.potential }}/{{ row.total }}</td><td>{{ row.unknown }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endif %}
+<h2>Technical study tracks</h2><p>These optional CareerDON checklists use the study choices in your inventory. They do not affect occupational rankings. Each count gives equal weight to the listed topics.</p>
+<div class="catalog-grid">{% for track in tracks %}<article class="workspace-card catalog-card"><h3>{{ track.title }}</h3><p>Used {{ track.current }}/{{ track.total }} · With goals {{ track.potential }}/{{ track.total }}</p>
+{% if track.remaining %}<p>Topics to review: {{ track.remaining|join:", " }}</p>{% endif %}
+{% for name,task in track.tasks %}<p><strong>{{ name }}</strong> — {{ task }}</p>{% endfor %}</article>{% endfor %}</div>
+{% if title %}
+<section id="target" class="workspace-card" style="padding:1.3rem">
+<h2>{{ title }}</h2>
+{% if preview %}<p>Preview only. Save the inventory below to select this target.</p>{% endif %}
+<p>{{ plan.experience }} with experience · {{ plan.goals }} learning goals · {{ plan.unknown }} unassessed</p>
+<h3>Focus skills in order of occupational importance</h3>
+{% for row in plan.rows %}<p>{{ row.label }} — {{ row.state_label }}</p>{% endfor %}
+{% if tools %}<h3>Examples of software used in this occupation</h3><p>{{ tools|join:", " }}</p><p>Up to 12 examples in alphabetical order. Individual employers may use different tools.</p>{% endif %}
+<h3>Practice priorities</h3>
+{% for item in plan.learning %}<h4>{{ forloop.counter }}. {{ item.label }}</h4><ul>{% for step in item.steps %}<li>{{ step }}</li>{% endfor %}</ul>{% empty %}<p>Choose a focus skill as a learning goal to add it to your plan.</p>{% endfor %}
+{% if project %}<h3>Optional project for data science and machine learning</h3><p>CareerDON practice suggestion. These steps do not affect your skill comparison.</p><ol>{% for task in project %}<li>{{ task }}</li>{% endfor %}</ol>{% endif %}
+</section>
+{% elif pathway %}<p>Choose and save a target career in your skill inventory to build a pathway.</p>{% endif %}
+{% if pathway %}<a class="primary" href="{% url 'career_accounts:skill_inventory' %}#inventory">Edit my skills and target</a>
+{% else %}
+<section class="workspace-card" id="inventory" style="padding:1.3rem;margin:1rem 0">
+<h2>My skill inventory</h2>
+<p>Choose experience if you have used a skill in a project, course or job. Leave an uncertain skill unassessed. Highlighted skills relate to the previewed or saved target.</p>
+<form method="post" action="{% url 'career_accounts:skill_inventory' %}">{% csrf_token %}
+<input type="hidden" name="revision" value="{{ revision }}">
+<label>Target career <select name="target" style="max-width:100%"><option value="">Compare without a target</option>{% for token,role in roles %}<option value="{{ token }}" {% if token == selected %}selected{% endif %}>{{ role.0 }}</option>{% endfor %}</select></label>
+{% for key,label,state in skills %}
+<label style="display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.65rem;{% if key in focus %}background:#e4efeb{% endif %}">{{ label }}{% if key in focus %} · Focus skill{% endif %}
+<select name="{{ key }}"><option value="unknown">Unassessed</option><option value="experience" {% if state == 'experience' %}selected{% endif %}>I have used this</option><option value="learning_goal" {% if state == 'learning_goal' %}selected{% endif %}>I want to learn this</option></select></label>{% endfor %}
+<p><label><input type="checkbox" required name="agree" value="yes"> Save my choices and target to my account until I edit or delete them. These are stored separately from my assessments and matching permission.</label></p>
+<button class="primary">Save and compare</button></form></section>
+{% endif %}
+<p>US occupational references describe typical work. Local roles and requirements vary. <a href="{% url 'career_accounts:self_service_matching_credits' %}">Reference credits</a></p>
+{% endif %}
+{% if saved %}<details><summary>Delete my skill inventory and target</summary><form method="post" action="{% url 'career_accounts:skill_inventory' %}">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}"><label><input type="checkbox" name="delete" value="yes" required> Permanently delete both my catalogue and original skill choices and learning plan.</label> <button class="secondary">Delete</button></form></details>{% endif %}
+{% endblock %}

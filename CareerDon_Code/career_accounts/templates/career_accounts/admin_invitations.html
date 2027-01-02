@@ -1,0 +1,34 @@
+{% extends "career_accounts/admin_shell.html" %}
+{% block title %}Assessment invitations{% endblock %}
+{% block breadcrumb %}Assessment delivery / Invitations{% endblock %}
+{% block content %}
+<a href="{% url 'career_accounts:admin_delivery' %}">← Assessment delivery</a>
+<header class="cd-page-heading"><h1>{{ release.title }}</h1><p class="muted">Invitation management for one exact local release.</p></header>
+<section class="workspace-card">
+<h2>{{ release.state }}</h2>
+<p>Release expiry: {{ release.expires_on|date:"d M Y" }}</p>
+<p>Release ID: <span class="admin-id">{{ release.id }}</span></p>
+{% if release.ready %}
+<h3>Invite an active end user</h3>
+<p>Choose an eligible ordinary account that has agreed to receive an invitation. This records an invitation only; the participant must independently consent before starting.</p>
+<form class="admin-form" method="post" action="{% url 'career_accounts:admin_delivery_invite' release.key release.id %}">
+{% csrf_token %}
+<div class="field"><label for="username">Existing username</label><input id="username" name="username" maxlength="150" required autocomplete="off"></div>
+<label class="admin-check"><input type="checkbox" name="confirm" value="yes" required> Confirm sending access to this local assessment</label>
+<button class="primary" type="submit">Create invitation</button>
+</form>
+{% else %}<p>New invitations cannot be created until this exact release and the local delivery configuration are current. Previously created invitations may still be closed below.</p>{% endif %}
+</section>
+<section class="workspace-card">
+<h2>Invitation records</h2>
+<p>Stored attempt state only, not current eligibility or personal scores. Closing an invitation removes access without deleting the participant's stored responses. The participant can still withdraw and delete their own data; closed records are subject to the documented retention process.</p>
+<div class="admin-table-wrap" role="region" aria-label="Invitation list" tabindex="0">
+<table class="admin-table"><thead><tr><th scope="col">Username</th><th scope="col">Account status</th><th scope="col">Invitation</th><th scope="col">Stored attempt</th><th scope="col">Action</th></tr></thead><tbody>
+{% for row in page %}<tr><td>{{ row.user__username }}</td><td>{% if not row.user__is_active %}Inactive{% elif row.user__is_staff or row.user__is_superuser %}Staff / admin{% else %}Active{% endif %}</td><td>{% if row.withdrawn_at %}<span class="state">Closed</span>{% else %}<span class="state complete">Unclosed</span>{% endif %}<p class="muted">{{ row.created_at|date:"d M Y" }}</p></td><td>{% if row.attempt__status == 'completed' %}Completed{% elif row.attempt__status == 'in_progress' %}In progress{% else %}No stored attempt{% endif %}</td><td>
+{% if not row.withdrawn_at %}<form class="admin-form" method="post" action="{% url 'career_accounts:admin_delivery_close' release.key release.id row.id %}">{% csrf_token %}<label class="admin-check"><input name="confirm" value="yes" type="checkbox" required> Confirm closure</label><button class="secondary admin-danger" type="submit">Close invitation</button></form>{% else %}Closed{% endif %}
+</td></tr>
+{% empty %}<tr><td colspan="5">No invitations recorded for this release.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "career_accounts/admin_pagination.html" %}
+</section>
+{% endblock %}

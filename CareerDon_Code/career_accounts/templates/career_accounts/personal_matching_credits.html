@@ -1,0 +1,9 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Career recommendation credits{% endblock %}
+{% block breadcrumb %}Recommendations / Credits{% endblock %}
+{% block content %}
+<p><a href="{% url 'career_accounts:personal_matching' %}">← My career directions</a></p>
+<h1>Assessment and occupational credits</h1>
+<div class="workspace-card">{% for credit in credits %}<p style="white-space:pre-line;overflow-wrap:anywhere">{{ credit }}</p>{% endfor %}</div>
+<p class="muted">Career-interest exploration only. No qualification equivalence, employment prediction, local vacancy or salary information.</p>
+{% endblock %}

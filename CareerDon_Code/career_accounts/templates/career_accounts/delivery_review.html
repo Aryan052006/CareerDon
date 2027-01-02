@@ -1,0 +1,21 @@
+{% extends "career_accounts/delivery_base.html" %}
+{% block delivery_content %}
+<h1>Review your rehearsal</h1>
+<p class="muted">Review the fictional selections before locking the attempt.</p>
+<div class="workspace-card delivery-main">
+{% include "career_accounts/delivery_progress.html" %}
+<div class="delivery-review">
+{% for row in rows %}
+  <div><strong>Item {{ row.number }}</strong><span>{{ row.label }}</span><a href="{% url 'career_accounts:delivery_item' attempt.pk row.number %}">Edit response</a></div>
+{% endfor %}
+</div>
+{% if answered == total %}
+<form method="post" action="{% url 'career_accounts:delivery_submit' attempt.pk %}">{% csrf_token %}
+  <input type="hidden" name="revision" value="{{ attempt.revision }}">
+  <label class="delivery-confirm"><input type="checkbox" name="confirm" value="yes" required> Finalize these fictional selections. The attempt becomes read-only.</label>
+  <button class="primary" type="submit">Submit rehearsal</button>
+</form>
+{% else %}<p class="muted">Complete all six responses before submitting.</p>{% endif %}
+<a class="secondary" href="{% url 'career_accounts:delivery' %}">Return to delivery overview</a>
+</div>
+{% endblock %}

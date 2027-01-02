@@ -1,0 +1,13 @@
+{% extends "career_accounts/recommendation_qa_base.html" %}
+{% block title %}{{ fixture.title }}{% endblock %}
+{% block breadcrumb %}Career exploration / Test record{% endblock %}
+{% block rec_content %}
+<a class="rec-back" href="{% url 'career_accounts:qa_career_browse' %}">← Fictional directory</a>
+<h1>{{ fixture.title }}</h1><p class="muted rec-intro">{{ fixture.id }} · {{ fixture.area }} · Invented QA record</p>
+<div class="workspace-card rec-notice"><div><h3>Sample role details</h3><p>{{ fixture.description }} No real occupational requirements, salaries, job zones or skill claims are supplied.</p></div><span class="state">{{ fixture.status_label }}</span></div>
+<div class="workspace-card rec-profile">
+  <h2>Invented interest ratings</h2><p>{% if fixture.highest %}Highest sample dimensions: {{ fixture.highest }}.{% elif fixture.status == "flat" %}All six invented ratings are equal: correlation is undefined.{% else %}This fixture deliberately has no interest ratings.{% endif %}</p>
+  <div class="rec-bars">{% for dim in fixture.ratings %}<div class="rec-bar"><div><span>{{ dim.name }}</span><strong>{% if dim.value is not None %}{{ dim.value }} / 7{% else %}Not available{% endif %}</strong></div>{% if dim.value is not None %}<progress value="{{ dim.value }}" max="7" aria-label="{{ dim.name }} fictional rating">{{ dim.value }}</progress>{% endif %}</div>{% endfor %}</div>
+  <div class="action-row"><a class="primary" href="{% url 'career_accounts:qa_skill_inventory' fixture.id %}">Test skill comparison</a><a class="secondary" href="{% url 'career_accounts:qa_career_browse' %}">Back to directory</a><a class="secondary" href="{% url 'career_accounts:recommendations' %}">Recommendation workspace</a></div>
+</div>
+{% endblock %}

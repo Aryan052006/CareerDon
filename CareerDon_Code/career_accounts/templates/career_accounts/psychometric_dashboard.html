@@ -1,0 +1,17 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Psychometric results dashboard{% endblock %}
+{% block breadcrumb %}Assessments / Results{% endblock %}
+{% block extra_head %}{{ block.super }}{% include "career_accounts/psychometric_dashboard_styles.html" %}{% endblock %}
+{% block content %}
+<div class="psych-dashboard">
+  <a class="psych-back" href="{% url 'career_accounts:assessments' %}">← Assessments</a>
+  <div class="psych-hero"><h1>Psychometric results dashboard</h1><p class="muted">{{ data.case_title }} — finalized fictional journey</p></div>
+  <div class="psych-actions"><a class="primary" href="{% url 'career_accounts:journey_counselling' %}">Open guided career counselling</a><a class="secondary" href="{{ download_url }}">Download dashboard</a></div>
+  <nav class="psych-toc" aria-label="Dashboard sections">
+    {% for section in data.sections %}<a href="#{{ section.key }}">{{ section.title }}</a>{% endfor %}
+    <a href="#sample-matching">Career matching</a>
+  </nav>
+  {% include "career_accounts/psychometric_dashboard_sections.html" %}
+  <div class="psych-actions"><a class="primary" href="{% url 'career_accounts:journey_counselling' %}">Continue to sample skill analysis and learning pathway</a><a class="secondary" href="{{ download_url }}">Download dashboard</a></div>
+</div>
+{% endblock %}

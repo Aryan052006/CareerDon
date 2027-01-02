@@ -1,0 +1,15 @@
+{% extends "career_accounts/auth_base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<p class="eyebrow">WELCOME BACK</p>
+<h2>Sign in to your workspace</h2>
+<p class="muted">Continue your career discovery journey.</p>
+<form method="post" class="form">
+  {% csrf_token %}
+  {% include "career_accounts/form_fields.html" %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <button class="primary wide" type="submit">Sign in</button>
+</form>
+<div class="auth-links"><a href="{% url 'career_accounts:password_reset' %}">Forgot password?</a></div>
+<p class="auth-footer">New to CareerDON? <a href="{% url 'career_accounts:register' %}">Create an account</a></p>
+{% endblock %}

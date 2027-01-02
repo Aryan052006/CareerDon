@@ -1,0 +1,37 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Assessments{% endblock %}
+{% block breadcrumb %}Assessments{% endblock %}
+{% block content %}
+<header class="cd-page-heading">
+  <h1>Career assessments</h1><p class="muted">Explore your career interests, personality tendencies, reasoning practice and work preferences.</p>
+</header>
+<section class="workspace-card cd-launch">
+  <div><h2>Discover more about yourself</h2><p>{% if self_service %}Start any available assessment at your convenience. Your answers and results are saved separately for your account.{% else %}Each assessment has its own invitation and consent. Start or resume the assessments available to you. Your results appear after verified completion.{% endif %}</p></div>
+  {% if workflow_enabled %}<div class="action-row">{% if self_service %}<a class="primary" href="{% url 'career_accounts:self_service_results' %}">My results</a>{% else %}<a class="primary" href="{% url 'career_accounts:original_assessment_hub' %}">Check my assessments</a><a class="secondary" href="{% url 'career_accounts:personal_results_dashboard' %}">My results</a>{% endif %}</div>{% else %}<span class="state">Personal workflow unavailable</span>{% endif %}
+</section>
+{% if workflow_enabled %}
+<div class="stat-grid cd-profile-stats">
+  <div><p>Currently available</p><strong>{{ available }} / 4</strong></div>
+  <div><p>In progress</p><strong>{{ in_progress }}</strong></div>
+  <div><p>Completed</p><strong>{{ completed }} / 4</strong></div>
+</div>
+{% endif %}
+<div class="catalog-grid cd-assessments">
+  {% for card in cards %}
+  <article class="workspace-card catalog-card">
+    <div class="catalog-heading"><span class="catalog-symbol" aria-hidden="true">{% if card.interest %}✧{% elif card.slug == 'personality' %}◎{% elif card.slug == 'reasoning' %}▥{% else %}◇{% endif %}</span><span class="cd-count">{{ card.total }} questions</span></div>
+    <h2>{{ card.title }}</h2><p>{{ card.intro }}</p>
+    {% if workflow_enabled %}<span class="state{% if card.status_key == 'completed' or card.status_key == 'invited' or card.status_key == 'ready' %} complete{% endif %}">{{ card.status }}</span>
+    {% if card.status_key == 'in_progress' or card.status_key == 'completed' %}
+    <p>{{ card.answered }} of {{ card.total }} scorable responses saved.</p>
+    <progress max="{{ card.total }}" value="{{ card.answered }}" aria-label="{{ card.title }} completion" style="width:100%;accent-color:#20594f"></progress>
+    {% endif %}{% endif %}
+    {% if card.note %}<p class="local-note">{{ card.note }}</p>{% endif %}
+    {% if workflow_enabled %}<div class="cd-card-action">{% if self_service %}<a class="secondary" href="{% url 'career_accounts:self_service_landing' card.slug %}">{{ card.action }}</a>{% elif card.interest %}<a class="secondary" href="{% url 'career_accounts:interest_pilot' %}">{{ card.action }}</a>{% else %}<a class="secondary" href="{% url 'career_accounts:extended_pilot' card.slug %}">{{ card.action }}</a>{% endif %}</div>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% if workflow_enabled %}
+<section class="workspace-card cd-manage"><h2>Manage assessment data</h2><p>Review or delete your own saved responses using the individual assessment controls.</p><div class="action-row">{% if self_service %}<a href="{% url 'career_accounts:self_service_manage' %}">Manage my saved data</a>{% else %}<a href="{% url 'career_accounts:interest_pilot_manage' %}">Career interests</a><a href="{% url 'career_accounts:extended_pilot_manage' %}">Other assessment data</a>{% endif %}</div></section>
+{% endif %}
+{% endblock %}

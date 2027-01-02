@@ -1,0 +1,81 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Assessments{% endblock %}
+{% block breadcrumb %}Assessments{% endblock %}
+{% block content %}
+<p class="cd-dev-back"><a href="{% url 'career_accounts:development_workspace' %}">← Development workspace</a></p>
+<h1>Career assessments</h1>
+<p class="muted">Explore the four assessment areas in your career-discovery journey.</p>
+<div class="workspace-card notice-card">
+  {% if not setup.granted %}
+    <div><h3>Review your privacy choices first</h3><p>Your profile is not enabled. You can read about the assessment areas without granting consent.</p></div>
+    <a class="primary" href="{% url 'career_accounts:consent' %}">Review consent</a>
+  {% elif not setup.profile_saved %}
+    <div><h3>Prepare your career profile</h3><p>Your profile setup is not yet saved. Only fictional QA responses are supported when assessment QA is enabled.</p></div>
+    <a class="primary" href="{% url 'career_accounts:profile' %}">Open profile</a>
+  {% else %}
+    <div><h3>Profile setup ready</h3><p>Use fictional test sessions to check navigation, saving and scoring. Original assessments are available only through authorized local invitations.</p></div>
+    <a class="secondary" href="{% url 'career_accounts:profile' %}">View profile</a>
+  {% endif %}
+</div>
+{% if qa_enabled %}
+<div class="workspace-card notice-card">
+  <div><h3>Integrated career counselling</h3><p>Explore a complete saved fictional demonstration, from assessment scores to career options and learning activities.</p></div>
+  <a class="primary" href="{% url 'career_accounts:integrated_counselling' %}">Open counselling demo</a>
+</div>
+<div class="workspace-card notice-card">
+  <div><h3>Original assessments</h3><p>Open the four original question banks through the controlled local assessment workflow.</p></div>
+  <a class="secondary" href="{% url 'career_accounts:original_assessment_hub' %}">Open original assessments</a>
+</div>
+<div class="workspace-card notice-card">
+  <div><h3>My assessment results</h3><p>View your own completed and verified original assessment summaries.</p></div>
+  <a class="primary" href="{% url 'career_accounts:personal_results_dashboard' %}">View my results</a>
+</div>
+{% endif %}
+{% if qa_enabled %}
+<div class="workspace-card notice-card">
+  <div><h3>Guided assessment journey</h3><p>Run a fixed fictional case through all four assessments, with saved progress and a combined scoring summary. Individual test sessions remain separate.</p></div>
+  {% if setup.granted and setup.profile_saved %}<a class="primary" href="{% url 'career_accounts:assessment_journey' %}">Open guided journey</a>{% endif %}
+  <a class="secondary" href="{% url 'career_accounts:journey_manage' %}">Manage journey data</a>
+</div>
+{% endif %}
+{% if qa_enabled and setup.granted and setup.profile_saved %}
+<div class="workspace-card notice-card">
+  <div><h3>Fictional results demo</h3><p>Visualize the four verified fictional scores from your finalized guided assessment journey.</p></div>
+  <a class="primary" href="{% url 'career_accounts:psychometric_dashboard' %}">Open demo results</a>
+</div>
+{% endif %}
+{% if qa_enabled %}
+<div class="workspace-card notice-card">
+  <div><h3>Assessment delivery rehearsal</h3><p>Try the new account-owned assessment navigation, save and resume, review and final submission with six distinct original practice prompts.</p></div>
+  {% if setup.granted and setup.profile_saved %}<a class="primary" href="{% url 'career_accounts:delivery' %}">Open delivery rehearsal</a>{% endif %}
+  <a class="secondary" href="{% url 'career_accounts:delivery_manage' %}">Manage rehearsal data</a>
+</div>
+{% endif %}
+{% if qa_enabled and user.is_superuser and user.is_staff %}
+<div class="workspace-card notice-card">
+  <div><h3>Assessment bank review</h3><p>Developer-only, read-only inspection of imported wording and response labels. No participant assessment.</p></div>
+  <a class="secondary" href="{% url 'career_accounts:assessment_review' %}">Open bank review</a>
+</div>
+{% endif %}
+<div class="catalog-grid">
+  {% for card in catalog %}
+  <article class="workspace-card catalog-card">
+    <div class="catalog-heading"><span class="catalog-symbol" aria-hidden="true">{% if card.key == "onet_mini_ip" %}✧{% elif card.key == "ipip_50" %}◎{% elif card.key == "careerdon_cdra" %}▥{% else %}◇{% endif %}</span><span class="state {% if card.imported %}complete{% endif %}">{% if card.imported %}Bank registered{% else %}Bank not registered{% endif %}</span></div>
+    <h2>{{ card.title }}</h2><p class="catalog-subtitle">{{ card.subtitle }}</p>
+    <p>{{ card.description }}</p>
+    <dl class="catalog-data">
+      <div><dt>Item records</dt><dd>{% if card.imported %}{{ card.item_count }}{% else %}—{% endif %}</dd></div>
+      <div><dt>Bank review</dt><dd>{% if card.imported %}{{ card.review_state|title }}{% else %}Not available{% endif %}</dd></div>
+      <div><dt>Source approval</dt><dd>{% include "career_accounts/approval_label.html" with state=card.approval_state only %}</dd></div>
+    </dl>
+    <div class="catalog-foot">
+      {% if card.qa_available %}
+        <a class="primary" href="{% url 'career_accounts:demo_intro' card.key %}">{% if card.qa_status == "completed" %}View test result{% elif card.qa_status == "in_progress" %}Resume test{% else %}Start test assessment{% endif %}</a>
+      {% else %}<p>Test session unavailable. Check original assessment availability above.</p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% if qa_enabled %}<div class="workspace-card"><h3>Manage fictional test records</h3><p>Delete your own test sessions and their results, including after consent withdrawal.</p><a href="{% url 'career_accounts:demo_manage' %}">Manage test sessions</a></div>{% else %}<p class="local-note">Assessment QA is disabled in local settings.</p>{% endif %}
+<p class="local-note">Bank registration status is not product approval, psychometric validation or authorization to collect participant responses.</p>
+{% endblock %}

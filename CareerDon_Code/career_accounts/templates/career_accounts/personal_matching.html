@@ -1,0 +1,72 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Career recommendations{% endblock %}
+{% block breadcrumb %}Recommendations / My career directions{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/personal_matching.css' %}">{% endblock %}
+{% block content %}
+<div class="pm-page">
+  <a href="{% url 'career_accounts:front_recommendations' %}">← Recommendations</a>
+  <h1>My career directions</h1>
+  <p class="muted">Explore occupations that share patterns with your career interests.</p>
+  {% if stage == "blocked" %}
+    <section class="workspace-card pm-notice">
+      <h2>Personal recommendations are not available yet</h2>
+      <p>Complete your career-interest assessment and participate in a currently authorized supervised matching pilot before exploring personalized career options.</p>
+      <a class="primary" href="{% url 'career_accounts:original_assessment_hub' %}">View assessments</a>
+      <a class="secondary" href="{% url 'career_accounts:personal_results_dashboard' %}">My assessment results</a>
+    </section>
+  {% elif stage == "consent" %}
+    <section class="workspace-card pm-notice">
+      <h2>Choose whether to use your interest responses</h2>
+      <p>{{ notice }}</p>
+      <p>Current permission period ends {{ expiry|date:"d M Y" }}. Questions or withdrawal support: {{ contact }}</p>
+      <form method="post" action="{% url 'career_accounts:personal_matching_opt_in' %}">
+        {% csrf_token %}
+        <input type="hidden" name="pin" value="{{ pin }}">
+        <label class="pm-check"><input type="checkbox" name="agree" value="yes" required> I voluntarily agree to this additional use of my completed career-interest assessment.</label>
+        <button class="primary" type="submit">Explore my career directions</button>
+      </form>
+      <a href="{% url 'career_accounts:personal_results_dashboard' %}">Not now — return to my results</a>
+    </section>
+  {% else %}
+    {% if data.status == "matched" %}
+      <section class="workspace-card pm-notice">
+        <h2>Your strongest interest themes</h2>
+        <div class="pm-tags">{% for theme in data.interests %}<span>{{ theme }}</span>{% endfor %}</div>
+        <p>These career directions are ordered by similarity of the six-interest pattern, not by predicted performance, eligibility or suitability. Equally similar careers may appear in a stable display order.</p>
+      </section>
+      <h2>Career directions to explore</h2>
+      <div class="pm-grid">
+        {% for card in data.cards %}
+          <article class="workspace-card pm-card">
+            <h3>{{ card.title }}</h3>
+            <p class="pm-label">Typical interest themes</p>
+            <div class="pm-tags">{% for theme in card.themes %}<span>{{ theme }}</span>{% endfor %}</div>
+            <p>{{ card.explanation }}</p>
+          </article>
+        {% endfor %}
+      </div>
+      <p><a class="primary" href="{% url 'career_accounts:personal_planning' %}">Choose a career and review skills</a></p>
+      {% if data.more %}<p class="muted">Showing up to ten qualifying career directions. Other comparable options may exist.</p>{% endif %}
+    {% elif data.status == "needs_interest_review" %}
+      <section class="workspace-card pm-notice"><h2>No distinct interest pattern</h2><p>Your six interest totals are equal. A relative interest comparison cannot distinguish career directions. Discuss your interests with your supervisor; no ranking is generated.</p></section>
+    {% else %}
+      <section class="workspace-card pm-notice"><h2>No qualifying career suggestions</h2><p>There is no qualifying comparison for this response pattern. This does not mean you cannot succeed in any career. Explore further with your supervisor.</p></section>
+    {% endif %}
+    <section class="workspace-card pm-notice"><h2>Next steps</h2><p>Compare the actual activities of these careers against your goals and local opportunities. These are US occupational references, not Indian jobs, salaries, or qualifications. Personality, reasoning, work preferences, skills and education do not change this interest-only comparison.</p>
+    <p>Matching permission is current through {{ expiry|date:"d M Y" }}, subject to original assessment and reference authorization. No recommendations are saved.</p></section>
+  {% endif %}
+  {% if stage != "blocked" %}
+    <section class="workspace-card pm-credits"><h3>Credits and limitations</h3>
+      {% for credit in inline_credits %}<p>{{ credit }}</p>{% endfor %}
+      <a href="{% url 'career_accounts:personal_matching_credits' %}">View assessment and occupational credits</a>
+    </section>
+  {% endif %}
+  <section class="workspace-card pm-notice">
+    <h2>Manage matching permission</h2>
+    <p>You can withdraw your additional matching permission without deleting your underlying assessment. To delete the assessment and its linked permission, use Manage pilot data.</p>
+    <form method="post" action="{% url 'career_accounts:personal_matching_withdraw' %}">{% csrf_token %}<input type="hidden" name="confirm" value="yes"><button type="submit" class="secondary">Withdraw matching permission</button></form>
+    <p><a href="{% url 'career_accounts:interest_pilot_manage' %}">Manage pilot data</a></p>
+  </section>
+</div>
+{% endblock %}

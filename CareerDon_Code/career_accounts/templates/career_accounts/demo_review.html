@@ -1,0 +1,23 @@
+{% extends "career_accounts/demo_base.html" %}
+{% block title %}{{ title }} — Review{% endblock %}
+{% block qa_content %}
+<h1>Review {{ title|lower }}</h1>
+<p class="muted">Check your fictional test responses before submitting. Select an item to edit it.</p>
+<div class="workspace-card qa-progress">
+  <div class="meter-label"><strong>Scorable responses</strong><span>{{ progress.answered }} / {{ progress.total }}</span></div>
+  <progress value="{{ progress.answered }}" max="{{ progress.total }}">{{ progress.percent }}%</progress>
+</div>
+<div class="workspace-card qa-card">
+  {% if progress.missing %}
+    <h2>{{ progress.missing|length }} item{{ progress.missing|length|pluralize }} need a response</h2>
+    <p>Unanswered items and Work Preferences “Not sure” remain unscored. You can leave the session incomplete.</p>
+  {% else %}<h2>All test responses ready</h2><p>Submit to calculate a fictional QA summary and lock this session.</p>{% endif %}
+  <div class="qa-question-grid">{% for q in questions %}<a class="qa-number {% if q.answered %}answered{% endif %}" href="{% url 'career_accounts:demo_question' session.id q.number %}" aria-label="Item {{ q.number }}, {% if q.answered %}answered{% else %}needs response{% endif %}">{{ q.number }}</a>{% endfor %}</div>
+  <p class="local-note">Green items have a scorable response; outlined items need review.</p>
+  <form method="post" action="{% url 'career_accounts:demo_submit' session.id %}" class="action-row qa-actions">
+    {% csrf_token %}<input type="hidden" name="revision" value="{{ session.revision }}">
+    {% if not progress.missing %}<button class="primary" type="submit">Submit &amp; calculate test result</button>{% endif %}
+    <a class="secondary" href="{% url 'career_accounts:assessments' %}">Save &amp; exit</a>
+  </form>
+</div>
+{% endblock %}

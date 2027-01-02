@@ -1,0 +1,13 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+{% if catalogue_counts %}
+<div class="module" style="padding:12px;margin-bottom:18px">
+<h2>Career catalogue summary</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px;padding:12px">
+{% for name,count in catalogue_counts.items %}<div><strong>{{ count }}</strong><br>{{ name }}</div>{% endfor %}
+</div>
+<p>Use the career catalogue to manage roles, skills and learning targets. No student approval is required here.</p>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

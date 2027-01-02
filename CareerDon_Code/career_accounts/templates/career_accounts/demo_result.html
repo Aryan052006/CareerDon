@@ -1,0 +1,16 @@
+{% extends "career_accounts/demo_base.html" %}
+{% block title %}{{ title }} — Test result{% endblock %}
+{% block qa_content %}
+<h1>{{ title }} — Test result</h1>
+<p class="muted">Fictional calculation completed. This session is now locked.</p>
+<div class="workspace-card qa-card">
+  <span class="state complete">Test scored</span>
+  <h2>Raw scoring check</h2>
+  <p>{{ summary.answered_count }} of {{ progress.total }} scorable responses. These are raw test outputs, not percentiles, validated personal traits or career-fit scores.</p>
+  {% if summary.scoring_status == "needs_interest_review" %}<p class="qa-notice">The invented interest vector is flat. The original scorer flagged it for review; it cannot support matching.</p>{% endif %}
+  <dl class="qa-results">{% for row in summary.dimensions %}<div><dt>{{ row.name }}</dt><dd>{{ row.raw }}</dd></div>{% endfor %}</dl>
+  <p class="local-note">Scoring version: {{ summary.scoring_version }}</p>
+  {% if session.instrument_key == "onet_mini_ip" %}<div class="workspace-card"><h3>Try the comparison workflow</h3><p>Compare this fictional interest test with invented QA career records only.</p><a class="primary" href="{% url 'career_accounts:qa_recommendation_session' %}">View fictional matches</a></div>{% endif %}
+  <div class="qa-actions action-row"><a class="primary" href="{% url 'career_accounts:assessments' %}">Back to assessments</a><a class="secondary" href="{% url 'career_accounts:demo_manage' %}">Manage test sessions</a><a class="secondary" href="{% url 'career_accounts:qa_report_current' %}">Open fictional report</a></div>
+</div>
+{% endblock %}

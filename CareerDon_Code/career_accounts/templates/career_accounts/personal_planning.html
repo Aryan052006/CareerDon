@@ -1,0 +1,99 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}{{ title }}{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/personal_matching.css' %}"><link rel="stylesheet" href="{% static 'career_accounts/personal_planning.css' %}">{% endblock %}
+{% block content %}
+<div class="pm-page pp-page">
+  <h1>{% if stage == "credits" %}Credits and limitations{% else %}{{ title }}{% endif %}</h1>
+  <nav class="pp-nav" aria-label="Career plan">
+    <a href="{% url 'career_accounts:personal_matching' %}">Career directions</a>
+    <a {% if page == "inventory" %}aria-current="page"{% endif %} href="{% url 'career_accounts:personal_planning' %}">Skill inventory</a>
+    <a {% if page == "gap" %}aria-current="page"{% endif %} href="{% url 'career_accounts:personal_skill_gap' %}">Skill overview</a>
+    <a {% if page == "pathway" %}aria-current="page"{% endif %} href="{% url 'career_accounts:personal_pathway' %}">Learning pathway</a>
+    <a {% if page == "report" %}aria-current="page"{% endif %} href="{% url 'career_accounts:personal_report' %}">Report</a>
+  </nav>
+  {% if stage == "blocked" %}
+    <section class="workspace-card pm-notice">
+      <h2>Personal career planning is not available yet</h2>
+      <p>A current supervised planning approval, a completed interest assessment and matching permission are required. If a previously saved plan is no longer current, delete it and return to your career directions.</p>
+      <a class="primary" href="{% url 'career_accounts:personal_matching' %}">View career directions</a>
+    </section>
+  {% elif stage == "retry" %}
+    <section class="workspace-card pm-notice"><h2>Plan not saved</h2><p>The form is incomplete or out of date, the selected role has no usable skill ratings, or current permission is unavailable. No changes were saved.</p><a class="primary" href="{% url 'career_accounts:personal_planning' %}">Reload my plan</a></section>
+  {% elif stage == "credits" %}
+    <section class="workspace-card pm-credits">{% for credit in credits %}<p>{{ credit }}</p>{% endfor %}<p>Occupational references describe typical work in the United States. They do not establish Indian qualifications, available jobs, or personal ability.</p></section>
+  {% elif stage == "choose" %}
+    <section class="workspace-card pm-notice">
+      <h2>Choose one career to explore</h2>
+      {% if roles %}
+      <p>{{ notice }}</p>
+      <form method="post" action="{% url 'career_accounts:personal_planning_start' %}">
+        {% csrf_token %}
+        <fieldset class="pp-field"><legend>Choose from your current career directions</legend>
+          {% for item in roles %}<label class="pp-option"><input required type="radio" name="role" value="{{ item.token }}"> {{ item.title }}</label>{% endfor %}
+        </fieldset>
+        <label class="pm-check"><input type="checkbox" required name="agree" value="yes"> I voluntarily agree to store my selected career and skill declarations for this plan.</label>
+        <button class="primary" type="submit">Start my skill inventory</button>
+      </form>
+      {% else %}<p>No qualifying career direction is available. Discuss other options with your supervisor.</p>{% endif %}
+    </section>
+  {% elif stage == "inventory" %}
+    <section class="workspace-card pm-notice"><h2>{{ role }}</h2><p>Review each reference skill. Choose experience, a learning goal or unsure. Your answers are self-reports, not a test of proficiency. Unsure is always an acceptable choice.</p></section>
+    <form method="post" action="{% url 'career_accounts:personal_planning_save' %}">
+      {% csrf_token %}
+      <input type="hidden" name="revision" value="{{ revision }}">
+      <input type="hidden" name="form_key" value="{{ form_key }}">
+      <section class="workspace-card pp-inventory">
+        {% for skill in skills %}
+        <fieldset class="pp-skill"><legend>{{ skill.label }}</legend>
+          <div class="pp-choices">{% for value,label in states %}<label class="pp-option"><input type="radio" required name="skill_{{ skill.key }}" value="{{ value }}" {% if skill.selected == value %}checked{% endif %}> {{ label }}</label>{% endfor %}</div>
+        </fieldset>
+        {% endfor %}
+      </section>
+      <button class="primary" type="submit">Save and view skill overview</button>
+    </form>
+  {% elif stage == "awaiting" %}
+    <section class="workspace-card pm-notice"><h2>{{ role }}</h2><p>Save your first skill inventory before viewing the overview, pathway or report.</p><a class="primary" href="{% url 'career_accounts:personal_planning' %}">Complete skill inventory</a></section>
+  {% elif stage == "summary" %}
+    <section class="workspace-card pm-notice"><h2>{{ role }}</h2><p>Self-reported experience and learning goals compared with selected direct occupational reference skills. No rating of your proficiency, job eligibility, or predicted success is generated.</p></section>
+    {% if page == "gap" or page == "report" %}
+      <div class="pp-stats" aria-label="Skill declarations">
+        <div class="workspace-card"><span>Some experience</span><strong>{{ data.experience }}</strong></div>
+        <div class="workspace-card"><span>Learning goals</span><strong>{{ data.goals }}</strong></div>
+        <div class="workspace-card"><span>Unsure / not assessed</span><strong>{{ data.unknown }}</strong></div>
+      </div>
+      <section class="workspace-card pp-list"><h2>Skill overview</h2>
+        {% for item in data.rows %}<div class="pp-row"><strong>{{ item.label }}</strong><span class="pp-status pp-{{ item.state }}">{{ item.state_label }}</span></div>{% endfor %}
+        <p class="muted">Unknown skills do not count as deficits. This inventory does not change your career-interest ordering.</p>
+      </section>
+    {% endif %}
+    {% if page == "pathway" or page == "report" %}
+      <h2>Suggested practice activities</h2>
+      {% for task in data.learning %}<article class="workspace-card pp-task"><h3>{{ task.label }}</h3><ol>{% for step in task.steps %}<li>{{ step }}</li>{% endfor %}</ol><p><strong>Review:</strong> {{ task.evidence }}</p></article>
+      {% empty %}<section class="workspace-card pp-task"><p>No explicit learning goals selected yet. You can revise your inventory whenever permission remains current.</p></section>{% endfor %}
+      {% if data.clarify %}<h2>Clarify your experience</h2>
+      {% for task in data.clarify %}<article class="workspace-card pp-task"><h3>{{ task.label }}</h3><ul>{% for step in task.steps %}<li>{{ step }}</li>{% endfor %}</ul><p>{{ task.evidence }}</p></article>{% endfor %}
+      {% if data.remaining_unknown %}<p class="muted">{{ data.remaining_unknown }} other unsure skills can be reviewed later in your inventory.</p>{% endif %}{% endif %}
+      <p class="muted">These activities are suggestions, not verified courses or a prescribed training programme.</p>
+    {% endif %}
+    <div class="pp-actions">
+      <a class="secondary" href="{% url 'career_accounts:personal_planning' %}">Edit inventory</a>
+      {% if page == "gap" %}<a class="primary" href="{% url 'career_accounts:personal_pathway' %}">View learning pathway</a>{% elif page == "pathway" %}<a class="primary" href="{% url 'career_accounts:personal_report' %}">View my report</a>{% else %}<button class="primary cd-print" type="button" data-print-report hidden>Print / Save as PDF</button><p>To print or save your report as PDF, press Ctrl+P and choose your printer or Save as PDF. The report is generated from the current plan; printed copies are yours to manage.</p>{% endif %}
+    </div>
+  {% endif %}
+  {% if expiry %}
+    <section class="workspace-card pm-credits">
+      <h3>Scope and credits</h3><p>Supervised local use only. Reference context is US occupational information, not an Indian qualification standard. Permission ends {{ expiry|date:"d M Y" }}, subject to underlying authorization. Contact: {{ contact }}</p>
+      {% if report_credits %}{% for credit in report_credits %}<p>{{ credit }}</p>{% endfor %}{% else %}{% for credit in inline_credits %}<p>{{ credit }}</p>{% endfor %}{% endif %}
+      <a class="pp-actions" href="{% url 'career_accounts:personal_planning_credits' %}">View all credits</a>
+    </section>
+  {% endif %}
+  {% if stage != "credits" %}
+    <section class="workspace-card pp-delete"><h3>Manage my plan</h3><p>Delete your saved career and skill choices. This does not delete the interest assessment or matching opt-in. To choose a different career, delete the current plan first.</p>
+      <form method="post" action="{% url 'career_accounts:personal_planning_delete' %}">{% csrf_token %}<label class="pm-check"><input type="checkbox" name="confirm" value="yes" required> Delete my saved plan</label><button class="secondary" type="submit">Delete plan</button></form>
+      <p><a href="{% url 'career_accounts:interest_pilot_manage' %}">Manage pilot data</a></p>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

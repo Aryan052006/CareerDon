@@ -1,0 +1,9 @@
+{% extends "career_accounts/admin_shell.html" %}
+{% block title %}Activity log{% endblock %}
+{% block breadcrumb %}Activity log{% endblock %}
+{% block content %}
+<header class="cd-page-heading"><h1>Activity log</h1><p class="muted">Successful changes made through this management console. No raw responses, review-note text or credentials are recorded here.</p></header>
+<section class="workspace-card"><div class="admin-table-wrap" role="region" tabindex="0" aria-label="Administrative activity"><table class="admin-table"><thead><tr><th scope="col">Time</th><th scope="col">Admin ID</th><th scope="col">Action</th><th scope="col">Target</th></tr></thead><tbody>
+{% for event in page %}<tr><td>{{ event.created_at|date:"d M Y H:i:s" }}</td><td>{{ event.actor_ref }}</td><td>{{ event.action }}</td><td>{{ event.target_kind }} <span class="admin-id">{{ event.target_ref }}</span></td></tr>{% empty %}<tr><td colspan="4">No console changes recorded yet.</td></tr>{% endfor %}
+</tbody></table></div>{% include "career_accounts/admin_pagination.html" %}</section>
+{% endblock %}

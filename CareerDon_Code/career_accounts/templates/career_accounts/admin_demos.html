@@ -1,0 +1,14 @@
+{% extends "career_accounts/admin_shell.html" %}
+{% block title %}Demo records{% endblock %}
+{% block breadcrumb %}Demo records{% endblock %}
+{% block content %}
+<header class="cd-page-heading"><h1>Demo records</h1><p class="muted">Inspect and remove fictional test records, including those retained from earlier stages. Personal assessment attempts and plans are excluded.</p></header>
+<nav class="admin-quick" aria-label="Record category">{% for key,label in kinds %}<a href="?kind={{ key }}" class="{% if key == kind %}primary{% else %}secondary{% endif %}" {% if key == kind %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<section class="workspace-card">
+<div class="admin-table-wrap" tabindex="0" role="region" aria-label="Fictional record list"><table class="admin-table"><thead><tr><th scope="col">Owner</th><th scope="col">Record ID</th><th scope="col">State</th><th scope="col">Updated / saved</th><th scope="col">Remove</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.owner }}</td><td class="admin-id">{{ row.id }}</td><td>{{ row.status }}</td><td>{{ row.timestamp|date:"d M Y H:i" }}</td><td><form method="post" class="admin-form" action="{% url 'career_accounts:admin_demo_delete' kind row.id %}">{% csrf_token %}<input type="hidden" name="pin" value="{{ row.pin }}"><label class="admin-check"><input type="checkbox" name="confirm" value="yes" required> Confirm removal</label><button class="secondary admin-danger" type="submit">Remove record</button></form></td></tr>
+{% empty %}<tr><td colspan="5">No test records in this category.</td></tr>{% endfor %}</tbody></table></div>
+<p>Removal is permanent for the selected fictional record. A saved demo report may cease to be reproducible if its earlier test input is removed.</p>
+{% include "career_accounts/admin_pagination.html" %}
+</section>
+{% endblock %}

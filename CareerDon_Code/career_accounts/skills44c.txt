@@ -1,0 +1,34 @@
+web:Web development;HTML;CSS;JavaScript;TypeScript;React;Django;Node.js;REST API;Spring Boot;PostgreSQL;MySQL;Accessibility testing;Responsive design;Vue.js;Angular;SQL;Git
+systems:Python;Java;C++;C#;Git;Linux;Data structures;Algorithms;Programming;Flutter;Kotlin;C;Software testing;Distributed systems;Object oriented programming|OOP;Unit testing;Rust;Go|Golang;Swift
+cloud:Cloud computing;AWS;Azure;Docker;Kubernetes;DevOps;Linux;Terraform;Continuous integration|CI;Google Cloud|GCP;Network routing;Monitoring
+security:Cybersecurity;Network security;Secure coding;Identity and access management|IAM;Incident response;Log analysis;Risk assessment;Linux
+ai:Artificial intelligence;Machine learning;Deep learning;Generative AI;Large language models;Natural language processing;Computer vision;PyTorch;TensorFlow;Scikit-learn;Model evaluation;Model deployment;Python;Statistics;Data preparation;Retrieval augmented generation|RAG;Embeddings;OpenCV;Linear algebra;Prompt design
+data:Data science;Python;SQL;Pandas;NumPy;Statistics;Data visualization;Data preparation;Power BI;Tableau;Spark|Apache Spark;Kafka|Apache Kafka;Machine learning;Excel;Data warehousing;ETL;Data modelling;Data quality checks
+embedded:Embedded systems;Embedded C;Firmware;Microcontrollers;Arduino;ESP32;Real time operating system;Internet of things;C;PCB design;SPI;I2C;UART;MQTT;Sensor integration
+edge:Edge AI;Machine learning;Embedded C;Microcontrollers;Model deployment;TinyML;Model quantization;Embedded systems
+silicon:VLSI;Verilog;VHDL;FPGA;SystemVerilog;Digital logic;Timing analysis;RTL design;Functional verification
+telecom:Signal processing;MATLAB;Wireless communication;Antennas;RF engineering;Modulation;Optical communication;Link budget analysis
+power:Power systems;Renewable energy;Power electronics;Grid integration;Load flow analysis;Electrical protection;Electrical machines;ETAP;MATLAB
+ev:Power electronics;Battery management systems|BMS;Electric drives;Battery diagnostics;Charging infrastructure;Simulink;Thermal management
+vehicles:SolidWorks;Vehicle dynamics;Suspension design;Vehicle testing;CAN bus;CATIA;Automotive electronics
+thermal:Computational fluid dynamics;Thermodynamics;Heat transfer;Fluid mechanics;ANSYS Fluent;OpenFOAM;Thermal management;HVAC design
+design:Computer aided design|CAD;AutoCAD;SolidWorks;Finite element analysis;CATIA;Machine design;Geometric dimensioning and tolerancing|GD&T;Engineering drawing;ANSYS Mechanical
+factory:Manufacturing processes;Computer aided manufacturing|CAM;CNC machining;Additive manufacturing;Lean manufacturing;Quality control;Production planning;Statistical process control|SPC
+construction:AutoCAD;Building information modelling;Revit;Construction planning;Quantity surveying;Land surveying;Project scheduling;Cost estimation
+structures:Structural analysis;Finite element analysis;Soil mechanics;Foundation design;Steel design;Concrete design;STAAD.Pro;ETABS
+process:Process simulation;Mass transfer;Heat transfer;Material balances;Aspen Plus;Process safety;Thermodynamics
+flight:Aerodynamics;Flight mechanics;Avionics;Computational fluid dynamics;Finite element analysis;Aircraft structures;MATLAB
+control:Instrumentation;Process control;Programmable logic controllers|PLC;SCADA;Sensor calibration;PID control;Simulink;Industrial automation
+robots:Robotics;Robot Operating System|ROS;Robot kinematics;Motion planning;Sensor integration;Computer vision;C++;Python
+medical:Medical imaging;Biomedical instrumentation;Biomechanics;Signal processing;Medical device testing;Image segmentation;MATLAB
+bio:Bioinformatics;Computational biology;Statistics;Python;R;Data visualization;Data quality checks
+biomaterials:Biomaterials;Biocompatibility assessment;Materials characterization;Quality assurance;Bioprocess engineering;Process documentation
+environment:Water treatment;Environmental modelling;Waste management;Environmental impact assessment;Geographic information systems|GIS;Life cycle assessment|LCA;Air quality monitoring
+operations:Supply chain management;Operations research;Inventory planning;Linear programming;Demand forecasting;Excel;SQL;Power BI
+materials:Materials characterization;Physical metallurgy;Failure analysis;Metallography;Heat treatment;Mechanical testing;Materials selection
+agriculture:Precision agriculture;Irrigation design;Farm machinery;Soil conservation;Remote sensing;Geographic information systems;Sensor integration
+marine:Marine machinery;Ship stability;Marine structures;Naval architecture;Hydrodynamics;Marine electrical systems;Computer aided design
+mining:Mine planning;Rock mechanics;Mine surveying;Mineral processing;Geographic information systems;Geological modelling;Mine safety
+energy:Reservoir engineering;Reservoir simulation;Petroleum geology;Petrophysics;Energy modelling;Renewable energy;Thermodynamics
+textile:Fibre science;Textile testing;Weaving;Knitting;Textile chemistry;Dyeing;Quality control;Technical textiles
+shared:Technical writing;Teamwork;Communication;Problem solving;Critical thinking;Project management;Presentation skills;Time management;Engineering ethics;Requirements analysis;Decision making;Collaboration

@@ -1,0 +1,31 @@
+{% extends "career_accounts/recommendation_qa_base.html" %}
+{% block title %}Career recommendations{% endblock %}
+{% block breadcrumb %}Career recommendations{% endblock %}
+{% block rec_content %}
+<p class="cd-dev-back"><a href="{% url 'career_accounts:development_workspace' %}">← Development workspace</a></p>
+<h1>Career recommendations</h1>
+<p class="muted rec-intro">Explore how an interest pattern is compared to career-reference profiles.</p>
+<div class="workspace-card rec-notice"><div><h3>My career directions</h3><p>Explore career suggestions based on your own completed career-interest assessment, when the supervised matching pilot is available. Personal recommendations are not enabled without a current authorization and a separate opt-in.</p></div>{% if qa_enabled %}<a class="primary" href="{% url 'career_accounts:personal_matching' %}">View my recommendations</a>{% endif %}</div>
+{% if qa_enabled %}
+<div class="workspace-card rec-launch">
+  <h2>Fictional counselling demo</h2><p>Bring together a finalized four-bank fictional journey, interest matches, a sample skill-gap comparison, learning activities and a printable report.</p>
+  <a class="primary" href="{% url 'career_accounts:journey_counselling' %}">Open guided counselling</a>
+</div>
+<div class="rec-two">
+  <article class="workspace-card rec-launch">
+    <h2>Compare a fictional RIASEC test</h2>
+    {% if not setup.granted %}<p>Review your privacy choices to access your own fictional test.</p><a class="primary" href="{% url 'career_accounts:consent' %}">Review consent</a>
+    {% elif not setup.profile_saved %}<p>Save a fictional profile before continuing to your test.</p><a class="primary" href="{% url 'career_accounts:profile' %}">Create profile</a>
+    {% elif ria_status == "completed" %}<p>Your account has a completed fictional RIASEC test. The comparison will verify and recompute its raw scores.</p><a class="primary" href="{% url 'career_accounts:qa_recommendation_session' %}">View fictional matches</a>
+    {% elif ria_status == "in_progress" %}<p>Finish your fictional RIASEC response test first. Other assessments do not affect the interest ranking.</p><a class="primary" href="{% url 'career_accounts:demo_intro' 'onet_mini_ip' %}">Resume RIASEC test</a>
+    {% else %}<p>Start a fictional RIASEC response test to try the account-owned scoring-to-matching flow.</p><a class="primary" href="{% url 'career_accounts:assessments' %}">View assessments</a>{% endif %}
+  </article>
+  <article class="workspace-card rec-launch">
+    <h2>Try a fixed sample</h2>
+    <p>See the original matching algorithm using invented response patterns and sample career profiles. No assessment is required.</p>
+    <a class="secondary" href="{% url 'career_accounts:qa_recommendation_example' %}">Open sample results</a>
+  </article>
+</div>
+<div class="workspace-card"><h3>Explore without ranking</h3><p>Browse the fictional career records, including examples with missing or flat interest profiles.</p><a href="{% url 'career_accounts:qa_career_browse' %}">Browse fictional careers</a></div>
+{% else %}<div class="workspace-card"><p>Local assessment QA is disabled. Enable it in local development settings to access the fictional comparison.</p></div>{% endif %}
+{% endblock %}

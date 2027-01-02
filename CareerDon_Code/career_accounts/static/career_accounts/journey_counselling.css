@@ -1,0 +1,32 @@
+.counselling-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.counselling-heading h2,.counselling-heading h3{margin:0}
+.counselling-notice{border-left:4px solid var(--accent);margin-bottom:18px;overflow-wrap:anywhere}
+.counselling-notice p{margin:7px 0 0}
+.counselling-document>h2{margin:27px 0 13px}
+.counselling-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.counselling-stats>div{padding:15px;margin:0;min-width:0}
+.counselling-stats span{display:block;font-size:.83rem;color:var(--muted);margin-bottom:6px}
+.counselling-stats strong{font-size:1.55rem;color:var(--teal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.counselling-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.counselling-grid .workspace-card{margin:0;min-width:0}
+.counselling-scores{margin:14px 0}
+.counselling-scores>div{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:.88rem}
+.counselling-scores dd{margin:0;font-weight:650;white-space:nowrap;color:var(--teal)}
+.counselling-muted,.counselling-document small{color:var(--muted);font-size:.85rem}
+.counselling-match{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.counselling-match>.counselling-heading{width:100%}
+.counselling-match p,.counselling-match h3{margin:0}
+.counselling-match .secondary{margin-top:auto}
+.counselling-selected{border-top:3px solid var(--teal)}
+.counselling-correlation{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;border-block:1px solid var(--line);padding:10px 0}
+.counselling-correlation strong{font-size:1.45rem;color:var(--teal);font-variant-numeric:tabular-nums}
+.counselling-partition>div{border:1px solid var(--line);border-radius:7px;background:#f9faf8}
+.counselling-table-wrap{overflow:auto}
+.counselling-table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left}
+.counselling-table th,.counselling-table td{border-bottom:1px solid var(--line);padding:12px;vertical-align:top}
+.counselling-table th{background:var(--light)}
+.counselling-action{border-top:1px solid var(--line);padding:13px 0}
+.counselling-action ol{padding-left:20px}
+.counselling-phase h4{margin:18px 0 7px}
+.counselling-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
+@media(max-width:850px){.counselling-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.counselling-grid{grid-template-columns:1fr}}

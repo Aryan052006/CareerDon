@@ -1,0 +1,15 @@
+{% extends "career_accounts/demo_base.html" %}
+{% block title %}Manage test sessions{% endblock %}
+{% block qa_content %}
+<h1>Manage test sessions</h1>
+<p class="muted">Delete a fictional test session and all its stored responses and summary. A deleted session cannot be resumed.</p>
+{% for s in sessions %}
+<div class="workspace-card">
+  <h3>{{ s.title }}</h3>
+  <form method="post" action="{% url 'career_accounts:demo_delete' s.id %}" class="form">
+    {% csrf_token %}<label class="qa-check"><input type="checkbox" name="confirm" value="yes" required><span>Delete this test session and its result.</span></label>
+    <div><button class="secondary" type="submit">Delete test session</button></div>
+  </form>
+</div>
+{% empty %}<div class="workspace-card"><p>No fictional test sessions saved.</p></div>{% endfor %}
+{% endblock %}

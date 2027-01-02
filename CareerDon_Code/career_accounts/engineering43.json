@@ -1,0 +1,659 @@
+{
+  "version": 1,
+  "levels": [
+    "Studied basics",
+    "Practised with guidance",
+    "Used independently",
+    "Applied in complex projects"
+  ],
+  "branches": {
+    "Computer Engineering": [
+      "Computing foundations",
+      "AI and data",
+      "Web and mobile",
+      "Cloud and security"
+    ],
+    "IT": [
+      "Computing foundations",
+      "AI and data",
+      "Web and mobile",
+      "Cloud and security"
+    ],
+    "AI and DS": [
+      "Computing foundations",
+      "AI and data"
+    ],
+    "ENTC": [
+      "Electronics and telecom",
+      "Computing foundations"
+    ]
+  },
+  "skills": {
+    "Python": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "SQL": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "Java": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "C++": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "C#": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "Git": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "Linux": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "Data structures": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "Algorithms": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "Programming": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    },
+    "Artificial intelligence": {
+      "group": "AI and data",
+      "aliases": [
+        "AI"
+      ],
+      "requires": []
+    },
+    "Machine learning": {
+      "group": "AI and data",
+      "aliases": [
+        "ML",
+        "AI/ML",
+        "AI ML"
+      ],
+      "requires": [
+        "Statistics"
+      ]
+    },
+    "Data science": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Deep learning": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": [
+        "Machine learning"
+      ]
+    },
+    "Generative AI": {
+      "group": "AI and data",
+      "aliases": [
+        "GenAI"
+      ],
+      "requires": [
+        "Artificial intelligence"
+      ]
+    },
+    "Large language models": {
+      "group": "AI and data",
+      "aliases": [
+        "LLM",
+        "LLMs"
+      ],
+      "requires": [
+        "Deep learning"
+      ]
+    },
+    "Natural language processing": {
+      "group": "AI and data",
+      "aliases": [
+        "NLP"
+      ],
+      "requires": []
+    },
+    "Computer vision": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "PyTorch": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": [
+        "Python"
+      ]
+    },
+    "TensorFlow": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Scikit-learn": {
+      "group": "AI and data",
+      "aliases": [
+        "sklearn"
+      ],
+      "requires": []
+    },
+    "Pandas": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "NumPy": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Statistics": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Data visualization": {
+      "group": "AI and data",
+      "aliases": [
+        "Data visualisation"
+      ],
+      "requires": []
+    },
+    "Data preparation": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Model evaluation": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": [
+        "Machine learning"
+      ]
+    },
+    "Model deployment": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Power BI": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Tableau": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Spark": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Kafka": {
+      "group": "AI and data",
+      "aliases": [],
+      "requires": []
+    },
+    "Web development": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": []
+    },
+    "HTML": {
+      "group": "Web and mobile",
+      "aliases": [
+        "HTML5"
+      ],
+      "requires": []
+    },
+    "CSS": {
+      "group": "Web and mobile",
+      "aliases": [
+        "CSS3"
+      ],
+      "requires": []
+    },
+    "JavaScript": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": []
+    },
+    "TypeScript": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": []
+    },
+    "React": {
+      "group": "Web and mobile",
+      "aliases": [
+        "ReactJS"
+      ],
+      "requires": [
+        "JavaScript"
+      ]
+    },
+    "Django": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": [
+        "Python"
+      ]
+    },
+    "Node.js": {
+      "group": "Web and mobile",
+      "aliases": [
+        "NodeJS"
+      ],
+      "requires": []
+    },
+    "REST API": {
+      "group": "Web and mobile",
+      "aliases": [
+        "REST APIs"
+      ],
+      "requires": []
+    },
+    "Spring Boot": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": []
+    },
+    "Flutter": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": []
+    },
+    "Kotlin": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": []
+    },
+    "PostgreSQL": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": []
+    },
+    "MySQL": {
+      "group": "Web and mobile",
+      "aliases": [],
+      "requires": []
+    },
+    "Cloud computing": {
+      "group": "Cloud and security",
+      "aliases": [],
+      "requires": []
+    },
+    "AWS": {
+      "group": "Cloud and security",
+      "aliases": [
+        "Amazon Web Services"
+      ],
+      "requires": []
+    },
+    "Azure": {
+      "group": "Cloud and security",
+      "aliases": [],
+      "requires": []
+    },
+    "Docker": {
+      "group": "Cloud and security",
+      "aliases": [],
+      "requires": []
+    },
+    "Kubernetes": {
+      "group": "Cloud and security",
+      "aliases": [],
+      "requires": []
+    },
+    "DevOps": {
+      "group": "Cloud and security",
+      "aliases": [],
+      "requires": []
+    },
+    "Cybersecurity": {
+      "group": "Cloud and security",
+      "aliases": [
+        "Cyber security"
+      ],
+      "requires": []
+    },
+    "Network security": {
+      "group": "Cloud and security",
+      "aliases": [],
+      "requires": []
+    },
+    "Embedded systems": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "Embedded C": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": [
+        "C"
+      ]
+    },
+    "Firmware": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "Microcontrollers": {
+      "group": "Electronics and telecom",
+      "aliases": [
+        "Microcontroller"
+      ],
+      "requires": []
+    },
+    "Arduino": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "ESP32": {
+      "group": "Electronics and telecom",
+      "aliases": [
+        "ESP-32"
+      ],
+      "requires": []
+    },
+    "Real time operating system": {
+      "group": "Electronics and telecom",
+      "aliases": [
+        "RTOS"
+      ],
+      "requires": []
+    },
+    "Internet of things": {
+      "group": "Electronics and telecom",
+      "aliases": [
+        "IoT"
+      ],
+      "requires": []
+    },
+    "VLSI": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "Verilog": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "VHDL": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "FPGA": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "PCB design": {
+      "group": "Electronics and telecom",
+      "aliases": [
+        "Printed circuit board design"
+      ],
+      "requires": []
+    },
+    "Signal processing": {
+      "group": "Electronics and telecom",
+      "aliases": [
+        "DSP"
+      ],
+      "requires": []
+    },
+    "MATLAB": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "Wireless communication": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "Antennas": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "Robotics": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": []
+    },
+    "Edge AI": {
+      "group": "Electronics and telecom",
+      "aliases": [],
+      "requires": [
+        "Embedded systems",
+        "Machine learning"
+      ]
+    },
+    "AutoCAD": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "SolidWorks": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Finite element analysis": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Computational fluid dynamics": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Structural analysis": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Building information modelling": {
+      "group": "Other engineering sample",
+      "aliases": [
+        "Building information modeling",
+        "BIM"
+      ],
+      "requires": []
+    },
+    "Power systems": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Renewable energy": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Process simulation": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Instrumentation": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Medical imaging": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "Aerodynamics": {
+      "group": "Other engineering sample",
+      "aliases": [],
+      "requires": []
+    },
+    "C": {
+      "group": "Computing foundations",
+      "aliases": [],
+      "requires": []
+    }
+  },
+  "roles": {
+    "ML Engineer": {
+      "domain": "AI and data",
+      "core": [
+        "Python",
+        "Machine learning",
+        "Model evaluation",
+        "Statistics"
+      ],
+      "optional": [
+        "PyTorch",
+        "Model deployment",
+        "Docker"
+      ]
+    },
+    "Data Scientist": {
+      "domain": "AI and data",
+      "core": [
+        "Python",
+        "SQL",
+        "Statistics",
+        "Data preparation"
+      ],
+      "optional": [
+        "Machine learning",
+        "Data visualization"
+      ]
+    },
+    "Data Analyst": {
+      "domain": "AI and data",
+      "core": [
+        "SQL",
+        "Statistics",
+        "Data visualization"
+      ],
+      "optional": [
+        "Power BI",
+        "Tableau",
+        "Python"
+      ]
+    },
+    "Frontend Developer": {
+      "domain": "Web and mobile",
+      "core": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "optional": [
+        "React",
+        "TypeScript",
+        "Git"
+      ]
+    },
+    "Backend Developer": {
+      "domain": "Web and mobile",
+      "core": [
+        "Programming",
+        "SQL",
+        "REST API"
+      ],
+      "optional": [
+        "Django",
+        "Node.js",
+        "Spring Boot"
+      ]
+    },
+    "Embedded Firmware Engineer": {
+      "domain": "Electronics and telecom",
+      "core": [
+        "C",
+        "Embedded C",
+        "Microcontrollers",
+        "Firmware"
+      ],
+      "optional": [
+        "Arduino",
+        "ESP32",
+        "Real time operating system"
+      ]
+    },
+    "Digital Design Engineer": {
+      "domain": "Electronics and telecom",
+      "core": [
+        "VLSI",
+        "Verilog"
+      ],
+      "optional": [
+        "FPGA",
+        "VHDL"
+      ]
+    },
+    "IoT Developer": {
+      "domain": "Electronics and telecom",
+      "core": [
+        "Embedded systems",
+        "Microcontrollers",
+        "Internet of things"
+      ],
+      "optional": [
+        "ESP32",
+        "Wireless communication"
+      ]
+    },
+    "Edge AI Developer": {
+      "domain": "Electronics and telecom",
+      "core": [
+        "Edge AI",
+        "Model deployment"
+      ],
+      "optional": [
+        "Python",
+        "Embedded C"
+      ]
+    },
+    "Cloud Engineer": {
+      "domain": "Cloud and security",
+      "core": [
+        "Linux",
+        "Cloud computing",
+        "Network security"
+      ],
+      "optional": [
+        "AWS",
+        "Azure",
+        "Docker"
+      ]
+    }
+  }
+}

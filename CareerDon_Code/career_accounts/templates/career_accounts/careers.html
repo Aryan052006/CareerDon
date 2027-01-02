@@ -1,0 +1,25 @@
+{% extends "career_accounts/shell.html" %}
+{% block title %}Career exploration{% endblock %}
+{% block breadcrumb %}Career exploration{% endblock %}
+{% block content %}
+<p class="cd-dev-back"><a href="{% url 'career_accounts:development_workspace' %}">← Development workspace</a></p>
+<h1>Career exploration</h1>
+<p class="muted">Understand the occupational reference sources that support CareerDON.</p>
+<div class="workspace-card notice-card">
+  <div><h3>{% if snapshot_active %}An active knowledge snapshot exists{% else %}No active knowledge snapshot{% endif %}</h3>
+  <p>Registration and import do not authorize career recommendations. This page displays source registry metadata only; it does not expose occupation data or rank careers.</p></div>
+  <span class="state">{% if snapshot_active %}Read-only preview{% else %}Not activated{% endif %}</span>
+</div>
+{% if qa_enabled %}<div class="workspace-card notice-card"><div><h3>Try the career search interface</h3><p>Explore invented sample records designed for local QA; no imported occupation data is shown.</p></div><a class="primary" href="{% url 'career_accounts:qa_career_browse' %}">Browse fictional careers</a></div>{% endif %}
+<div class="catalog-grid">
+  {% for source in sources %}
+  <article class="workspace-card catalog-card">
+    <div class="catalog-heading"><span class="catalog-symbol" aria-hidden="true">▤</span><span class="state {% if source.registered %}complete{% endif %}">{% if source.registered %}Registered{% else %}Not registered{% endif %}</span></div>
+    <h2>{{ source.title }}</h2><p class="catalog-subtitle">{{ source.geography }} · Version {{ source.version }}</p>
+    <p>{{ source.description }}</p>
+    <dl class="catalog-data"><div><dt>Source approval</dt><dd>{% include "career_accounts/approval_label.html" with state=source.approval_state only %}</dd></div></dl>
+  </article>
+  {% endfor %}
+</div>
+<div class="workspace-card"><h3>Understanding career evidence</h3><p>O*NET and ESCO describe US and EU contexts respectively. NCO offers an Indian classification reference. They are not interchangeable and do not establish local demand, salaries or admission eligibility.</p><a href="{% url 'career_accounts:recommendations' %}">View recommendation workspace</a></div>
+{% endblock %}

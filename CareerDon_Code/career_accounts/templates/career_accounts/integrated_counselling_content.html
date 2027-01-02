@@ -1,0 +1,70 @@
+<div class="ic-header">
+  <p class="ic-label">Saved fictional demonstration</p>
+  <h1>Career counselling journey</h1>
+  <p>Follow one invented learner from assessment results to career exploration, learning goals and a practical development plan.</p>
+  <div class="ic-stats">
+    <div><strong>4</strong>Assessments completed</div>
+    <div><strong>{{ data.total_items }}</strong>Fictional inputs scored</div>
+    <div><strong>3</strong>Career options explored</div>
+  </div>
+  <p class="ic-note">Generated {{ data.recorded_at }}. This saved example is not a live recommendation or your personal assessment.</p>
+  {% if download_url %}<div class="ic-link-row"><a class="ic-button" href="{{ download_url }}">Download full report</a><a href="{% url 'career_accounts:integrated_counselling_credits' %}">Sources &amp; credits</a></div>{% endif %}
+</div>
+<nav class="ic-nav" aria-label="Report sections"><a href="#profile">Fictional profile</a><a href="#scores">Assessment results</a><a href="#careers">Career exploration</a><a href="#learning">Skill gaps &amp; learning</a><a href="#limits">Interpretation</a></nav>
+<section class="ic-section" id="profile">
+  <h2>Fictional learner profile</h2>
+  <div class="ic-grid">
+    <div class="ic-card"><h3>Declared strengths</h3><ul>{% for label in data.fictional_strengths %}<li>{{ label }}</li>{% endfor %}</ul><p class="ic-note">Invented self-report, not verified proficiency.</p></div>
+    <div class="ic-card"><h3>Development interests</h3><ul>{% for label in data.fictional_goals %}<li>{{ label }}</li>{% endfor %}</ul><p class="ic-note">These are sample goals, not assessed deficits.</p></div>
+  </div>
+</section>
+<section class="ic-section" id="scores">
+  <h2>Assessment results</h2>
+  <div class="ic-grid">
+    {% for section in data.sections %}
+    <article class="ic-card">
+      <h3>{{ section.title }}</h3><p class="ic-note">{{ section.count }} fictional responses · Raw range {{ section.minimum }}–{{ section.maximum }}</p>
+      {% if section.title == "Reasoning practice" %}<p><strong>{{ section.correct }} / 24 correct</strong> on this practice set only.</p>{% endif %}
+      {% for row in section.dimensions %}
+      <div class="ic-score"><span>{{ row.label }}</span><strong>{{ row.raw }} / {{ section.maximum }}{% if row.mean %} · Mean {{ row.mean }}/5{% endif %}</strong></div>
+      <meter min="{{ section.minimum }}" max="{{ section.maximum }}" value="{{ row.raw }}" aria-label="{{ row.label }} raw total">{{ row.raw }}</meter>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+  <div class="ic-callout">Career exploration uses interest patterns only. The other three assessment results provide separate reflection context; they do not determine career rankings.</div>
+</section>
+<section class="ic-section" id="careers">
+  <h2>Career options to explore</h2>
+  <p class="ic-note">Selected from {{ data.qualifying_matches }} qualifying interest-pattern matches in the saved US occupational reference. No employment likelihood or personal fit percentage is inferred.</p>
+  {% for role in data.roles %}
+  <article class="ic-card">
+    <div class="ic-role-head"><h3>{{ role.title }}</h3><span class="ic-tag">Reference rank {{ role.rank }}</span></div>
+    <p>{{ role.description }}</p>
+    <a href="#role-{{ role.rank }}">Explore skills and suggested learning</a>
+  </article>
+  {% endfor %}
+</section>
+<section class="ic-section" id="learning">
+  <h2>Skill gaps and learning pathway</h2>
+  <p class="ic-note">Relevant occupational skill context, separated into declared strengths, learning goals and unknown evidence. Unknown does not mean lacking.</p>
+  {% for role in data.roles %}
+  <article class="ic-card ic-role" id="role-{{ role.rank }}">
+    <h3>{{ role.title }}</h3>
+    <p class="ic-note">{{ role.focus_count }} reference focus skills</p>
+    <div class="ic-stats"><div><strong>{{ role.supported }}</strong>Declared strengths</div><div><strong>{{ role.goals }}</strong>Learning goals</div><div><strong>{{ role.unknown }}</strong>Evidence unknown</div></div>
+    <table class="ic-table"><thead><tr><th scope="col">Focus skill</th><th scope="col">Fictional evidence status</th></tr></thead><tbody>{% for skill in role.skills %}<tr><td>{{ skill.label }}</td><td>{{ skill.state }}</td></tr>{% empty %}<tr><td colspan="2">No usable focus skills available.</td></tr>{% endfor %}</tbody></table>
+    <h4 style="margin-top:24px">Suggested learning and evidence checks</h4>
+    <div class="ic-actions">
+      {% for action in role.actions %}<div class="ic-action"><p class="ic-label">{{ action.kind }}</p><h4>{{ action.label }}</h4><ol>{% for step in action.steps %}<li>{{ step }}</li>{% endfor %}</ol><p class="ic-note"><strong>Evidence:</strong> {{ action.evidence }}</p></div>{% empty %}<p>No actions were generated for the available evidence.</p>{% endfor %}
+    </div>
+    {% if role.remaining_unknown %}<p class="ic-note">{{ role.remaining_unknown }} additional unknown skills remain for later evidence review.</p>{% endif %}
+    <p class="ic-note">{{ role.additional_context }} Indian prerequisites remain unknown.</p>
+  </article>
+  {% endfor %}
+</section>
+<section class="ic-section ic-card" id="limits">
+  <h2>Interpretation and next steps</h2>
+  <ul>{% for limit in data.limits %}<li>{{ limit }}</li>{% endfor %}</ul>
+  <p>Flat or incomplete career interests produced no ranked results during generation. Personal matching and public deployment remain disabled.</p>
+</section>

@@ -1,0 +1,25 @@
+{% extends "career_accounts/skill_qa_base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}{{ title }}{% endblock %}
+{% block skill_content %}
+<p class="cd-dev-back"><a href="{% url 'career_accounts:development_workspace' %}">← Development workspace</a></p>
+<h1>{{ title }}</h1>
+<p class="muted skill-intro">{% if section == "pathway" %}Organize the learning and evidence-review activities of a fictional career test.{% else %}Compare a fictional persona's declared skills with invented role requirements.{% endif %}</p>
+{% if qa_enabled %}<div class="workspace-card"><h2>{% if section == "pathway" %}My learning pathway{% else %}My skill overview{% endif %}</h2><p>Review reference skills for a chosen career direction and plan your learning. Available within the authorized supervised workflow.</p><a class="primary" href="{% if section == "pathway" %}{% url 'career_accounts:personal_pathway' %}{% else %}{% url 'career_accounts:personal_skill_gap' %}{% endif %}">Open my plan</a></div>{% endif %}
+<div class="workspace-card skill-notice"><div><h3>Fictional QA — not personal skill assessment</h3><p>Sample skill requirements are invented. No ESCO mapping is approved or served here. Unknown evidence is not a missing skill and none of the test results affects career ranking.</p></div><span class="state">Local QA</span></div>
+{% if qa_enabled %}
+  {% if not setup.granted %}<div class="workspace-card"><h3>Review profile consent</h3><p>Choose whether to enable your fictional profile before saving test data.</p><a class="primary" href="{% url 'career_accounts:consent' %}">Review consent</a></div>
+  {% elif not setup.profile_saved %}<div class="workspace-card"><h3>Save a fictional profile</h3><p>A saved local profile is required for account-owned test inventories.</p><a class="primary" href="{% url 'career_accounts:profile' %}">Create profile</a></div>
+  {% else %}
+  <h2 class="section-heading">Select a fictional career</h2>
+  <div class="workspace-card skill-directory">
+    {% for role in roles %}
+      <div class="skill-role-row"><div><strong>{{ role.title }}</strong><span>{{ role.id }} · {{ role.area }}</span></div>
+      {% if role.available %}<span class="state {% if role.saved %}complete{% endif %}">{% if role.saved %}Inventory saved{% else %}Not started{% endif %}</span>{% else %}<span class="state">Mapping unavailable</span>{% endif %}
+      {% if section == "pathway" and role.saved %}<a class="primary" href="{% url 'career_accounts:qa_skill_pathway' role.id %}">View pathway</a>{% else %}<a class="secondary" href="{% url 'career_accounts:qa_skill_inventory' role.id %}">{% if role.saved %}Edit inventory{% elif not role.available %}View limitation{% else %}Compare skills{% endif %}</a>{% endif %}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="workspace-card"><h3>Manage fictional skill records</h3><p>Remove your own saved fictional declarations and checklist, including after consent withdrawal.</p><a href="{% url 'career_accounts:qa_skill_manage' %}">Manage test data</a></div>
+{% else %}<div class="workspace-card"><p>Local assessment QA is disabled.</p></div>{% endif %}
+{% endblock %}

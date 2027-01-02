@@ -1,0 +1,22 @@
+{% extends "career_accounts/report_qa_base.html" %}
+{% block report_content %}
+<div class="report-header report-controls"><div><h1>Career Clarity Report</h1><p class="muted">{% if record %}History reference · {{ record.created_at|date:"j M Y, H:i" }}{% else %}Current verified fictional workflow{% endif %}</p></div><a class="secondary" href="{% url 'career_accounts:reports' %}">Reports workspace</a></div>
+<div class="workspace-card report-controls">
+  <div class="report-toolbar">
+  {% if report.can_save %}
+    {% if not already_saved %}<form method="post" action="{% url 'career_accounts:qa_report_save' %}">{% csrf_token %}<input type="hidden" name="digest" value="{{ digest }}"><label class="report-check"><input type="checkbox" name="confirm" value="yes" required> Save this fictional report reference</label><button class="primary" type="submit">Save to history</button></form>{% else %}<span class="state complete">Saved to history</span>{% endif %}
+    {% if record %}<a class="secondary" href="{% url 'career_accounts:qa_report_download_saved' record.pk %}">Download report (HTML)</a>{% else %}<a class="secondary" href="{% url 'career_accounts:qa_report_download' %}?digest={{ digest }}">Download report (HTML)</a>{% endif %}
+    <p class="muted">Open the downloaded report and press Ctrl+P to save as PDF. It is a private local file; deleting account records will not delete your downloaded copy.</p>
+  {% else %}<p>Complete at least one fictional assessment or save a skill inventory to enable export. Unverifiable records block saving and downloading until resolved.</p>{% endif %}
+  </div>
+</div>
+{% include "career_accounts/report_qa_sections.html" %}
+<div class="workspace-card report-controls">
+  <h2>Continue your workflow</h2><div class="action-row"><a class="secondary" href="{% url 'career_accounts:assessments' %}">Assessments</a><a class="secondary" href="{% url 'career_accounts:recommendations' %}">Recommendations</a><a class="secondary" href="{% url 'career_accounts:skill_gaps' %}">Skill gaps</a><a class="secondary" href="{% url 'career_accounts:pathway' %}">Learning pathway</a></div>
+</div>
+<div class="workspace-card report-controls">
+  <div class="report-header"><h2>Report history</h2><a href="{% url 'career_accounts:qa_report_manage' %}">Manage history</a></div>
+  <p class="muted">References can reopen only while the verified test inputs and report policy remain unchanged. Older versions do not preserve deleted or changed scores.</p>
+  {% for row in history %}<div class="report-history-row"><span>{{ row.created|date:"j M Y, H:i:s" }}</span>{% if row.current %}<a href="{% url 'career_accounts:qa_report_detail' row.id %}">View report</a><span class="state complete">Current</span>{% else %}<span class="state">Outdated</span>{% endif %}</div>{% empty %}<p>No report references saved.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Career exploration{% endblock %}
+{% block breadcrumb %}Career exploration / Career catalogue{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/personal_matching.css' %}">{% endblock %}
+{% block content %}
+<div class="pm-page">
+<header class="cd-page-heading"><h1>Explore careers</h1><p class="muted">Search the occupational catalogue independently of your assessment results.</p></header>
+{% if available %}
+<section class="workspace-card pm-notice">
+<form method="get" action="{% url 'career_accounts:self_service_careers' %}">
+<label for="career-search">Search career titles</label><div class="action-row"><input id="career-search" name="q" value="{{ data.query }}" maxlength="120" type="search" placeholder="e.g. data scientist, engineer"><button type="submit" class="primary">Search</button>{% if data.query %}<a class="secondary" href="{% url 'career_accounts:self_service_careers' %}">Clear</a>{% endif %}</div></form>
+<p>{{ data.total }} careers{% if data.query %} matching your search{% endif %} · Page {{ page }}</p>
+</section>
+<div class="pm-grid">
+{% for card in data.cards %}
+<article class="workspace-card pm-card"><h3>{{ card.title }}</h3>
+{% if card.themes %}<p class="pm-label">Typical interest themes</p><div class="pm-tags">{% for theme in card.themes %}<span>{{ theme }}</span>{% endfor %}</div>{% else %}<p class="muted">A distinct interest profile is not available for this occupation.</p>{% endif %}</article>
+{% empty %}<section class="workspace-card"><h2>No careers on this page</h2><p>Try a different search or <a href="{% url 'career_accounts:self_service_careers' %}">return to the first page</a>.</p></section>{% endfor %}
+</div>
+<nav aria-label="Career pages" class="action-row" style="margin:1rem 0">{% if previous %}<a class="secondary" href="?{{ previous }}">Previous</a>{% endif %}{% if next_page %}<a class="secondary" href="?{{ next_page }}">Next page</a>{% endif %}</nav>
+<section class="workspace-card pm-notice"><h2>Explore your personal directions</h2><p>Catalogue search is not a personalized match. These occupational references describe US work rather than local vacancies or Indian qualification requirements.</p><a class="primary" href="{% url 'career_accounts:self_service_matching' %}">My career recommendations</a></section>
+{% else %}
+<section class="workspace-card pm-notice"><h2>Career catalogue unavailable</h2><p>The current reference catalogue could not be verified or this feature is unavailable in the current environment.</p></section>
+{% endif %}
+<p><a href="{% url 'career_accounts:self_service_matching_credits' %}">Reference credits and limitations</a></p>
+</div>
+{% endblock %}

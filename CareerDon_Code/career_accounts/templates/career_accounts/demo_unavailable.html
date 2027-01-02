@@ -1,0 +1,6 @@
+{% extends "career_accounts/demo_base.html" %}
+{% block title %}Test session unavailable{% endblock %}
+{% block qa_content %}
+<h1>Test session unavailable</h1>
+<div class="workspace-card qa-card"><p role="alert">{{ reason }}</p><div class="action-row"><a class="primary" href="{% url 'career_accounts:assessments' %}">Return to assessments</a><a class="secondary" href="{% url 'career_accounts:demo_manage' %}">Manage test sessions</a></div></div>
+{% endblock %}

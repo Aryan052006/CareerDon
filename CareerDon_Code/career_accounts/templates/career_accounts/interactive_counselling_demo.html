@@ -1,0 +1,100 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block title %}Interactive counselling demonstration{% endblock %}
+{% block breadcrumb %}Development workspace / Interactive counselling{% endblock %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/interactive_counselling.css' %}">{% endblock %}
+{% block content %}
+<div class="cd-interactive">
+<a class="cd-print" href="{% url 'career_accounts:development_workspace' %}">← Development workspace</a>
+<header class="cd-page-heading">
+  <h1>{% if phase == 'report' %}Sample career guidance report{% elif phase == 'skills' %}Explore skill development{% elif phase == 'results' %}Sample assessment results{% else %}Interactive counselling demonstration{% endif %}</h1>
+  <p>Local technical demonstration using invented responses and actual occupational reference data. Not an authorized personal assessment or prediction.</p>
+</header>
+{% if phase == 'questions' %}
+<section class="workspace-card id-intro">
+  <h2>Try the full career journey</h2>
+  <p>Start with the prefilled fictional learner, or change any of the 116 answers to explore a different fictional scenario. Results are calculated on submission, not copied from a fixed report.</p>
+  <p>Career interests determine the ordering. Personality, reasoning practice and work preferences are kept separate.</p>
+</section>
+<form method="post" class="id-assessment">
+  {% csrf_token %}<input type="hidden" name="action" value="score">
+  {% for group in groups %}
+    <details class="workspace-card id-group"{% if forloop.first %} open{% endif %}>
+      <summary><strong>{{ group.title }}</strong><span>{{ group.count }} items</span></summary>
+      <p>{{ group.instructions }}</p>
+      {% for q in group.questions %}
+        <label class="id-question" for="{{ q.name }}">
+          <span>{{ q.number }}. {{ q.prompt }}</span>
+          <select id="{{ q.name }}" name="{{ q.name }}">
+            <option value=""{% if q.skipped %} selected{% endif %}>Skip / no answer</option>
+            {% for o in q.options %}<option value="{{ o.value }}"{% if o.selected %} selected{% endif %}>{{ o.label }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endfor %}
+    </details>
+  {% endfor %}
+  <section class="workspace-card id-submit">
+    <label><input type="checkbox" name="agree" value="yes" required> I am experimenting with invented responses, not submitting my personal assessment information.</label>
+    <button class="primary" type="submit">Calculate sample results</button>
+  </section>
+</form>
+{% elif phase == 'results' or phase == 'report' %}
+  <div class="id-score-grid">
+    {% for summary in result.summaries %}
+    <article class="workspace-card id-score-card">
+      <h2>{{ summary.title }}</h2><p>{{ summary.note }}</p>
+      {% for item in summary.rows %}
+      <div class="id-score"><div><strong>{{ item.label }}</strong><span>{{ item.display }}</span></div><progress value="{{ item.width }}" max="100" aria-label="{{ item.label }}: {{ item.display }}"></progress></div>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+  {% if phase == 'results' %}
+    <section class="workspace-card">
+      <h2>Career directions to explore</h2>
+      {% if result.cards %}
+      <p>{{ result.match_count }} qualifying directions in the reference catalogue. Explore up to ten. Ordering reflects similarity across the six illustrative interest dimensions, not predicted success.</p>
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="choose"><input type="hidden" name="token" value="{{ token }}">
+        <div class="id-role-grid">
+        {% for item in result.cards %}
+        <label class="id-role"><input type="radio" name="role" value="{{ item.index }}" required{% if forloop.first %} checked{% endif %}><span><strong>{{ item.title }}</strong><span class="id-role-themes">Strongest themes: {{ item.themes|join:", " }}</span>{% if item.shared %}<span class="id-role-themes">Shared themes: {{ item.shared|join:", " }}</span>{% endif %}</span></label>
+        {% endfor %}
+        </div><button class="primary" type="submit">Explore selected career skills</button>
+      </form>
+      {% else %}<p>{{ result.message }}</p>{% endif %}
+    </section>
+    <a class="secondary cd-print" href="{% url 'career_accounts:interactive_counselling_demo' %}">Try different sample answers</a>
+  {% else %}
+    <section class="workspace-card"><h2>Selected direction: {{ card.title }}</h2><p>Strongest occupational interest themes: {{ card.themes|join:", " }}.</p><p>These are source-based reference skills, not mandatory credentials or a measure of proficiency.</p>
+      {% if plan.total %}
+        <div class="id-counts"><div><strong>{{ plan.experience }}</strong> Sample experience</div><div><strong>{{ plan.goals }}</strong> Learning goals</div><div><strong>{{ plan.unknown }}</strong> Unsure</div></div>
+        <ul class="id-skill-list">{% for row in plan.rows %}<li><strong>{{ row.label }}</strong><span>{{ row.state_label }}</span></li>{% endfor %}</ul>
+      {% else %}<p>No usable skill ratings for this role. This does not mean the role needs no skills.</p>{% endif %}
+    </section>
+    <section class="workspace-card"><h2>Suggested learning pathway</h2>
+      {% for item in plan.learning %}<article class="id-task"><h3>{{ item.label }}</h3><ol>{% for step in item.steps %}<li>{{ step }}</li>{% endfor %}</ol><p>{{ item.evidence }}</p></article>{% empty %}<p>No learning goals were selected. Choose a sample learning goal in a new run to generate a practice plan.</p>{% endfor %}
+      {% if plan.clarify %}<h3>Clarify existing experience</h3>{% for item in plan.clarify %}<article class="id-task"><strong>{{ item.label }}</strong><ul>{% for step in item.steps %}<li>{{ step }}</li>{% endfor %}</ul></article>{% endfor %}{% if plan.remaining_unknown %}<p>{{ plan.remaining_unknown }} other skills remain unsure.</p>{% endif %}{% endif %}
+    </section>
+    <div class="action-row cd-print"><button type="button" class="primary" data-print-report hidden>Print / save PDF</button><a class="secondary" href="{% url 'career_accounts:interactive_counselling_demo' %}">Start a new sample journey</a></div>
+  {% endif %}
+{% elif phase == 'skills' %}
+  <section class="workspace-card"><h2>{{ card.title }}</h2><p>Declare invented experience, learning goals or uncertainty. Unknown skills are not automatic deficits.</p>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="plan"><input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="role" value="{{ card.index }}">
+    {% for skill in focus %}<label class="id-question" for="s_{{ skill.key }}"><span>{{ skill.label }}</span><select id="s_{{ skill.key }}" name="s_{{ skill.key }}">{% for value,label in options %}<option value="{{ value }}"{% if value == 'unknown' %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    {% empty %}<p>No usable skill ratings for this occupation in the selected reference files.</p>{% endfor %}
+    <button class="primary" type="submit">Generate sample guidance report</button></form>
+  </section>
+{% elif phase == 'unavailable' %}
+  <section class="workspace-card"><h2>Sample reference not ready</h2><p>Ask the developer to run the Stage 36 preparation command. A missing or changed catalogue cannot produce results.</p></section>
+{% else %}
+  <section class="workspace-card"><h2>Sample journey could not continue</h2><p>The sample form was invalid or expired. No assessment or plan was saved. Start a new sample journey.</p><a class="primary" href="{% url 'career_accounts:interactive_counselling_demo' %}">Restart sample journey</a></section>
+{% endif %}
+<details class="workspace-card id-credits"{% if phase == 'report' %} open{% endif %}>
+  <summary>Method, reference credits and limitations</summary>
+  <p>CareerDON illustrative RIASEC prompts are original demonstration material, not the official Mini Interest Profiler. The sample calculations reuse the existing six-domain sum and interest-pattern matching algorithm. They have not been validated for personal guidance.</p>
+  <p>Occupational data: O*NET® 31.1 Database, U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), <a href="https://www.onetcenter.org/database.html">O*NET Resource Center</a>. Database content used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, subject to applicable source notices. CareerDON has filtered and transformed the source for this sample presentation; USDOL/ETA does not endorse CareerDON. O*NET® is a trademark of USDOL/ETA.</p>
+  <p>Personality statements: International Personality Item Pool (IPIP), <a href="https://ipip.ori.org/">IPIP</a>, public-domain items. CDRA and work preferences are original CareerDON draft instruments. No overall psychometric score is calculated.</p>
+  <p>US occupational descriptions do not establish Indian job openings, pay, qualifications, job eligibility or career outcomes. No saved participant attempts, personal data, or approvals are created by this workflow.</p>
+</details>
+</div>
+{% endblock %}

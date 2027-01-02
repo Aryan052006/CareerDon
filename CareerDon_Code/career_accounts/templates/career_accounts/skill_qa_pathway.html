@@ -1,0 +1,29 @@
+{% extends "career_accounts/skill_qa_base.html" %}
+{% block title %}{{ role.title }} — Learning pathway{% endblock %}
+{% block breadcrumb %}Learning pathway / Fictional plan{% endblock %}
+{% block skill_content %}
+<a class="skill-back" href="{% url 'career_accounts:qa_skill_inventory' role.id %}">← Edit fictional skill inventory</a>
+<h1>Your fictional learning plan</h1><p class="muted skill-intro">{{ role.title }} · {{ role.id }}</p>
+<div class="workspace-card skill-notice"><div><h3>Suggested workflow, not a validated learning program</h3><p>Activities come from the existing pathway engine for invented requirements. No duration, course, eligibility or skill mastery claim is made. Mark activities reviewed, not completed in real life.</p></div><span class="state">Fictional only</span></div>
+<div class="workspace-card skill-progress">
+  <div class="skill-progress-head"><strong>Test workflow review</strong><span>{{ plan.reviewed_count }} / {{ plan.task_count }} actions reviewed</span></div>
+  {% if plan.task_count %}<progress value="{{ plan.reviewed_count }}" max="{{ plan.task_count }}" aria-label="Reviewed activities">{{ plan.reviewed_count }}/{{ plan.task_count }}</progress>{% else %}<p>No actions identified for the current fictional declarations and focus.</p>{% endif %}
+</div>
+<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+  {% for phase in plan.phases %}
+    <section class="skill-phase">
+      <h2 class="section-heading">{{ phase.title }}</h2>
+      {% for action in phase.actions %}
+      <article class="workspace-card skill-action">
+        <div class="skill-action-head"><div><h3>{{ action.label }}</h3><p>{{ action.relation|title }} · {{ action.state_label }}{% if action.selected_focus %} · Selected focus{% endif %}</p></div><span class="state {% if action.reviewed %}complete{% endif %}">{% if action.reviewed %}Reviewed{% else %}To review{% endif %}</span></div>
+        <ol>{% for step in action.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+        <p><strong>Evidence to look for:</strong> {{ action.completion_evidence }}</p>
+        <label class="skill-check"><input type="checkbox" name="reviewed" value="{{ action.id }}" {% if action.reviewed %}checked{% endif %}><span>Mark this suggested activity reviewed (test only)</span></label>
+      </article>
+      {% endfor %}
+    </section>
+  {% empty %}<div class="workspace-card"><h3>No specific learning actions identified</h3><p>Review the fictional inventory or select a supported skill to document. No learning needs are invented.</p></div>{% endfor %}
+  <div class="action-row">{% if plan.task_count %}<button class="primary" type="submit">Save review checklist</button>{% endif %}<a class="secondary" href="{% url 'career_accounts:qa_skill_inventory' role.id %}">Edit skill inventory</a><a href="{% url 'career_accounts:pathway' %}">All test pathways</a><a href="{% url 'career_accounts:qa_report_current' %}">Open fictional report</a></div>
+</form>
+<p class="local-note">Course catalog and local eligibility evidence are not integrated. Estimated duration is unavailable. Policy: {{ plan.policy_version }}.</p>
+{% endblock %}

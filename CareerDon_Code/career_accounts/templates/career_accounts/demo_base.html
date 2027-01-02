@@ -1,0 +1,11 @@
+{% extends "career_accounts/shell.html" %}
+{% load static %}
+{% block extra_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'career_accounts/assessment_demo.css' %}">{% endblock %}
+{% block breadcrumb %}Assessments / Local test{% endblock %}
+{% block content %}
+<div class="qa-wrap">
+  <a class="qa-back" href="{% url 'career_accounts:assessments' %}">← Back to assessments</a>
+  <div class="qa-notice"><strong>Fictional QA only</strong><span>Do not enter actual participant responses. These scores cannot be used for career decisions.</span></div>
+  {% block qa_content %}{% endblock %}
+</div>
+{% endblock %}

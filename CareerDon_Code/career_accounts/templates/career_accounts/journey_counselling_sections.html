@@ -1,0 +1,95 @@
+<article class="counselling-document">
+  <div class="workspace-card counselling-notice">
+    <strong>Fictional demonstration only</strong>
+    <p>All assessment inputs, candidate ratings and skill requirements in this journey are invented. Results are not personal scores, career advice, qualification equivalence, probabilities of success, or verified competence. Real source and assessment authorization remains separate.</p>
+  </div>
+  <div class="counselling-stats">
+    <div class="workspace-card"><span>Assessment stages</span><strong>{{ data.completed }}/4</strong></div>
+    <div class="workspace-card"><span>Fixed response positions</span><strong>{{ data.total_items }}/116</strong></div>
+    <div class="workspace-card"><span>Qualifying sample matches</span><strong>{% if data.matches.match_count is not None %}{{ data.matches.match_count }}{% else %}Not ranked{% endif %}</strong></div>
+    <div class="workspace-card"><span>Learning activities</span><strong>{% if data.plan %}{{ data.plan.task_count }}{% else %}—{% endif %}</strong></div>
+  </div>
+  <h2>Assessment summary</h2>
+  <div class="counselling-grid">
+    {% for a in data.assessments %}
+    <section class="workspace-card counselling-summary">
+      <div class="counselling-heading"><h3>{{ a.title }}</h3><span class="state complete">Verified test</span></div>
+      <p>{{ a.note }}</p>
+      <dl class="counselling-scores">
+      {% for d in a.dimensions %}<div><dt>{{ d.name }}</dt><dd>{{ d.raw }} / {{ a.max }}</dd></div>{% endfor %}
+      </dl>
+      <small>Raw scale {{ a.min }}–{{ a.max }}; not percentile ranks.</small>
+      {% if a.scoring_status == "needs_interest_review" %}<p class="counselling-muted">This fictional interest pattern is flat. No ranking is produced.</p>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  <h2>Career exploration and matching</h2>
+  <section class="workspace-card">
+    <h3>{{ data.matches.headline }}</h3>
+    <p>{{ data.matches.message }} {{ data.matches.evaluated }} of {{ data.matches.candidate_count }} invented profiles evaluated.</p>
+    {% if data.matches.highest %}<p><strong>Highest fictional interest dimension(s):</strong> {{ data.matches.highest }}.</p>{% endif %}
+    <p class="counselling-muted">Ranking uses only the validated fictional RIASEC pattern and the existing Pearson correlation policy. Personality, reasoning, work preferences and skill declarations are separate summaries and do not change the ranking.</p>
+  </section>
+  {% if data.roles %}
+  <div class="counselling-grid counselling-matches">
+    {% for role in data.roles %}
+    <section class="workspace-card counselling-match {% if role.id == data.selected_role %}counselling-selected{% endif %}">
+      <div class="counselling-heading"><span class="state">Rank {{ role.rank }}{% if role.tie_count > 1 %} · tied correlation{% endif %}</span><span class="state">{{ role.fit }} test fit</span></div>
+      <h3>{{ role.title }}</h3>
+      <div class="counselling-correlation"><span>Pearson r</span><strong>{{ role.display_r }}</strong></div>
+      <p><strong>Highest sample interests:</strong> {{ role.highest }}.</p>
+      <p><strong>Shared highest:</strong> {% if role.shared_highest %}{{ role.shared_highest }}{% else %}None{% endif %}.</p>
+      {% if role.tie_count > 1 %}<small>{{ role.tie_count }} samples share this correlation; displayed order is a deterministic tie-break, not superiority.</small>{% endif %}
+      {% if interactive %}
+        {% if role.id == data.selected_role %}<span class="state complete">Selected for exploration</span>
+        {% elif role.can_explore %}<a class="secondary" href="{% url 'career_accounts:journey_counselling' %}?role={{ role.id|urlencode }}#skill-evidence">Explore sample skills</a>
+        {% else %}<small>Sample skill requirements unavailable.</small>{% endif %}
+      {% elif role.id == data.selected_role %}<span class="state complete">Selected for exploration</span>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <h2 id="skill-evidence">Skill-gap analysis</h2>
+  {% if data.plan %}
+    <section class="workspace-card">
+      <div class="counselling-heading"><h3>{{ data.plan.title }}</h3><span class="state complete">Sample selected</span></div>
+      <p>A separate, predefined fictional skills inventory is compared with the chosen sample role. None of these skills was inferred from an interest or personality score.</p>
+      <div class="counselling-stats counselling-partition">
+        <div><span>Essential skill tags</span><strong>{{ data.plan.essential }}</strong></div>
+        <div><span>Declared evidence</span><strong>{{ data.plan.supported }}</strong></div>
+        <div><span>Learning needs</span><strong>{{ data.plan.needs }}</strong></div>
+        <div><span>Unknown evidence</span><strong>{{ data.plan.unknown }}</strong></div>
+      </div>
+      <div class="counselling-table-wrap"><table class="counselling-table">
+        <thead><tr><th scope="col">Sample skill</th><th scope="col">Requirement</th><th scope="col">Fictional evidence</th><th scope="col">Focus</th></tr></thead>
+        <tbody>{% for row in data.plan.rows %}<tr><td>{{ row.label }}</td><td>{{ row.relation|capfirst }}</td><td>{{ row.state_label }}</td><td>{% if row.focus %}Yes{% else %}—{% endif %}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <p class="counselling-muted">The {{ data.plan.optional }} optional tags are outside the essential counts. Unknown evidence is not a deficit. Declared evidence is not validated competence.</p>
+    </section>
+  {% elif data.roles %}
+    <section class="workspace-card"><p>Select a qualifying sample role above to compare its invented skills and generate suggested activities. No role is automatically chosen.</p></section>
+  {% else %}
+    <section class="workspace-card"><p>No qualifying sample rank is available for this case, so no role-specific skill-gap or pathway is invented.</p></section>
+  {% endif %}
+  <h2>Suggested learning pathway</h2>
+  {% if data.plan %}
+    <section class="workspace-card">
+      <h3>{{ data.plan.task_count }} suggested activities</h3>
+      <p>Actions are generated from fictional evidence categories and the selected focus. This is a preview, not a saved training checklist.</p>
+      {% for phase in data.plan.phases %}
+      <div class="counselling-phase">
+        <h4>{{ phase.title }}</h4>
+        {% for action in phase.actions %}
+        <div class="counselling-action">
+          <strong>{{ action.label }}</strong><p class="counselling-muted">{{ action.relation|capfirst }} · {{ action.state_label }}</p>
+          <ol>{% for step in action.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+          <p><strong>Evidence to look for:</strong> {{ action.completion_evidence }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% empty %}<p>No specific activities identified.</p>{% endfor %}
+      <p class="counselling-muted">No training duration, live course availability, employment outcome or eligibility is claimed.</p>
+    </section>
+  {% else %}<section class="workspace-card"><p>No role-specific pathway has been generated.</p></section>{% endif %}
+  <p class="counselling-muted">Report format: {{ data.version }} · Sample catalog: {{ data.matches.fixture_version }} · Matching: {{ data.matches.policy_version }} · Inventory: {{ data.inventory_version }}. Pearson correlation is not a probability or guarantee of success.</p>
+</article>

@@ -1,0 +1,58 @@
+<div class="psych-card psych-notice">
+  <strong>Fictional assessment demonstration</strong>
+  <p>This dashboard displays verified outputs from the fixed test case, not your personal traits, abilities or career suitability. Instruments use different raw scales; bars show positions on each scale and are not percentile ranks, probabilities or a combined psychometric score.</p>
+</div>
+<div class="psych-summary">
+  <div><span>Verified assessment stages</span><strong>{{ data.completed }}/4</strong></div>
+  <div><span>Fixed response positions</span><strong>{{ data.total_items }}/116</strong></div>
+  <div><span>Qualifying fictional matches</span><strong>{% if data.sample_matches.match_count is not None %}{{ data.sample_matches.match_count }}{% else %}Not ranked{% endif %}</strong></div>
+</div>
+<div class="psych-grid">
+{% for section in data.sections %}
+<section class="psych-card psych-section" id="{{ section.key }}">
+  <div class="psych-head"><h2>{{ section.title }}</h2><span class="psych-chip">{{ section.answered }} test items</span></div>
+  <p class="psych-muted">{{ section.note }}</p>
+  <div class="psych-scale"><span>{{ section.minimum }} · scale minimum</span><span>{{ section.maximum }} · maximum</span></div>
+  {% for row in section.rows %}
+  <div class="psych-row">
+    <div class="psych-row-label"><span>{{ row.name }}</span><strong>{{ row.raw }} / {{ section.maximum }}</strong></div>
+    <meter min="{{ section.minimum }}" max="{{ section.maximum }}" value="{{ row.raw }}" aria-label="{{ row.name }} raw score {{ row.raw }} on scale {{ section.minimum }} to {{ section.maximum }}">{{ row.raw }} on scale {{ section.minimum }} to {{ section.maximum }}</meter>
+    {% if row.mean %}<p class="psych-muted">Mean: {{ row.mean }} / 5</p>{% endif %}
+    <p class="psych-meaning">{{ row.meaning }}</p>
+  </div>
+  {% endfor %}
+  {% if section.key == "onet_mini_ip" %}
+    <div class="psych-callout">
+      {% if section.flat %}<strong>Flat-interest pattern</strong><p>All six raw totals are identical. The fictional matcher cannot discriminate between candidate profiles, so no rank is produced.</p>
+      {% else %}<strong>{% if section.tied_highest %}Tied highest raw interests{% else %}Highest raw interest{% endif %}: {{ section.highest|join:", " }} ({{ section.highest_raw }} / 20)</strong><p>This describes only the fixed response pattern, not a recommended job or a measured strength.</p>{% endif %}
+    </div>
+  {% elif section.key == "careerdon_cdra" %}
+    <div class="psych-callout"><strong>{{ section.total_correct }} / 24 correct in the fictional practice case</strong><p>Descriptive count of this small bank only; no general aptitude category or IQ conversion.</p></div>
+  {% endif %}
+  <p class="psych-meta">Scoring version: {{ section.scoring_version }}</p>
+</section>
+{% endfor %}
+</div>
+<section class="psych-card psych-section" id="sample-matching">
+  <div class="psych-head"><h2>Career matching context</h2><span class="psych-chip">Sample catalog only</span></div>
+  <h3>{{ data.sample_matches.headline }}</h3><p>{{ data.sample_matches.message }}</p>
+  <p>{{ data.sample_matches.rankable_count }} of {{ data.sample_matches.candidate_count }} invented profiles are rankable.</p>
+  <p class="psych-muted">Only the RIASEC interest vector enters the existing Pearson correlation matcher. Big Five, reasoning practice and work preferences are separate descriptive results; none is used as a career-ranking weight.</p>
+  {% if data.sample_roles %}
+  <div class="psych-table-wrap"><table>
+    <thead><tr><th scope="col">Display rank</th><th scope="col">Fictional sample role</th><th scope="col">Pearson r</th><th scope="col">Correlation band</th></tr></thead>
+    <tbody>{% for role in data.sample_roles %}<tr><td>{{ role.rank }}{% if role.tie_count > 1 %} (tie){% endif %}</td><td>{{ role.title }}</td><td>{{ role.display_r }}</td><td>{{ role.fit }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="psych-muted">Identical correlations may share a tie; displayed order follows the existing deterministic ranking policy. Correlation is not a probability of success.</p>
+  {% else %}<p>No fictional rank is available for this case.</p>{% endif %}
+</section>
+<section class="psych-card">
+  <h2>Interpretation and limitations</h2>
+  <ul>
+    <li>Raw scores are tied to their own instrument's scoring range. They are not comparable across instruments.</li>
+    <li>No population norms, percentiles, clinical interpretations, IQ or verified skill assessments are created from these results.</li>
+    <li>No questionnaire wording, answer keys, account profile or real occupational data are included in this dashboard export.</li>
+    <li>Actual personal-use authorization, evaluation and release remain separate.</li>
+  </ul>
+  <p class="psych-meta">Dashboard: {{ data.version }} · Matching: {{ data.sample_matches.policy_version }}</p>
+</section>

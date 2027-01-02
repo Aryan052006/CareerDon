@@ -1,0 +1,14 @@
+{% extends "career_accounts/delivery_base.html" %}
+{% block delivery_content %}
+<h1>Manage delivery rehearsal data</h1>
+<div class="workspace-card delivery-main">
+{% if attempt_id %}
+  <p>Delete your saved rehearsal, response rows and finalized summary. This action cannot be undone.</p>
+  <form method="post" action="{% url 'career_accounts:delivery_delete' attempt_id %}">{% csrf_token %}
+    <label class="delivery-confirm"><input type="checkbox" name="confirm" value="yes" required> Confirm deletion of this test attempt.</label>
+    <button class="primary" type="submit">Delete rehearsal data</button>
+  </form>
+{% else %}<p>No saved delivery rehearsal.</p>{% endif %}
+<a class="secondary" href="{% url 'career_accounts:assessments' %}">Return to assessments</a>
+</div>
+{% endblock %}

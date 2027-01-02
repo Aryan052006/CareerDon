@@ -1,0 +1,34 @@
+id,domain,topics,roles
+web,Web development,Web Development|Software Engineering,Frontend Developer|Backend Developer|Full Stack Developer
+systems,Software systems,Software Engineering|Distributed Systems,Software Engineer|Distributed Systems Engineer|Software Test Engineer
+cloud,Cloud infrastructure,Cloud Computing|Computer Networks,Cloud Engineer|Site Reliability Engineer|Network Engineer
+security,Cybersecurity,Network Security|Information Security,Security Operations Analyst|Network Security Engineer
+ai,Artificial intelligence,Machine Learning|Deep Learning|Natural Language Processing|Computer Vision,ML Engineer|Computer Vision Engineer|NLP Engineer|Generative AI Engineer
+data,Data science and analytics,Data Analytics|Industrial Analytics|Machine Learning,Data Analyst|Data Scientist|Data Engineer
+embedded,Embedded systems and IoT,Embedded Systems|Sensors|Digital Electronics,Embedded Firmware Engineer|IoT Developer
+edge,Edge AI,Embedded Systems|Machine Learning|Computer Vision,Edge AI Developer
+silicon,Chip design,VLSI Design|Digital Electronics,Digital Design Engineer|Verification Engineer
+telecom,Telecommunications,Wireless Communication|Computer Networks,RF Engineer|Wireless Network Engineer
+power,Electrical power,Electrical Machines|Power Electronics|Power Systems|Smart Grids,Power Systems Engineer|Electrical Design Engineer|Grid Integration Engineer
+ev,Electric mobility,Electric Vehicles|Automotive Electronics|Power Electronics,Electric Vehicle Engineer|Battery Systems Engineer
+vehicles,Automotive design,Vehicle Design|Vehicle Dynamics|Automotive Electronics,Automotive Design Engineer|Vehicle Dynamics Engineer
+thermal,Thermal and fluid systems,Thermal Engineering|Thermodynamics|Computational Fluid Dynamics,Thermal Engineer|CFD Engineer
+design,Mechanical design,Machine Design|Manufacturing,Mechanical Design Engineer|Product Design Engineer
+factory,Manufacturing,Advanced Manufacturing|Manufacturing|Production Planning|Quality Engineering,Manufacturing Engineer|Production Planner|Quality Engineer
+construction,Construction and surveying,Surveying|Construction Management|Sustainable Infrastructure,Construction Planner|Land Surveyor|BIM Engineer
+structures,Structures and foundations,Structural Engineering|Geotechnical Engineering,Structural Engineer|Geotechnical Engineer
+process,Chemical processes,Process Engineering|Process Simulation|Separation Technology|Thermodynamics,Chemical Process Engineer|Process Simulation Engineer
+flight,Aerospace engineering,Aerodynamics|Aerospace Structures|Avionics|Flight Mechanics,Aerodynamics Engineer|Avionics Engineer|Flight Dynamics Engineer
+control,Instrumentation and control,Process Control|Sensors|Industrial Automation|Industrial Instrumentation,Instrumentation Engineer|Automation Engineer|Control Systems Engineer
+robots,Robotics,Robotics|Industrial Robotics|Intelligent Control,Robotics Engineer|Robot Integration Engineer
+medical,Biomedical systems,Medical Devices|Medical Imaging|Biomedical Instrumentation|Biomechanics|Biomaterials,Biomedical Engineer|Medical Imaging Engineer|Clinical Engineer
+bio,Bioinformatics,Bioinformatics|Computational Biology,Bioinformatics Analyst|Computational Biologist
+biomaterials,Biotechnology,Bioprocess Engineering|Biomaterials,Bioprocess Engineer|Biomaterials Engineer
+environment,Environmental systems,Environmental Modelling|Waste Management|Water Treatment|Sustainable Infrastructure,Environmental Engineer|Water Treatment Engineer|Waste Management Specialist
+operations,Industrial operations,Supply Chain Management|Operations Research|Industrial Analytics|Production Planning,Supply Chain Analyst|Operations Research Analyst|Industrial Engineer
+materials,Metallurgy and materials,Materials Characterisation|Materials Science|Physical Metallurgy|Metal Processing,Metallurgical Engineer|Materials Engineer
+agriculture,Agricultural systems,Farm Machinery|Precision Agriculture|Irrigation|Soil and Water Engineering,Agricultural Engineer|Irrigation Engineer|Precision Agriculture Specialist
+marine,Marine systems,Marine Structures|Marine Machinery|Ship Systems|Marine Energy Systems,Marine Engineer|Naval Architect
+mining,Mining and minerals,Mine Planning|Mineral Processing|Mine Surveying|Rock Mechanics,Mine Planning Engineer|Mineral Processing Engineer|Mine Surveyor
+energy,Reservoir and energy systems,Reservoir Engineering|Reservoir Simulation|Petroleum Geology|Energy Systems,Reservoir Engineer|Energy Systems Analyst|Petroleum Geologist
+textile,Textile technology,Fibre Science|Textile Manufacturing|Technical Textiles|Textile Chemistry,Textile Engineer|Textile Technologist|Textile Quality Engineer

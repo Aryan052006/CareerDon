@@ -1,0 +1,9 @@
+{% if page.paginator.count %}
+<nav class="admin-pagination" aria-label="Pagination">
+  <span>{{ page.paginator.count }} records · Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  <div class="action-row">
+  {% if page.has_previous %}<a class="secondary" href="?page={{ page.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if status %}&amp;status={{ status|urlencode }}{% endif %}{% if admin_section == 'demos' %}&amp;kind={{ kind|urlencode }}{% endif %}">Previous</a>{% endif %}
+  {% if page.has_next %}<a class="secondary" href="?page={{ page.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if status %}&amp;status={{ status|urlencode }}{% endif %}{% if admin_section == 'demos' %}&amp;kind={{ kind|urlencode }}{% endif %}">Next</a>{% endif %}
+  </div>
+</nav>
+{% endif %}

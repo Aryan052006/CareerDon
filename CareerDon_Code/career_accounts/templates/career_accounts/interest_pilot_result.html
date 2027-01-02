@@ -1,0 +1,19 @@
+{% extends "career_accounts/interest_pilot_base.html" %}
+{% block pilot_content %}
+<h1>Your career interests</h1>
+<p class="muted">A self-reflection summary of the activities you selected.</p>
+<div class="workspace-card delivery-main">
+  {% include "career_accounts/interest_pilot_progress.html" %}
+  <h2>Interest areas</h2>
+  {% for dim in summary.dimensions %}
+  <p><strong>{{ dim.label }}</strong> <span class="muted">{{ dim.raw }} / {{ dim.maximum }}</span></p>
+  <progress max="{{ dim.maximum }}" value="{{ dim.raw }}" aria-label="{{ dim.label }} raw interest total" style="width:100%;accent-color:#20594f"></progress>
+  {% endfor %}
+  {% if summary.all_interests_equal %}<p>All six totals are equal. No distinct strongest theme is identified.</p>{% endif %}
+  <p>{{ summary.interpretation }}</p>
+  <p>Personal career recommendations are not enabled in this supervised pilot.</p>
+<a class="primary" href="{% url 'career_accounts:personal_results_dashboard' %}">View all my assessment results</a>
+  <a class="secondary" href="{% url 'career_accounts:interest_pilot' %}">Return to assessment overview</a>
+</div>
+<a href="{% url 'career_accounts:interest_pilot_manage' %}">Manage pilot data</a>
+{% endblock %}

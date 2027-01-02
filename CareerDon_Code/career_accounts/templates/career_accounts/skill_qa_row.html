@@ -1,0 +1,5 @@
+<div class="skill-edit-row">
+  <div class="skill-edit-name"><strong>{{ row.label }}</strong><span class="state {% if row.state == 'supported' %}complete{% endif %}">{{ row.state_label }}</span><p>{{ row.reason }}</p></div>
+  <div class="field"><label for="state-{{ row.id }}">Fictional status</label><select id="state-{{ row.id }}" name="state_{{ row.id }}">{% for key,label in choices %}<option value="{{ key }}" {% if row.selected == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <label class="skill-check"><input type="checkbox" name="focus" value="{{ row.id }}" {% if row.focus %}checked{% endif %}><span>Include focus</span></label>
+</div>

@@ -1,0 +1,7 @@
+{% extends "career_accounts/recommendation_qa_base.html" %}
+{% block title %}No completed fictional RIASEC test{% endblock %}
+{% block breadcrumb %}Career recommendations{% endblock %}
+{% block rec_content %}
+<h1>No completed fictional RIASEC test</h1>
+<div class="workspace-card"><p>Finish a fictional RIASEC test on this account before comparing its results. You can also try a fixed example without an assessment.</p><div class="action-row"><a class="primary" href="{% url 'career_accounts:assessments' %}">View assessments</a><a class="secondary" href="{% url 'career_accounts:qa_recommendation_example' %}">Open sample results</a></div></div>
+{% endblock %}
